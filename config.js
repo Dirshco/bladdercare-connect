@@ -5,8 +5,8 @@
 // ============================================================
 
 window.BC_CONFIG = {
-  // Replace with the real CRF donation URL when Nadir provides it.
-  DONATION_URL: "https://YOUR-DONATION-LINK-HERE",
+  // CRF's live Zeffy donation form (same link used in the IMG Prep app).
+  DONATION_URL: "https://www.zeffy.com/en-US/donation-form/donate-to-empower-new-researchers",
 
   ORG_NAME: "Combined Research Foundation (CRF)",
   PROGRAM_NAME: "Telegeriatric Research Fellowship (TGRF)",

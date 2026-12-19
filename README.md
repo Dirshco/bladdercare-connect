@@ -38,7 +38,7 @@ Coordinator handles deployment — do not push from here without approval.
 
 Edit **only `config.js`**:
 
-- [ ] `DONATION_URL` — replace `https://YOUR-DONATION-LINK-HERE` with the real CRF donation link.
+- [x] `DONATION_URL` — set to CRF's live Zeffy donation form (Dec 19, 2026).
 - [ ] `VIDEOS` — replace every `[PLACEHOLDER]` entry with a **verified** video
       (real title, source, URL, length) and set `placeholder: false` (or remove the flag).
 - [ ] `COLLABORATORS` — replace placeholder names/roles with the real CRF + TGRF roster.

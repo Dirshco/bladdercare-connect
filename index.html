@@ -331,7 +331,7 @@ progress{width:100%;height:22px}
   <div class="card">
     <h3>Support this work</h3>
     <p>CRF is a nonprofit. Your gift helps keep tools like this free.</p>
-    <p><a id="donateBtn" class="btn" href="https://YOUR-DONATION-LINK-HERE" target="_blank" rel="noopener noreferrer">Donate to CRF ↗</a></p>
+    <p><a id="donateBtn" class="btn" href="https://www.zeffy.com/en-US/donation-form/donate-to-empower-new-researchers" target="_blank" rel="noopener noreferrer">Donate to CRF ↗</a></p>
     <p class="muted" id="donateNote"></p>
   </div>
 
@@ -638,7 +638,7 @@ $("#timerReset").addEventListener("click",function(){timer.reps=0;timerUI();});
 timerUI();
 
 /* ---- About: donation + collaborators from config ---- */
-var donate=CFG.DONATION_URL||"https://YOUR-DONATION-LINK-HERE";
+var donate=CFG.DONATION_URL||"https://www.zeffy.com/en-US/donation-form/donate-to-empower-new-researchers";
 $("#donateBtn").href=donate;
 if(/YOUR-DONATION-LINK-HERE/.test(donate))$("#donateNote").textContent="Placeholder link — coordinator: set DONATION_URL in config.js before launch.";
 var collabs=Array.isArray(CFG.COLLABORATORS)?CFG.COLLABORATORS:[];
