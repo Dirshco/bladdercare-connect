@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-text="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BladderCare Connect: plain-language bladder health education, a private on-device diary, and help finding care and supplies. Educational only, not medical advice.">
+<title>BladderCare Connect</title>
+<style>
+:root{
+  --navy:#0f2a44; --navy2:#163a5c; --teal:#0a5c60; --teal-dark:#07484b;
+  --warm:#fdf6ec; --card:#ffffff; --ink:#1a2b3c; --muted:#3d5266;
+  --line:#c9d6e2; --amber-bg:#fff3d6; --amber-ink:#5c3d00; --red:#8f1d1d; --red-bg:#fdecec;
+  --radius:16px; --shadow:0 2px 10px rgba(15,42,68,.12);
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+html[data-text="large"]{font-size:19px}
+html[data-text="xl"]{font-size:22px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--warm);color:var(--ink);line-height:1.55;padding-bottom:96px}
+a{color:var(--teal-dark);text-underline-offset:2px}
+:focus-visible{outline:3px solid #b35c00;outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 16px;z-index:50}
+.skip:focus{left:8px;top:8px}
+header{background:linear-gradient(135deg,var(--navy),var(--teal-dark));color:#fff;padding:20px 16px 16px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#fff;color:var(--teal-dark);display:grid;place-items:center;font-size:26px;font-weight:800}
+h1{font-size:1.6rem;margin:0;line-height:1.2}
+.tagline{margin:4px 0 0;color:#e6f2f2}
+.banner{background:var(--amber-bg);color:var(--amber-ink);border-bottom:2px solid #e3b341;padding:10px 16px;font-size:.92rem}
+.banner .wrap{padding:0}
+.text-toggle{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.text-toggle span{font-weight:700}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:48px;min-width:48px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+main{padding:18px 0 8px}
+.view{display:none}.view.active{display:block}
+h2{font-size:1.45rem;color:var(--navy);margin:.2em 0 .4em}
+h3{font-size:1.12rem;color:var(--navy);margin:.2em 0 .35em}
+p{margin:.45em 0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.quick{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;min-height:48px;background:var(--card);border:2px solid var(--teal);border-radius:var(--radius);padding:16px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.quick strong{color:var(--navy);font-size:1.1rem}
+.quick:hover{background:#eef7f7}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--teal-dark)}
+.btn.secondary{background:#fff;color:var(--teal-dark)}
+.btn.danger{background:#fff;color:var(--red);border-color:var(--red)}
+.btn.small{min-height:48px;padding:8px 14px}
+.redflag{background:var(--red-bg);border:2px solid var(--red);border-radius:var(--radius);padding:4px 16px;margin:14px 0}
+.redflag summary{min-height:48px;display:flex;align-items:center;font-weight:800;color:var(--red);cursor:pointer;font-size:1.05rem}
+label{font-weight:700;display:block;margin:14px 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--muted);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal-dark);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);color:#fff}
+.entry{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0}
+.bar-track{background:#e3edf5;border-radius:999px;height:26px;overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);border-radius:999px;min-width:0}
+.bar-fill.night{background:var(--navy)}
+.bar-fill.trigger{background:#b35c00}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.table-scroll{overflow-x:auto}
+.badge{display:inline-block;background:var(--amber-bg);color:var(--amber-ink);border:1px solid #e3b341;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.error{color:var(--red);font-weight:700}
+.ok{color:var(--teal-dark);font-weight:700}
+footer{padding:18px 16px 8px;color:var(--muted);font-size:.92rem}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--navy);z-index:40;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+nav.tabs .inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{min-height:64px;border:0;background:transparent;color:#dbe9f5;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;padding:8px 2px}
+nav.tabs button .icon{display:block;font-size:1.25rem;line-height:1.2}
+nav.tabs button[aria-current="page"]{background:var(--teal);color:#fff}
+.timer-face{text-align:center;padding:18px;background:#eef7f7;border-radius:var(--radius);border:2px solid var(--teal)}
+.timer-phase{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.timer-count{font-size:1.2rem;font-weight:700}
+progress{width:100%;height:22px}
+#printArea{background:#fff;border:1px dashed var(--muted);border-radius:var(--radius);padding:16px;white-space:pre-wrap;font-family:inherit}
+@media print{
+  body{padding:0;background:#fff}
+  header,.banner,nav.tabs,footer,.no-print{display:none!important}
+  main .view{display:none!important}
+  main #view-diary{display:block!important}
+  #view-diary>*{display:none!important}
+  #view-diary #printCard{display:block!important;border:0;box-shadow:none}
+  #printArea{border:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">B</div>
+      <div>
+        <h1>BladderCare Connect</h1>
+        <p class="tagline">Bladder health help, with dignity. Plain words. Private diary.</p>
+      </div>
+    </div>
+    <div class="text-toggle" role="group" aria-label="Text size">
+      <span id="textSizeLabel">Text size:</span>
+      <div class="seg" aria-labelledby="textSizeLabel">
+        <button type="button" data-text-size="normal" aria-pressed="true">Normal</button>
+        <button type="button" data-text-size="large" aria-pressed="false">Large</button>
+        <button type="button" data-text-size="xl" aria-pressed="false">XL</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="banner" role="note"><div class="wrap"><strong>Please note:</strong> This app is for learning only. It is <strong>not medical advice</strong>. Talk with your own clinician about your care. If you have urgent symptoms, seek care right away.</div></div>
+
+<main id="main" class="wrap" tabindex="-1">
+
+<!-- HOME -->
+<section id="view-home" class="view active" aria-labelledby="home-h">
+  <h2 id="home-h">Hello, and welcome</h2>
+  <p>Bladder leaks are common. They are not a normal part of aging that you must just live with, and help is available. You deserve care that respects your dignity.</p>
+  <p class="muted">Start with one small step below.</p>
+
+  <details class="redflag">
+    <summary>⚠ Get care soon if you have these signs</summary>
+    <p>Call your clinician or seek urgent care if you have:</p>
+    <ul>
+      <li>You <strong>cannot urinate</strong> (pee) at all</li>
+      <li><strong>Blood</strong> in your urine</li>
+      <li><strong>Fever or chills</strong></li>
+      <li><strong>Sudden confusion</strong> (new or much worse)</li>
+      <li><strong>Back pain</strong> (new, severe, or with fever)</li>
+    </ul>
+    <p>If symptoms feel severe, call emergency services (911 in the U.S.).</p>
+  </details>
+
+  <div class="grid" aria-label="Quick actions">
+    <button type="button" class="quick" data-goto="diary"><strong>✏️ Log event</strong><span>Add a drink, bathroom trip, or leak to your private diary.</span></button>
+    <button type="button" class="quick" data-goto="find"><strong>📍 Find care</strong><span>Find clinicians and supplies near your ZIP code.</span></button>
+    <button type="button" class="quick" data-goto="learn" data-learn-filter="Videos"><strong>▶️ Learn videos</strong><span>Watch short videos about bladder health.</span></button>
+    <button type="button" class="quick" data-goto="learn" data-learn-filter="Caregiver"><strong>🤝 Caregiver guide</strong><span>Kind ways to help a loved one, and keep them safe.</span></button>
+  </div>
+
+  <div class="card">
+    <h3>How this app helps</h3>
+    <ul>
+      <li><strong>Diary:</strong> track drinks, trips, and leaks for 3 days. Share the printout with your clinician.</li>
+      <li><strong>Find Care:</strong> search near you for bladder clinicians and supplies.</li>
+      <li><strong>Learn:</strong> plain-language tips, Kegel steps with a timer, and skin care.</li>
+    </ul>
+    <p class="muted">Your diary stays on this device only. No data leaves your device.</p>
+  </div>
+</section>
+
+<!-- DIARY -->
+<section id="view-diary" class="view" aria-labelledby="diary-h">
+  <h2 id="diary-h">Bladder diary</h2>
+  <p>Log in 2 taps: pick what happened, then tap <strong>Save entry</strong>. Add details only if you want. Your diary is saved <strong>on this device only</strong> (localStorage). No data leaves your device.</p>
+
+  <form id="diaryForm" class="card" aria-label="Log a diary entry">
+    <h3>1. What happened?</h3>
+    <div class="chips" role="group" aria-label="Event type">
+      <button type="button" class="chip" data-event="Void" aria-pressed="true">🚽 Void (peed)</button>
+      <button type="button" class="chip" data-event="Leak" aria-pressed="false">💧 Leak</button>
+      <button type="button" class="chip" data-event="Void + Leak" aria-pressed="false">Void + Leak</button>
+      <button type="button" class="chip" data-event="Drink" aria-pressed="false">🥤 Drink</button>
+    </div>
+
+    <label for="f-datetime">Date and time</label>
+    <input id="f-datetime" name="datetime" type="datetime-local" required>
+
+    <div class="grid">
+      <div>
+        <label for="f-fluid">Fluid type</label>
+        <select id="f-fluid" name="fluid">
+          <option value="None">None</option><option>Water</option><option>Coffee</option>
+          <option>Tea</option><option>Soda</option><option>Juice</option>
+          <option>Alcohol</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-oz">Fluid amount (ounces, oz)</label>
+        <input id="f-oz" name="oz" type="number" min="0" max="64" step="1" inputmode="numeric" placeholder="e.g. 8">
+      </div>
+    </div>
+
+    <label id="leakLabel">Leak amount</label>
+    <div class="chips" role="group" aria-labelledby="leakLabel">
+      <button type="button" class="chip" data-leak="None" aria-pressed="true">None</button>
+      <button type="button" class="chip" data-leak="Small" aria-pressed="false">Small</button>
+      <button type="button" class="chip" data-leak="Moderate" aria-pressed="false">Moderate</button>
+      <button type="button" class="chip" data-leak="Large" aria-pressed="false">Large</button>
+    </div>
+
+    <label id="urgencyLabel">Urgency (how strong was the urge?)</label>
+    <div class="chips" role="group" aria-labelledby="urgencyLabel">
+      <button type="button" class="chip" data-urgency="1" aria-pressed="false">1 · Mild</button>
+      <button type="button" class="chip" data-urgency="2" aria-pressed="true">2 · Medium</button>
+      <button type="button" class="chip" data-urgency="3" aria-pressed="false">3 · Strong / hard to hold</button>
+    </div>
+
+    <label for="f-trigger">Trigger (what set it off?)</label>
+    <select id="f-trigger" name="trigger">
+      <option value="Unknown">Unknown</option>
+      <option value="Cough">Cough</option>
+      <option value="Sneeze">Sneeze</option>
+      <option value="Couldn't reach toilet">Couldn't reach toilet</option>
+      <option value="None">None</option>
+    </select>
+
+    <p style="margin-top:18px"><button type="submit" class="btn">2. Save entry</button></p>
+    <p id="diaryMsg" aria-live="polite"></p>
+  </form>
+
+  <div class="card no-print" aria-labelledby="summary-h">
+    <h3 id="summary-h">Summary</h3>
+    <div id="summaryCounts"><p class="muted">No entries yet. Log one above, or load demo data to see how it works.</p></div>
+    <h3>Day vs. night</h3>
+    <p class="muted">Day = 6:00 AM–9:59 PM. Night = 10:00 PM–5:59 AM.</p>
+    <div id="dayNightChart" aria-label="Day versus night chart"></div>
+    <h3>Triggers</h3>
+    <div id="triggerChart" aria-label="Triggers chart"></div>
+  </div>
+
+  <div class="card no-print" aria-labelledby="entries-h">
+    <h3 id="entries-h">Your entries</h3>
+    <div id="entryList"><p class="muted">No entries yet.</p></div>
+    <p>
+      <button type="button" class="btn secondary" id="demoBtn">Load Demo Data</button>
+      <button type="button" class="btn danger" id="clearBtn">Clear all data</button>
+    </p>
+  </div>
+
+  <div class="card" id="printCard" aria-labelledby="export-h">
+    <h3 id="export-h" class="no-print">3-day diary export</h3>
+    <p class="no-print">Print this or copy the text to share with your clinician. It shows the last 3 days in your diary.</p>
+    <div id="printArea" aria-label="Printable 3-day diary">No entries yet.</div>
+    <p class="no-print">
+      <button type="button" class="btn" id="printBtn">🖨 Print 3-day diary</button>
+      <button type="button" class="btn secondary" id="copyBtn">Copy text</button>
+    </p>
+    <p id="copyMsg" aria-live="polite" class="no-print"></p>
+  </div>
+</section>
+
+<!-- FIND CARE -->
+<section id="view-find" class="view" aria-labelledby="find-h">
+  <h2 id="find-h">Find care near you</h2>
+  <p>Enter your ZIP code, then pick Providers or Supplies. Links open in a new tab.</p>
+  <div class="card">
+    <label for="zip">ZIP code (5 digits)</label>
+    <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 48911" aria-describedby="zipMsg">
+    <p id="zipMsg" aria-live="polite"></p>
+    <div class="seg" role="group" aria-label="Providers or supplies" style="background:#eef7f7">
+      <button type="button" id="toggleProviders" aria-pressed="true">Providers</button>
+      <button type="button" id="toggleSupplies" aria-pressed="false">Supplies</button>
+    </div>
+  </div>
+
+  <div id="providersPanel">
+    <div class="grid" id="providerCards"></div>
+    <div class="card">
+      <h3>Compare and check</h3>
+      <p><a id="medicareLink" class="btn secondary" href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare Care Compare ↗</a></p>
+      <p><a id="healthgradesLink" class="btn secondary" href="https://www.healthgrades.com/" target="_blank" rel="noopener noreferrer">Search on Healthgrades ↗</a></p>
+      <p class="muted">Tip: call and ask if they take your insurance, and if they see older adults for bladder care.</p>
+    </div>
+  </div>
+
+  <div id="suppliesPanel" hidden>
+    <div class="grid">
+      <div class="card"><h3>Medical supply stores</h3><p>Pads, pull-ups, briefs, skin cream, and more.</p><p><a class="btn secondary maps-link" data-query="medical supply store" href="https://www.google.com/maps/search/medical+supply+store" target="_blank" rel="noopener noreferrer">Search on Google Maps ↗</a></p></div>
+      <div class="card"><h3>Pharmacies</h3><p>Many pharmacies carry bladder products.</p><p><a class="btn secondary maps-link" data-query="pharmacy" href="https://www.google.com/maps/search/pharmacy" target="_blank" rel="noopener noreferrer">Search on Google Maps ↗</a></p></div>
+      <div class="card"><h3>National Diaper Bank Network</h3><p>Free diapers and period products in many areas. Some banks also help adults — ask.</p><p><a id="diaperBankLink" class="btn secondary" href="https://nationaldiaperbanknetwork.org/" target="_blank" rel="noopener noreferrer">Visit National Diaper Bank ↗</a></p></div>
+      <div class="card"><h3>Eldercare Locator</h3><p>Free help finding local aging services.</p><p><a id="eldercareLink" class="btn secondary" href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">Visit Eldercare Locator ↗</a></p></div>
+    </div>
+
+    <div class="card">
+      <h3>Pads vs. pull-ups vs. briefs</h3>
+      <div class="table-scroll">
+      <table>
+        <caption class="muted" style="text-align:left;padding:6px 0">Choosing a product: fit and absorbency matter most.</caption>
+        <thead><tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">Absorbency</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pads (in underwear)</th><td>Small to moderate leaks</td><td>Light to moderate</td><td>Discreet. Change often to protect skin. Use bladder pads, not period pads — they hold urine better.</td></tr>
+          <tr><th scope="row">Pull-ups (protective underwear)</th><td>Moderate leaks; active people</td><td>Moderate to heavy</td><td>Pull on like underwear. Good if you can get to the toilet and pull them down in time.</td></tr>
+          <tr><th scope="row">Briefs (tab style)</th><td>Heavy leaks; help from a caregiver</td><td>Heavy to overnight</td><td>Tabs make changes easier in bed or a chair. Check fit at legs and waist to stop leaks.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Skin barriers</h3>
+      <p>Urine on skin can cause redness and soreness (dermatitis). Wash gently, pat dry, and use a thin layer of barrier cream (such as zinc oxide or petrolatum) if your clinician agrees. Change wet products soon. See Learn → Skin for more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="view-learn" class="view" aria-labelledby="learn-h">
+  <h2 id="learn-h">Learn</h2>
+  <p>Short, plain-language cards. Pick a topic:</p>
+  <div class="chips" id="learnChips" role="group" aria-label="Filter learn cards"></div>
+  <div id="learnCards"></div>
+
+  <div class="card" id="kegelTimerCard" data-category="Kegels" aria-labelledby="timer-h">
+    <h3 id="timer-h">Guided Kegel timer</h3>
+    <p>Squeeze and hold, then relax. Breathe normally. Do not hold your breath. Stop if you feel pain, and ask your clinician if Kegels are right for you.</p>
+    <div class="timer-face">
+      <div class="timer-phase" id="timerPhase" aria-live="polite">Ready</div>
+      <div class="timer-count"><span id="timerSeconds">—</span></div>
+      <progress id="timerProgress" max="5" value="0" aria-label="Timer progress"></progress>
+      <p>Reps done: <strong id="timerReps">0</strong></p>
+    </div>
+    <p>
+      <button type="button" class="btn" id="timerStart">Start timer</button>
+      <button type="button" class="btn secondary" id="timerStop">Stop</button>
+      <button type="button" class="btn secondary" id="timerReset">Reset count</button>
+    </p>
+    <p class="muted">Each rep: squeeze-hold 5 seconds, relax 5 seconds. Start with a few reps. Quality matters more than count.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="view-about" class="view" aria-labelledby="about-h">
+  <h2 id="about-h">About BladderCare Connect</h2>
+  <p>BladderCare Connect is a free learning tool from the <strong>Combined Research Foundation (CRF)</strong>, made with fellows in the <strong>Telegeriatric Research Fellowship (TGRF)</strong>. Our goal is kind, clear bladder health help for older adults and caregivers.</p>
+
+  <div class="card">
+    <h3>Support this work</h3>
+    <p>CRF is a nonprofit. Your gift helps keep tools like this free.</p>
+    <p><a id="donateBtn" class="btn" href="https://YOUR-DONATION-LINK-HERE" target="_blank" rel="noopener noreferrer">Donate to CRF ↗</a></p>
+    <p class="muted" id="donateNote"></p>
+  </div>
+
+  <div class="card">
+    <h3>Authors and collaborators</h3>
+    <p class="muted">CRF + TGRF collaborator roster. Names marked “placeholder” will be replaced before launch.</p>
+    <div class="grid grid3" id="collaboratorGrid"></div>
+  </div>
+
+  <div class="card">
+    <h3>Privacy</h3>
+    <p>Your diary and text-size choice are saved <strong>only on this device</strong> (in your browser's localStorage). <strong>No data leaves your device.</strong> We do not collect, send, or sell your diary. Clearing your browser data, or tapping “Clear all data” in the Diary, deletes it.</p>
+    <p>Links to Maps, Medicare, Healthgrades, and other sites open those sites, which have their own privacy rules.</p>
+  </div>
+
+  <div class="card">
+    <h3>Disclaimer</h3>
+    <p>This app is for education only and is <strong>not medical advice</strong>. It does not diagnose or treat any condition. Talk with your own clinician about your symptoms, medicines, and care choices. Seek urgent care for the red-flag signs on the Home tab.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><strong>BladderCare Connect</strong> · Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF)</p>
+  <p>Educational only — not medical advice. Your diary stays on this device; no data leaves your device.</p>
+</footer>
+
+<nav class="tabs" aria-label="Main">
+  <div class="inner" role="tablist" aria-label="Main sections">
+    <button type="button" role="tab" data-tab="home" aria-current="page" aria-selected="true"><span class="icon" aria-hidden="true">🏠</span>Home</button>
+    <button type="button" role="tab" data-tab="diary" aria-selected="false"><span class="icon" aria-hidden="true">✏️</span>Diary</button>
+    <button type="button" role="tab" data-tab="find" aria-selected="false"><span class="icon" aria-hidden="true">📍</span>Find Care</button>
+    <button type="button" role="tab" data-tab="learn" aria-selected="false"><span class="icon" aria-hidden="true">📚</span>Learn</button>
+    <button type="button" role="tab" data-tab="about" aria-selected="false"><span class="icon" aria-hidden="true">ℹ️</span>About</button>
+  </div>
+</nav>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var CFG = window.BC_CONFIG || {};
+var LINKS = CFG.LINKS || {};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---- Text size (persisted) ---- */
+var TEXT_KEY="bc_text_size";
+function setTextSize(v){
+  if(["normal","large","xl"].indexOf(v)<0)v="normal";
+  document.documentElement.setAttribute("data-text",v);
+  $$("[data-text-size]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-text-size")===v))});
+  try{localStorage.setItem(TEXT_KEY,v)}catch(e){}
+}
+$$("[data-text-size]").forEach(function(b){b.addEventListener("click",function(){setTextSize(b.getAttribute("data-text-size"))})});
+try{setTextSize(localStorage.getItem(TEXT_KEY)||"normal")}catch(e){setTextSize("normal")}
+
+/* ---- Tabs ---- */
+function showTab(name){
+  $$(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
+  $$("nav.tabs button").forEach(function(b){
+    var on=b.getAttribute("data-tab")===name;
+    b.setAttribute("aria-selected",String(on));
+    if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+  var h=$("#view-"+name+" h2"); if(h){h.setAttribute("tabindex","-1");}
+}
+$$("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"))})});
+$$("[data-goto]").forEach(function(b){b.addEventListener("click",function(){
+  showTab(b.getAttribute("data-goto"));
+  var f=b.getAttribute("data-learn-filter"); if(f)setLearnFilter(f);
+})});
+
+/* ---- Diary (localStorage only) ---- */
+var DIARY_KEY="bc_diary_v1";
+var state={event:"Void",leak:"None",urgency:2};
+function chipGroup(attr,key,parse){
+  $$("[data-"+attr+"]").forEach(function(b){b.addEventListener("click",function(){
+    state[key]=parse?parse(b.getAttribute("data-"+attr)):b.getAttribute("data-"+attr);
+    $$("[data-"+attr+"]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+  })});
+}
+chipGroup("event","event"); chipGroup("leak","leak"); chipGroup("urgency","urgency",Number);
+
+function loadEntries(){try{var v=JSON.parse(localStorage.getItem(DIARY_KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function saveEntries(list){try{localStorage.setItem(DIARY_KEY,JSON.stringify(list))}catch(e){}}
+function nowLocalValue(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());}
+$("#f-datetime").value=nowLocalValue();
+
+$("#diaryForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var dt=$("#f-datetime").value;
+  if(!dt){$("#diaryMsg").textContent="Please add a date and time.";return;}
+  var entry={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),datetime:dt,event:state.event,
+    fluid:$("#f-fluid").value,oz:Number($("#f-oz").value)||0,leak:state.leak,
+    urgency:state.urgency,trigger:$("#f-trigger").value};
+  var list=loadEntries(); list.push(entry);
+  list.sort(function(a,b){return a.datetime<b.datetime?-1:1});
+  saveEntries(list); renderDiary();
+  $("#diaryMsg").innerHTML='<span class="ok">Saved ✓</span>';
+  $("#f-datetime").value=nowLocalValue();
+});
+
+function fmtDT(s){var d=new Date(s);return isNaN(d)?s:d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
+function barRow(label,count,max,cls){
+  var pct=max>0?Math.round(count/max*100):0;
+  return '<div class="bar-row"><span>'+esc(label)+'</span><div class="bar-track" role="img" aria-label="'+esc(label)+": "+count+'"><div class="bar-fill '+(cls||"")+'" style="width:'+pct+'%"></div></div><strong>'+count+"</strong></div>";
+}
+function exportText(list){
+  if(!list.length)return "BladderCare Connect — 3-day bladder diary\nNo entries yet.";
+  var sorted=list.slice().sort(function(a,b){return a.datetime<b.datetime?-1:1});
+  var last=new Date(sorted[sorted.length-1].datetime); last.setHours(23,59,59,999);
+  var start=new Date(last); start.setDate(start.getDate()-2); start.setHours(0,0,0,0);
+  var rows=sorted.filter(function(e){var d=new Date(e.datetime);return d>=start&&d<=last;});
+  var lines=["BladderCare Connect — 3-day bladder diary",
+    "Dates: "+start.toLocaleDateString()+" to "+last.toLocaleDateString(),
+    "Educational tool only — not medical advice. Diary kept on patient's device.","","Date/time | Event | Fluid | Leak | Urgency (1-3) | Trigger"];
+  rows.forEach(function(e){
+    lines.push(fmtDT(e.datetime)+" | "+e.event+" | "+(e.fluid&&e.fluid!=="None"?e.fluid+" "+(e.oz||0)+" oz":"—")+" | "+e.leak+" | "+e.urgency+" | "+e.trigger);
+  });
+  var leaks=rows.filter(function(e){return e.leak&&e.leak!=="None"}).length;
+  var voids=rows.filter(function(e){return /Void/.test(e.event)}).length;
+  lines.push("","Totals (3 days): "+rows.length+" entries, "+voids+" voids, "+leaks+" leaks.");
+  return lines.join("\n");
+}
+function renderDiary(){
+  var list=loadEntries().slice().sort(function(a,b){return a.datetime<b.datetime?1:-1});
+  var box=$("#entryList");
+  if(!list.length){box.innerHTML='<p class="muted">No entries yet.</p>';}
+  else box.innerHTML=list.map(function(e){
+    return '<div class="entry" style="border-bottom:1px solid var(--line);padding:10px 0"><div><strong>'+esc(fmtDT(e.datetime))+" · "+esc(e.event)+"</strong><br>"+
+      '<span class="muted">Fluid: '+esc(e.fluid)+(e.oz?" "+esc(e.oz)+" oz":"")+" · Leak: "+esc(e.leak)+" · Urgency: "+esc(e.urgency)+"/3 · Trigger: "+esc(e.trigger)+"</span></div>"+
+      '<button type="button" class="btn secondary small" data-delete="'+esc(e.id)+'" aria-label="Delete entry from '+esc(fmtDT(e.datetime))+'">Delete</button></div>';
+  }).join("");
+  $$("[data-delete]",box).forEach(function(b){b.addEventListener("click",function(){
+    saveEntries(loadEntries().filter(function(e){return e.id!==b.getAttribute("data-delete")}));
+    renderDiary(); $("#diaryMsg").textContent="Entry deleted.";
+  })});
+
+  var voids=list.filter(function(e){return /Void/.test(e.event)}).length;
+  var leaks=list.filter(function(e){return e.leak&&e.leak!=="None"}).length;
+  var drinks=list.filter(function(e){return e.fluid&&e.fluid!=="None"}).length;
+  var oz=list.reduce(function(s,e){return s+(Number(e.oz)||0)},0);
+  $("#summaryCounts").innerHTML=list.length?
+    "<p><strong>"+list.length+"</strong> entries · <strong>"+voids+"</strong> voids · <strong>"+leaks+"</strong> leaks · <strong>"+drinks+"</strong> drinks ("+oz+" oz total)</p>":
+    '<p class="muted">No entries yet. Log one above, or load demo data to see how it works.</p>';
+
+  var day=0,night=0;
+  list.forEach(function(e){var h=new Date(e.datetime).getHours(); if(h>=6&&h<22)day++;else night++;});
+  $("#dayNightChart").innerHTML=barRow("Day",day,Math.max(day,night),"")+barRow("Night",night,Math.max(day,night),"night");
+
+  var triggers=["Cough","Sneeze","Couldn't reach toilet","Unknown"];
+  var counts=triggers.map(function(t){return list.filter(function(e){return e.trigger===t}).length});
+  var max=Math.max.apply(null,counts.concat([0]));
+  $("#triggerChart").innerHTML=triggers.map(function(t,i){return barRow(t,counts[i],max,"trigger")}).join("");
+  $("#printArea").textContent=exportText(loadEntries());
+}
+$("#demoBtn").addEventListener("click",function(){
+  var demo=[],base=new Date(); base.setMinutes(0,0,0);
+  var samples=[
+    [-50,"Drink","Coffee",8,"None",1,"Unknown"],[-48,"Void","None",0,"Small",2,"Cough"],
+    [-45,"Drink","Water",12,"None",1,"Unknown"],[-43,"Void","None",0,"None",2,"Unknown"],
+    [-38,"Leak","None",0,"Moderate",3,"Couldn't reach toilet"],[-30,"Void","None",0,"Small",2,"Sneeze"],
+    [-26,"Drink","Water",8,"None",1,"Unknown"],[-24,"Void","None",0,"None",2,"Unknown"],
+    [-18,"Void","None",0,"Small",3,"Couldn't reach toilet"],[-10,"Drink","Tea",8,"None",1,"Unknown"],
+    [-8,"Void","None",0,"None",2,"Cough"],[-2,"Void","None",0,"Small",2,"Unknown"]
+  ];
+  samples.forEach(function(s,i){var d=new Date(base.getTime()+s[0]*3600000);
+    var p=function(n){return String(n).padStart(2,"0")};
+    demo.push({id:"demo-"+i+"-"+Date.now(),datetime:d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes()),
+      event:s[1],fluid:s[2],oz:s[3],leak:s[4],urgency:s[5],trigger:s[6]});});
+  saveEntries(loadEntries().concat(demo)); renderDiary();
+  $("#diaryMsg").innerHTML='<span class="ok">Demo data loaded. This is sample data, not yours. Clear it any time.</span>';
+});
+$("#clearBtn").addEventListener("click",function(){
+  if(!window.confirm("Delete all diary entries on this device? This cannot be undone."))return;
+  saveEntries([]); renderDiary(); $("#diaryMsg").textContent="All diary data cleared from this device.";
+});
+$("#printBtn").addEventListener("click",function(){window.print();});
+$("#copyBtn").addEventListener("click",function(){
+  var text=$("#printArea").textContent;
+  function done(){$("#copyMsg").innerHTML='<span class="ok">Copied ✓ Paste it into a message or note for your clinician.</span>';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){$("#copyMsg").textContent="Copy did not work here. Use Print instead.";}
+    document.body.removeChild(ta);}
+});
+renderDiary();
+
+/* ---- Find Care ---- */
+var PROVIDERS=[
+  {name:"Urologist",desc:"Bladder, prostate, and urinary tract specialist."},
+  {name:"Urogynecologist",desc:"Pelvic floor and bladder care for women."},
+  {name:"Geriatrician",desc:"Doctor for older adults; reviews medicines and overall health."},
+  {name:"Pelvic Floor Physical Therapist",desc:"Trains pelvic floor muscles; helps with Kegels and habits."}
+];
+function mapsURL(query,zip){
+  var base=LINKS.googleMapsSearch||"https://www.google.com/maps/search/";
+  var q=query+(zip?" near "+zip:"");
+  return base+encodeURIComponent(q);
+}
+function validZIP(z){return /^\d{5}$/.test(z);}
+function renderProviders(zip){
+  $("#providerCards").innerHTML=PROVIDERS.map(function(p){
+    return '<div class="card"><h3>'+esc(p.name)+"</h3><p>"+esc(p.desc)+'</p><p><a class="btn secondary" target="_blank" rel="noopener noreferrer" href="'+esc(mapsURL(p.name,zip))+'">Search on Google Maps'+(zip?" near "+esc(zip):"")+" ↗</a></p></div>";
+  }).join("");
+  $$(".maps-link").forEach(function(a){a.href=mapsURL(a.getAttribute("data-query"),zip);});
+}
+if(LINKS.medicareCareCompare)$("#medicareLink").href=LINKS.medicareCareCompare;
+if(LINKS.healthgradesSearch)$("#healthgradesLink").href=LINKS.healthgradesSearch;
+if(LINKS.nationalDiaperBank)$("#diaperBankLink").href=LINKS.nationalDiaperBank;
+if(LINKS.eldercareLocator)$("#eldercareLink").href=LINKS.eldercareLocator;
+renderProviders("");
+$("#zip").addEventListener("input",function(){
+  var z=this.value.trim(),msg=$("#zipMsg");
+  if(!z){msg.textContent="Enter a 5-digit ZIP to search near you.";msg.className="muted";renderProviders("");return;}
+  if(!validZIP(z)){msg.textContent="Please enter a valid 5-digit ZIP code (numbers only).";msg.className="error";return;}
+  msg.textContent="Showing searches near ZIP "+z+".";msg.className="ok";renderProviders(z);
+});
+function setFindMode(providers){
+  $("#providersPanel").hidden=!providers; $("#suppliesPanel").hidden=providers;
+  $("#toggleProviders").setAttribute("aria-pressed",String(providers));
+  $("#toggleSupplies").setAttribute("aria-pressed",String(!providers));
+}
+$("#toggleProviders").addEventListener("click",function(){setFindMode(true)});
+$("#toggleSupplies").addEventListener("click",function(){setFindMode(false)});
+
+/* ---- Learn ---- */
+var LEARN=[
+ {cat:"Types",title:"Stress leaks",body:"Leaks with cough, sneeze, laugh, or lifting. Pelvic floor muscles may be weak. Kegels and pelvic floor therapy can help."},
+ {cat:"Types",title:"Urge leaks (overactive bladder)",body:"A sudden strong urge, then a leak before you reach the toilet. Bladder training, timed trips, and medicine review may help. Ask your clinician."},
+ {cat:"Types",title:"Overflow leaks",body:"The bladder does not empty well, so it dribbles or leaks often. Causes include prostate growth or weak bladder muscle. This needs a clinician check."},
+ {cat:"Types",title:"Functional leaks",body:"The bladder works, but getting to the toilet is hard — due to mobility, clothing, distance, or memory. Clear paths, grab bars, and easy clothing help."},
+ {cat:"Types",title:"Mixed leaks",body:"More than one type at once, often stress plus urge. Many people have mixed leaks. A diary helps your clinician sort out the pattern."},
+ {cat:"Daily",title:"Timed voiding",body:"Go to the toilet on a schedule, such as every 2–3 hours while awake, even if the urge is mild. This can prevent leaks and rushing."},
+ {cat:"Daily",title:"Bladder training",body:"When urge hits, pause, squeeze your pelvic floor, breathe slowly, and wait for the urge wave to pass. Then walk calmly to the toilet. Slowly stretch time between trips with clinician guidance."},
+ {cat:"Daily",title:"Diet and caffeine",body:"Coffee, tea, soda, energy drinks, alcohol, and spicy or acidic foods bother some bladders. Use your diary to spot your triggers. Cut back slowly — do not quit fluids."},
+ {cat:"Daily",title:"Hydration: do not restrict fluids",body:"Do not drink less water to stop leaks. Too little fluid can cause dehydration, constipation, and stronger-smelling urine that irritates the bladder. Ask your clinician how much fluid is right for you."},
+ {cat:"Daily",title:"Constipation and medicines",body:"Straining and a full bowel press on the bladder. Fiber, fluids, and movement help. Some medicines affect the bladder — bring your full list to visits. Do not stop a medicine on your own."},
+ {cat:"Kegels",title:"Kegel step guide",body:"1) Find the muscles: imagine stopping urine flow or holding in gas. 2) Squeeze and lift for 3–5 seconds. 3) Relax fully for 3–5 seconds. 4) Repeat 8–12 times, a few times a day. Keep belly, thighs, and buttocks relaxed. Breathe normally. Use the guided timer below."},
+ {cat:"Skin",title:"Skin care and dermatitis",body:"Wet skin breaks down fast. Change wet products soon. Wash with lukewarm water and gentle cleanser, pat dry, and use a thin barrier cream if your clinician agrees. Watch for redness, rash, or sores (dermatitis) and report them."},
+ {cat:"Skin",title:"Odor control",body:"Change products often, wash skin gently, and air out the room. Seal used products in a bag before trash. Strong or new odor with fever or pain can signal infection — seek care."},
+ {cat:"Skin",title:"Home safety",body:"Keep a clear, lit path to the toilet. Use night-lights, grab bars, and a raised toilet seat if needed. Wear firm, low-heeled shoes. A bedside urinal or commode can help at night."},
+ {cat:"Caregiver",title:"Communication with dignity",body:"Use calm, private words: “Would you like help to the bathroom?” Avoid shaming or rushing. Offer choices, protect privacy, and keep routines steady. Leaks are a health issue, not a behavior problem."},
+ {cat:"Caregiver",title:"Fall risk",body:"Rushing to the toilet raises fall risk, especially at night. Plan timed trips, keep paths clear and lit, and review medicines that cause dizziness with the clinician. Report any fall."},
+ {cat:"Caregiver",title:"Caregiver checklist",body:"Keep supplies within reach, track the diary together, note skin changes, and bring the 3-day printout to visits. Take breaks and ask for help — caregiver health matters too."}
+];
+var FILTERS=["All","Types","Daily","Kegels","Skin","Caregiver","Videos"];
+var currentFilter="All";
+$("#learnChips").innerHTML=FILTERS.map(function(f){
+  return '<button type="button" class="chip" data-filter="'+f+'" aria-pressed="'+String(f==="All")+'">'+f+"</button>";
+}).join("");
+function videoCards(){
+  var vids=Array.isArray(CFG.VIDEOS)?CFG.VIDEOS:[];
+  if(!vids.length)return '<div class="card"><h3>Videos</h3><p class="muted">No videos added yet. Coordinator: add verified links in config.js.</p></div>';
+  return vids.map(function(v){
+    return '<article class="card" data-category="Videos"><span class="badge">'+(v.placeholder?"Placeholder — replace with verified link":"Video")+'</span>'+
+      "<h3>"+esc(v.title)+"</h3><p class=\"muted\">"+esc(v.source||"")+(v.length&&v.length!=="—"?" · "+esc(v.length):"")+(v.topic?" · "+esc(v.topic):"")+"</p>"+
+      '<p><a class="btn secondary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Watch video ↗</a></p></article>';
+  }).join("");
+}
+function renderLearn(){
+  var cards=LEARN.filter(function(c){return currentFilter==="All"||c.cat===currentFilter})
+    .map(function(c){return '<article class="card" data-category="'+esc(c.cat)+'"><span class="badge">'+esc(c.cat)+"</span><h3>"+esc(c.title)+"</h3><p>"+esc(c.body)+"</p></article>";}).join("");
+  if(currentFilter==="All"||currentFilter==="Videos")cards+=videoCards();
+  $("#learnCards").innerHTML=cards||'<p class="muted">No cards in this topic yet.</p>';
+  $("#kegelTimerCard").style.display=(currentFilter==="All"||currentFilter==="Kegels")?"":"none";
+  $$("#learnChips .chip").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-filter")===currentFilter))});
+}
+function setLearnFilter(f){if(FILTERS.indexOf(f)>=0){currentFilter=f;renderLearn();}}
+$$("#learnChips .chip").forEach(function(b){b.addEventListener("click",function(){setLearnFilter(b.getAttribute("data-filter"))})});
+renderLearn();
+
+/* ---- Kegel timer: squeeze-hold / relax ---- */
+var timer={id:null,phase:"ready",left:0,reps:0};
+function timerUI(){
+  $("#timerPhase").textContent=timer.phase==="hold"?"Squeeze and hold":timer.phase==="relax"?"Relax":"Ready";
+  $("#timerSeconds").textContent=timer.phase==="ready"?"—":timer.left+" sec";
+  $("#timerProgress").value=timer.phase==="ready"?0:(5-timer.left);
+  $("#timerReps").textContent=timer.reps;
+  $("#timerStart").textContent=timer.id?"Timer running…":"Start timer";
+}
+function timerTick(){
+  timer.left--;
+  if(timer.left<=0){
+    if(timer.phase==="hold"){timer.phase="relax";timer.left=5;}
+    else{timer.reps++;timer.phase="hold";timer.left=5;}
+  }
+  timerUI();
+}
+$("#timerStart").addEventListener("click",function(){
+  if(timer.id)return;
+  timer.phase="hold";timer.left=5;timerUI();
+  timer.id=setInterval(timerTick,1000);
+});
+$("#timerStop").addEventListener("click",function(){
+  if(timer.id)clearInterval(timer.id); timer.id=null; timer.phase="ready"; timer.left=0; timerUI();
+});
+$("#timerReset").addEventListener("click",function(){timer.reps=0;timerUI();});
+timerUI();
+
+/* ---- About: donation + collaborators from config ---- */
+var donate=CFG.DONATION_URL||"https://YOUR-DONATION-LINK-HERE";
+$("#donateBtn").href=donate;
+if(/YOUR-DONATION-LINK-HERE/.test(donate))$("#donateNote").textContent="Placeholder link — coordinator: set DONATION_URL in config.js before launch.";
+var collabs=Array.isArray(CFG.COLLABORATORS)?CFG.COLLABORATORS:[];
+$("#collaboratorGrid").innerHTML=collabs.map(function(c){
+  return '<div class="card" style="margin:0"><h3>'+esc(c.name)+"</h3><p>"+esc(c.role)+'</p><p class="muted">'+esc(c.affiliation)+"</p></div>";
+}).join("")||'<p class="muted">Roster coming soon.</p>';
+})();
+</script>
+</body>
+</html>

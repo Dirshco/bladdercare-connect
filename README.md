@@ -1,0 +1,82 @@
+# BladderCare Connect
+
+Static, mobile-first web app for bladder-health education for older adults and caregivers.
+Plain language (about grade 6–8), navy/teal warm design, WCAG-minded contrast,
+48px+ touch targets, text-size toggle (Normal / Large / XL, saved on device).
+
+**Educational only — not medical advice.** A disclaimer banner and footer say so on every view.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole app: Home, Diary, Find Care, Learn, About (bottom 5-tab nav). Styles and script are inline. |
+| `config.js` | **Single editable file** for the coordinator: donation URL, videos, collaborators, external links. |
+| `README.md` | This file. |
+
+No build step. No dependencies. Works as plain static files.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+cd bladdercare-connect
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## Deploy (GitHub Pages)
+
+Coordinator handles deployment — do not push from here without approval.
+
+1. Put `index.html`, `config.js`, and `README.md` in the repo (root or `/docs`).
+2. GitHub repo → **Settings → Pages** → deploy from the branch/folder containing `index.html`.
+3. Visit the Pages URL and test on a phone: tabs, diary save, ZIP search, print view.
+
+## Before launch — coordinator checklist
+
+Edit **only `config.js`**:
+
+- [ ] `DONATION_URL` — replace `https://YOUR-DONATION-LINK-HERE` with the real CRF donation link.
+- [ ] `VIDEOS` — replace every `[PLACEHOLDER]` entry with a **verified** video
+      (real title, source, URL, length) and set `placeholder: false` (or remove the flag).
+- [ ] `COLLABORATORS` — replace placeholder names/roles with the real CRF + TGRF roster.
+- [ ] `LINKS` — verify Medicare Care Compare, Healthgrades, National Diaper Bank,
+      and Eldercare Locator URLs still resolve.
+- [ ] Clinical review of all Learn cards and red-flag wording.
+- [ ] Test print export (Diary → Print 3-day diary) and Copy text on iOS/Android.
+
+## Features
+
+- **Home** — greeting, quick cards (Log event, Find care, Learn videos, Caregiver guide),
+  collapsible red-flag banner (can't urinate, blood, fever/chills, sudden confusion, back pain).
+- **Diary** — 2-tap log (pick event → Save), date/time, fluid type/oz, leak amount
+  (None/Small/Moderate/Large), urgency 1–3, trigger (cough/sneeze/couldn't reach/unknown);
+  list + delete, summary with CSS-bar charts (day vs. night, triggers, counts),
+  printable 3-day export (`window.print` print view + copy-text), Load Demo Data, Clear data.
+- **Find Care** — 5-digit ZIP validation; Providers vs. Supplies toggle.
+  Providers: Urologist, Urogynecologist, Geriatrician, Pelvic Floor PT with Google Maps
+  search links using the ZIP, plus Medicare Care Compare and Healthgrades links.
+  Supplies: Maps links for medical supply/pharmacy, National Diaper Bank, Eldercare Locator,
+  and a pads vs. pull-ups vs. briefs comparison (absorbency, skin barriers).
+- **Learn** — filter chips (All/Types/Daily/Kegels/Skin/Caregiver/Videos); cards for
+  stress/urge/overflow/functional/mixed types; timed voiding, bladder training,
+  diet/caffeine, hydration (don't restrict fluids); Kegel step guide + guided
+  squeeze-hold-relax timer (start/stop/reset, rep count); skin/dermatitis/odor/home safety;
+  caregiver communication and fall risk. Video cards render from `config.js` `VIDEOS`.
+- **About** — CRF donation card (`DONATION_URL`, opens new tab), CRF + TGRF collaborator
+  roster grid from `config.js`, disclaimer, and privacy note.
+
+## Privacy
+
+Diary entries and text-size preference are stored **only in the browser's localStorage
+on the user's device**. No data leaves the device; there is no backend, account, or analytics.
+"Clear all data" in the Diary deletes entries. External links (Maps, Medicare, etc.)
+open third-party sites with their own privacy policies.
+
+## Accessibility
+
+Semantic landmarks, skip link, labeled controls, `aria-pressed` toggles/chips,
+`aria-live` status messages, visible focus outlines, 48px+ targets,
+bottom tab bar with `aria-current`, and a persisted Normal/Large/XL text toggle.
