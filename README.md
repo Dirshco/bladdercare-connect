@@ -86,3 +86,7 @@ Audit pass (viewport/alt/aria/rel clean), PWA `manifest.json` + `icon.svg`, JSON
 
 ## v2 (Dec 20, 2026)
 Onboarding (skippable/replayable), store-grade privacy.html + terms.html, colorful Learn tiles/search/progress/quiz, Urge SOS, timed-voiding reminders + notifications, 6-week bladder training, pelvic-floor levels/streaks, caffeine/evening-fluid insights, 7-day doctor report + share, product size finder, travel/nighttime checklists, symptom check, caregiver mode, goals/streaks/badges. All localStorage-only; educational, not medical advice; clinical review still needed.
+
+
+## v4 professional polish (Dec 20, 2026, Qwen recommendations, Capacitor path)
+Senior design system (warm off-white/navy/sage/coral/calm blue, 48px+ targets, fill/pop micro-interactions, reduced-motion respect), garden/water-drop progress with dignified badges (Seedling→Strong Oak) and forgiving streak freeze, plain-language smart insights (caffeine after 2 PM, evening fluids), guarded voice-to-text diary, Read Aloud TTS (Learn + symptom check), caregiver PIN lock summary view, onboarding "I Understand" disclaimer checkbox, Urge SOS slowing vibration pattern, WebCrypto passphrase-encrypted backup/restore (AES-GCM/PBKDF2), polished print stylesheet for clinician PDF reports, `ASO-STORE-ASSETS.md`, and `audit.py` QA/a11y/contrast checks. Native-only: background notifications, HealthKit/Google Fit, biometrics, SQLite/E2EE cloud, caregiver sync — see ASO doc.

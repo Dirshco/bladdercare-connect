@@ -7,7 +7,7 @@
 <title>BladderCare Connect</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a5c60">
+<meta name="theme-color" content="#1e3a5f">
 <style>
 :root{
   --navy:#0f2a44; --navy2:#163a5c; --teal:#0a5c60; --teal-dark:#07484b;
@@ -113,6 +113,47 @@ progress{width:100%;height:22px}
 .breath.in{transform:scale(1.22)}
 .goalbar{height:20px;background:#e2e8f0;border-radius:999px;overflow:hidden}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#0a5c60,#65a30d)}
 
+
+/* v4 professional senior design system (Qwen recommendations, Capacitor path) */
+:root{--navy:#1e3a5f;--navy2:#274b73;--teal:#0f766e;--teal-dark:#115e59;--warm:#faf7f1;--card:#fffdf9;--ink:#17202b;--muted:#425466;--line:#d8e0e8;--sage:#5f8d6e;--sage-bg:#e7f0e8;--coral:#c2410c;--coral-bg:#fff1e8;--calm:#2f6f9f;--calm-bg:#e8f2f9;--radius:18px;--shadow:0 3px 14px rgba(30,58,95,.12)}
+body{background:radial-gradient(1200px 500px at 50% -100px,#e8f2f9,transparent),var(--warm)}
+header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
+.hero{background:linear-gradient(135deg,#1e3a5f,#2f6f9f 58%,#5f8d6e)}
+.hero .btn{background:#ffedd5;color:#7c2d12;border-color:#ffedd5}
+.btn,.chip,.quick,summary,input,select,textarea{min-height:48px}
+.btn{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:active,.chip:active,.tile:active{transform:scale(.98)}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.sage{background:var(--sage);border-color:var(--sage);color:#fff}
+.sos{background:linear-gradient(135deg,#9a3412,#c2410c)}
+.goalbar i{transition:width .8s cubic-bezier(.22,1,.36,1);background:linear-gradient(90deg,var(--calm),var(--sage))}
+.bar-fill{transition:width .8s cubic-bezier(.22,1,.36,1);background:var(--calm)}
+@keyframes bcFill{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@keyframes bcPop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.fill-anim{animation:bcFill .7s ease both;transform-origin:bottom}
+.pop{animation:bcPop .45s ease both}
+.garden{display:flex;gap:16px;align-items:center}
+.drop{width:74px;height:92px;flex:0 0 74px;border:3px solid var(--calm);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;position:relative;overflow:hidden;background:#fff}
+.drop i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#7fb3d5,var(--calm));transition:height .9s cubic-bezier(.22,1,.36,1)}
+.drop span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;z-index:1}
+.badgechip{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;margin:4px;border-radius:999px;background:var(--sage-bg);color:#23402e;border:1px solid var(--sage);font-weight:700}
+.badgechip.locked{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.insight{background:var(--calm-bg);border-left:8px solid var(--calm);border-radius:14px;padding:12px 14px;margin:10px 0}
+.insight.warn{background:var(--coral-bg);border-left-color:var(--coral)}
+.insight.good{background:var(--sage-bg);border-left-color:var(--sage)}
+.voice-live{font-weight:700;color:var(--navy)}
+.pin-row{display:flex;gap:10px;flex-wrap:wrap}.pin-row input{max-width:180px;letter-spacing:.35em;text-align:center;font-size:1.25rem}
+.lockview{text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ @page{margin:14mm}
+ body{font-size:11pt;color:#111}
+ #printCard{border:2px solid #1e3a5f!important;border-radius:8px;padding:18px!important}
+ #printArea{font-size:10.5pt;line-height:1.45;white-space:pre-wrap}
+ #printCard::before{content:"BladderCare Connect — Clinician Report";display:block;font-size:18pt;font-weight:800;color:#1e3a5f;border-bottom:3px solid #5f8d6e;padding-bottom:8px;margin-bottom:12px}
+ #printCard::after{content:"Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF) · crfoundation.us · Educational tool only — not medical advice or diagnosis. Discuss with your clinician.";display:block;margin-top:16px;padding-top:10px;border-top:1px solid #999;font-size:9pt;color:#444}
+}
+
 @media print{
   body{padding:0;background:#fff}
   header,.banner,nav.tabs,footer,.no-print{display:none!important}
@@ -162,6 +203,7 @@ progress{width:100%;height:22px}
     <div class="stat"><b id="statToday">0</b>entries today</div>
     <div class="stat"><b id="statBadges">0</b>badges earned</div>
   </div>
+  <div class="card garden" aria-label="Your garden progress"><div class="drop" aria-hidden="true"><i id="gardenFill" style="height:0%"></i><span id="gardenIcon">🌱</span></div><div><h3 id="gardenTitle">Your garden is starting</h3><p id="gardenText" class="muted">Log entries, read a lesson, or train today — your garden grows with gentle consistency, never shame.</p><p id="streakNote" aria-live="polite"></p></div></div>
   <div class="card"><h3>🎯 Today's goal</h3><p id="goalText">Log 3 entries today.</p><div class="goalbar" aria-hidden="true"><i id="goalFill" style="width:0%"></i></div><p id="badgeText" class="muted"></p>
   <label for="modeSelect">I am using this app as</label><select id="modeSelect"><option value="self">Myself</option><option value="caregiver">A caregiver / family member</option></select></div>
   <div class="card" id="reminderCard"><h3>⏰ Bathroom reminders (timed voiding)</h3>
@@ -180,7 +222,7 @@ progress{width:100%;height:22px}
    <label><input type="checkbox" data-amber="1"> New or worsening leaks</label>
    <label><input type="checkbox" data-amber="1"> Waking 2+ times a night to urinate</label>
    <label><input type="checkbox" data-amber="1"> Skin redness, rash, or sores</label>
-  </div><p><button type="button" class="btn" id="symptomBtn">Check</button></p><p id="symptomOut" aria-live="polite"></p></div>
+  </div><p><button type="button" class="btn" id="symptomBtn">Check</button> <button type="button" class="btn secondary" id="symptomRead">🔊 Read aloud</button></p><p id="symptomOut" aria-live="polite"></p></div>
 
 
   <details class="redflag">
@@ -270,7 +312,8 @@ progress{width:100%;height:22px}
       <option value="None">None</option>
     </select>
 
-    <p style="margin-top:18px"><button type="submit" class="btn">2. Save entry</button></p>
+    <div class="card" style="background:var(--calm-bg)"><h3>🎙 Voice diary (optional)</h3><p>Say for example: “8 oz water” or “small leak coughing”. Voice is processed by your browser/device speech service if available — check the filled fields before saving.</p><p><button type="button" class="btn sage" id="voiceBtn">🎙 Speak entry</button> <button type="button" class="btn secondary" id="voiceStop" hidden>Stop listening</button></p><p id="voiceMsg" class="voice-live" aria-live="polite"></p></div>
+    <p style="margin-top:18px"><button type="submit" class="btn coral">2. Save entry</button></p>
     <p id="diaryMsg" aria-live="polite"></p>
   </form>
 
@@ -443,7 +486,10 @@ progress{width:100%;height:22px}
   <p><button type="button" class="btn secondary" id="backupBtn">⬇ Export backup (JSON)</button>
   <label class="btn secondary" for="restoreFile" style="display:inline-flex">⬆ Restore from backup</label>
   <input id="restoreFile" type="file" accept="application/json,.json" hidden></p>
-  <p id="backupMsg" aria-live="polite"></p></div>
+  <p id="backupMsg" aria-live="polite"></p>  <h3>Encrypted backup (passphrase)</h3><p>Stronger option: encrypt the backup file on this device with a passphrase you choose (WebCrypto AES-GCM). <strong>If you forget the passphrase, the backup cannot be recovered</strong> — not by CRF, not by anyone.</p><label for="backupPass">Backup passphrase (at least 8 characters)</label><input id="backupPass" type="password" autocomplete="new-password" minlength="8"><p><button type="button" class="btn secondary" id="encBackupBtn">🔐 Export encrypted backup</button> <label class="btn secondary" for="encRestoreFile" style="display:inline-flex">🔓 Restore encrypted backup</label><input id="encRestoreFile" type="file" accept="application/json,.json" hidden></p><p id="encBackupMsg" aria-live="polite"></p>
+  <h3>Caregiver PIN lock</h3><p>Optional 4-digit PIN for a caregiver summary view on a shared device. This is a privacy screen, not bank-grade security — anyone with the device and PIN can open it. Diary details stay hidden in caregiver view.</p><div class="pin-row"><input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" aria-label="4 digit caregiver PIN" placeholder="••••"><button type="button" class="btn secondary" id="pinSet">Set / change PIN</button><button type="button" class="btn" id="pinOpen">Open caregiver view</button><button type="button" class="btn danger" id="pinClear">Remove PIN</button></div><p id="pinMsg" aria-live="polite"></p></div>
+  <div class="card" id="caregiverCard" hidden><h3>🤝 Caregiver summary</h3><div id="caregiverSummary"></div><p><button type="button" class="btn secondary" data-goto="find">Travel &amp; nighttime checklists</button> <button type="button" class="btn secondary" id="caregiverLock">Lock caregiver view</button></p></div>
+  <div class="card" style="display:none"><h3>Settings continued</h3></div>
   <div class="card"><h3>Privacy Policy (summary)</h3>
   <p><strong>Effective December 20, 2026.</strong> BladderCare Connect, by the Combined Research Foundation (CRF), has <strong>no account, no tracking, no ads, and no analytics</strong>. Diary entries, goals, checklists, reminders, and settings are stored only in your browser's localStorage on this device and are never sent to CRF or any server. We cannot see, recover, or delete your data — you control it: use “Delete all my app data” above, “Clear all data” in the Diary, or clear browser site data. If you print, copy, or share a report, you choose who receives it. External links (Maps, Medicare, Healthgrades, YouTube, Zeffy) are governed by those sites' policies. This app is intended for adults; children should use it only with a parent/guardian and clinician guidance. Questions: <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>. Full policy: <a href="privacy.html">privacy.html</a>.</p></div>
   <div class="card"><h3>Medical Disclaimer</h3>
@@ -469,7 +515,7 @@ progress{width:100%;height:22px}
 
 <div class="overlay" id="onboard" hidden role="dialog" aria-modal="true" aria-labelledby="obTitle"><div class="sheet">
 <div class="bigic" id="obIcon" aria-hidden="true">💙</div><h2 id="obTitle"></h2><p id="obBody"></p><div id="obExtra"></div>
-<div class="dots" id="obDots" aria-hidden="true"></div>
+<div class="dots" id="obDots" aria-hidden="true"></div><div class="checklist" id="obAgreeWrap" hidden><label><input type="checkbox" id="obAgree"> <span><strong>I understand</strong> this app is for education and self-tracking only. It is not medical advice, diagnosis, or treatment, and I will seek urgent care for warning signs.</span></label></div>
 <p><button type="button" class="btn" id="obNext">Next</button> <button type="button" class="btn secondary" id="obSkip">Skip introduction</button></p>
 </div></div>
 <div class="overlay" id="sosOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="sosTitle"><div class="sheet" style="text-align:center">
@@ -1081,5 +1127,241 @@ if(remSave)remSave.addEventListener("click",function(){
 if(window.BCNative)window.BCNative.migrateToPreferences();
 })();
 </script>
+
+<script>
+/* v4 professional: garden/badges/forgiving streak, smart insights, voice, TTS, PIN, encrypted backup, SOS slowing vibration */
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* Forgiving streak + dignified badges + garden */
+function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function garden(){
+ var entries=get("bc_diary_v1",[]),read=get("bc_read",[]),kegel=get("bc_kegel_days",[]);
+ var days={};entries.forEach(function(e){var d=new Date(e.datetime);if(!isNaN(d))days[dayKey(d)]=1});
+ var streak=0,freezesUsed=0,d=new Date();
+ if(!days[dayKey(d)])d.setDate(d.getDate()-1);
+ while(true){if(days[dayKey(d)]){streak++;d.setDate(d.getDate()-1);}
+  else if(streak>=3&&freezesUsed<1){var prev=new Date(d);prev.setDate(prev.getDate()-1);
+   if(days[dayKey(prev)]){freezesUsed++;d=prev;continue;}break;}
+  else break;}
+ var todayN=entries.filter(function(e){return dayKey(new Date(e.datetime))===dayKey(new Date())}).length;
+ var pct=Math.min(100,Math.round((todayN/3*60)+(read.length?20:0)+(kegel.length?20:0)));
+ var fill=$("#gardenFill");if(fill){fill.style.height=pct+"%";fill.classList.remove("fill-anim");void fill.offsetWidth;fill.classList.add("fill-anim");}
+ var stage=streak>=30?["🌳","Strong Oak","30 days of gentle consistency — remarkable."]:
+  streak>=14?["🌿","Steady Fern","Two weeks of care for yourself."]:
+  streak>=7?["🌷","Blooming Tulip","A full week — your habits are taking root."]:
+  streak>=3?["🌱","Seedling","Three days in — the hardest part is starting, and you did."]:
+  entries.length?["🌱","First Sprout","Every garden starts with one entry."]:
+  ["🌰","Ready to Plant","Log one entry today to plant your first seed."];
+ if($("#gardenIcon"))$("#gardenIcon").textContent=stage[0];
+ if($("#gardenTitle"))$("#gardenTitle").textContent=stage[1]+" · "+streak+"-day streak";
+ if($("#gardenText"))$("#gardenText").textContent=stage[2]+" Today's garden is "+pct+"% full.";
+ if($("#streakNote"))$("#streakNote").innerHTML=freezesUsed?"🧊 <strong>Streak freeze used:</strong> one missed day was forgiven. Rest is part of care.":"Miss a day? After a 3-day streak, one grace day is forgiven automatically — no shame, just continue.";
+ if($("#statStreak"))$("#statStreak").textContent=streak;
+ var badges=[["🌱 Seedling",streak>=3||entries.length>=3],["🌷 Blooming Tulip",streak>=7],["🌿 Steady Fern",streak>=14],["🌳 Strong Oak",streak>=30],["📔 Diary Keeper",entries.length>=10],["📚 Curious Learner",read.length>=5],["💪 Pelvic-Floor Starter",kegel.length>=1],["⭐ Training Week",kegel.length>=7]];
+ var earned=badges.filter(function(b){return b[1]});
+ if($("#statBadges"))$("#statBadges").textContent=earned.length;
+ if($("#badgeText"))$("#badgeText").innerHTML=badges.map(function(b){return '<span class="badgechip'+(b[1]?"":" locked")+'">'+b[0]+(b[1]?" ✓":"")+"</span>"}).join("");
+}
+garden();setInterval(garden,4000);
+document.addEventListener("click",function(){setTimeout(garden,350)});
+
+/* Plain-language smart insights appended under existing insights */
+function smart(){
+ var box=$("#insights");if(!box||$("#smartInsights"))return;
+ var entries=get("bc_diary_v1",[]);if(entries.length<4)return;
+ var byDay={};
+ entries.forEach(function(e){var d=new Date(e.datetime);if(isNaN(d))return;var k=dayKey(d);
+  byDay[k]=byDay[k]||{cafPM:false,eveOz:0,leak:false,night:0};
+  var fluid=(e.fluid||"").toLowerCase();
+  if((fluid==="coffee"||fluid==="tea"||fluid==="soda")&&d.getHours()>=14)byDay[k].cafPM=true;
+  if(d.getHours()>=18)byDay[k].eveOz+=+e.oz||0;
+  if(e.leak&&e.leak!=="None")byDay[k].leak=true;
+  if(d.getHours()>=22||d.getHours()<6)byDay[k].night++;});
+ var days=Object.values(byDay);
+ var cafDays=days.filter(function(x){return x.cafPM}),cafLeak=cafDays.filter(function(x){return x.leak}).length;
+ var eveDays=days.filter(function(x){return x.eveOz>=12}),eveNight=eveDays.filter(function(x){return x.night>0}).length;
+ var html='<div id="smartInsights"><h3>💡 What your diary may be telling you</h3>';
+ if(cafDays.length>=2&&cafLeak>=Math.ceil(cafDays.length/2))
+  html+='<div class="insight warn"><strong>Caffeine after 2 PM:</strong> leaks happened on '+cafLeak+" of "+cafDays.length+' days with afternoon caffeine. Consider decaf after lunch for a week and compare — discuss with your clinician.</div>';
+ if(eveDays.length>=2&&eveNight>=1)
+  html+='<div class="insight warn"><strong>Evening fluids:</strong> on '+eveDays.length+' days you logged 12+ oz after 6 PM, with night trips/leaks on '+eveNight+'. Try front-loading fluids earlier in the day — do not restrict total fluids without clinician advice.</div>';
+ if(!cafDays.length&&!eveDays.length)
+  html+='<div class="insight good"><strong>Steady pattern:</strong> no strong afternoon-caffeine or heavy-evening-fluid pattern yet. Keep logging — patterns need about a week.</div>';
+ html+='<p class="muted">These are gentle pattern hints from your own diary, not a diagnosis.</p></div>';
+ box.insertAdjacentHTML("beforeend",html);
+}
+smart();setInterval(function(){var old=$("#smartInsights");if(old)old.remove();smart();},8000);
+
+/* Read Aloud TTS */
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("Read aloud is not supported in this browser.");return;}
+ speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(text);u.rate=.92;u.lang="en-US";speechSynthesis.speak(u);
+}
+var sr=$("#symptomRead");
+if(sr)sr.addEventListener("click",function(){
+ var out=($("#symptomOut")||{}).textContent||"";
+ speak("Symptom check. Tick anything you have now. Cannot urinate at all. Blood in urine. Fever, chills, or back pain. Sudden confusion. Burning when urinating. New or worsening leaks. Waking two or more times a night. Skin redness, rash, or sores. "+out);
+});
+function addReadButtons(){
+ $$(".learn-card").forEach(function(card){
+  if(card.querySelector("[data-read-aloud]"))return;
+  var p=card.querySelector("p");if(!p)return;
+  var b=document.createElement("button");b.type="button";b.className="btn secondary small";
+  b.setAttribute("data-read-aloud","1");b.textContent="🔊 Read aloud";
+  b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();
+   var title=(card.querySelector("summary")||{}).textContent||"Lesson";
+   speak(title+". "+p.textContent);});
+  p.insertAdjacentElement("afterend",b);
+ });
+}
+addReadButtons();setInterval(addReadButtons,3000);
+
+/* Voice-to-text diary, guarded */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+var voiceBtn=$("#voiceBtn"),voiceStop=$("#voiceStop"),voiceMsg=$("#voiceMsg");
+function setChip(attr,val){$$("["+attr+"]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute(attr)===val?"true":"false")});}
+function parseVoice(t){
+ t=t.toLowerCase();var notes=[];
+ var oz=t.match(/(\d+)\s*(oz|ounce|ounces)/);if(oz){$("#f-oz").value=oz[1];notes.push(oz[1]+" oz");}
+ ["water","coffee","tea","soda","juice","alcohol"].forEach(function(f){
+  if(t.indexOf(f)>=0){$("#f-fluid").value=f[0].toUpperCase()+f.slice(1);notes.push(f);}});
+ if(/leak|wet|accident/.test(t)){setChip("data-event",/void|peed|bathroom/.test(t)?"Void + Leak":"Leak");notes.push("leak");
+  if(/small|a little|drops/.test(t))setChip("data-leak","Small");
+  else if(/large|big|soaked|heavy/.test(t))setChip("data-leak","Large");
+  else setChip("data-leak","Moderate");}
+ else if(/drink|drank|cup|glass/.test(t)){setChip("data-event","Drink");notes.push("drink");}
+ else if(/void|peed|bathroom|toilet|urinated/.test(t)){setChip("data-event","Void");notes.push("void");}
+ if(/cough/.test(t))$("#f-trigger").value="Cough";
+ if(/sneeze/.test(t))$("#f-trigger").value="Sneeze";
+ if(/strong|urgent|hard to hold/.test(t))setChip("data-urgency","3");
+ else if(/mild|slight/.test(t))setChip("data-urgency","1");
+ return notes;
+}
+if(voiceBtn){
+ if(!SR){voiceBtn.disabled=true;voiceBtn.textContent="🎙 Voice not available in this browser";
+  if(voiceMsg)voiceMsg.textContent="Try Chrome/Edge, or use your keyboard microphone.";}
+ else voiceBtn.addEventListener("click",function(){
+  rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;
+  voiceBtn.hidden=true;voiceStop.hidden=false;voiceMsg.textContent="Listening… speak now.";
+  rec.onresult=function(ev){var t=ev.results[0][0].transcript;
+   var notes=parseVoice(t);
+   voiceMsg.textContent="Heard: “"+t+"”"+(notes.length?" — filled: "+notes.join(", ")+". Please check, then Save.":" — please fill the fields manually.");};
+  rec.onerror=function(ev){voiceMsg.textContent="Voice stopped ("+ev.error+"). You can type instead.";};
+  rec.onend=function(){voiceBtn.hidden=false;voiceStop.hidden=true;};
+  try{rec.start();}catch(e){voiceMsg.textContent="Could not start voice. You can type instead.";voiceBtn.hidden=false;voiceStop.hidden=true;}
+ });
+ if(voiceStop)voiceStop.addEventListener("click",function(){if(rec)rec.stop();});
+}
+
+/* Onboarding disclaimer checkbox gate on final slide */
+var obNext=$("#obNext"),obAgree=$("#obAgree"),obWrap=$("#obAgreeWrap");
+function obGate(){
+ var last=obNext&&/Start using/.test(obNext.textContent);
+ if(obWrap)obWrap.hidden=!last;
+ if(obNext)obNext.disabled=!!(last&&obAgree&&!obAgree.checked);
+}
+if(obAgree)obAgree.addEventListener("change",obGate);
+setInterval(obGate,400);obGate();
+
+/* Urge SOS slowing vibration pattern */
+var sosTimers2=[];
+var sosStart2=$("#sosStart");
+if(sosStart2)sosStart2.addEventListener("click",function(){
+ sosTimers2.forEach(clearTimeout);sosTimers2=[];
+ if(!navigator.vibrate)return;
+ var t=0,gap=900;
+ while(t<58000){(function(at){sosTimers2.push(setTimeout(function(){navigator.vibrate(70);},at));})(t);
+  t+=gap;gap=Math.min(2600,gap+180);}
+ sosTimers2.push(setTimeout(function(){navigator.vibrate([120,80,220]);},60000));
+});
+var sosClose2=$("#sosClose");
+if(sosClose2)sosClose2.addEventListener("click",function(){sosTimers2.forEach(clearTimeout);if(navigator.vibrate)navigator.vibrate(0);});
+
+/* Caregiver PIN lock view */
+function pinHash(pin){var h=0;for(var i=0;i<pin.length;i++){h=((h<<5)-h+pin.charCodeAt(i))|0}return "p"+Math.abs(h)}
+function caregiverSummary(){
+ var entries=get("bc_diary_v1",[]),cut=new Date();cut.setDate(cut.getDate()-7);
+ var rows=entries.filter(function(e){return new Date(e.datetime)>=cut});
+ var leaks=rows.filter(function(e){return e.leak&&e.leak!=="None"}).length;
+ var days={};rows.forEach(function(e){days[dayKey(new Date(e.datetime))]=1});
+ var rem=get("bc_reminders",null);
+ $("#caregiverSummary").innerHTML="<p><strong>Last 7 days:</strong> "+rows.length+" entries logged on "+Object.keys(days).length+" day(s); "+leaks+" leak(s) recorded. Diary details are hidden here to protect dignity.</p><p><strong>Timed-voiding schedule:</strong> "+(rem?("every "+rem.interval+" minutes from "+rem.start):"not set")+".</p><p class='muted'>Encourage, don't shame. Bring the 3-day/7-day report from the Diary tab to clinician visits.</p>";
+}
+var pinMsg=$("#pinMsg");
+function pinSay(m){if(pinMsg)pinMsg.innerHTML=m;}
+var pinSet=$("#pinSet"),pinOpen=$("#pinOpen"),pinClear=$("#pinClear"),pinInput=$("#pinInput");
+if(pinSet)pinSet.addEventListener("click",function(){
+ if(!/^\d{4}$/.test(pinInput.value)){pinSay('<span class="error">Enter exactly 4 digits.</span>');return;}
+ set("bc_caregiver_pin",pinHash(pinInput.value));pinInput.value="";pinSay('<span class="ok">Caregiver PIN set ✓</span>');});
+if(pinOpen)pinOpen.addEventListener("click",function(){
+ var saved=get("bc_caregiver_pin","");
+ if(!saved){pinSay('<span class="error">Set a PIN first.</span>');return;}
+ if(pinHash(pinInput.value)!==saved){pinSay('<span class="error">PIN does not match.</span>');return;}
+ pinInput.value="";$("#caregiverCard").hidden=false;caregiverSummary();pinSay('<span class="ok">Caregiver view open.</span>');});
+if(pinClear)pinClear.addEventListener("click",function(){
+ localStorage.removeItem("bc_caregiver_pin");$("#caregiverCard").hidden=true;pinSay("PIN removed.");});
+var lockBtn=$("#caregiverLock");
+if(lockBtn)lockBtn.addEventListener("click",function(){$("#caregiverCard").hidden=true;});
+
+/* Encrypted backup via WebCrypto AES-GCM + PBKDF2 */
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))}
+function unb64(s){var bin=atob(s),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr.buffer}
+async function deriveKey(pass,salt){
+ var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function collectData(){var data={app:"BladderCare Connect",version:4,exportedAt:new Date().toISOString(),data:{}};
+ Object.keys(localStorage).filter(function(k){return k.indexOf("bc_")===0}).forEach(function(k){data.data[k]=localStorage.getItem(k)});return data;}
+var encMsg=$("#encBackupMsg");
+function encSay(m){if(encMsg)encMsg.innerHTML=m;}
+var encBtn=$("#encBackupBtn");
+if(encBtn)encBtn.addEventListener("click",async function(){
+ var pass=($("#backupPass")||{}).value||"";
+ if(pass.length<8){encSay('<span class="error">Use a passphrase of at least 8 characters.</span>');return;}
+ if(!(window.crypto&&crypto.subtle)){encSay('<span class="error">Encryption needs a secure (https) browser context.</span>');return;}
+ try{
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var key=await deriveKey(pass,salt);
+  var cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify(collectData())));
+  var payload={app:"BladderCare Connect",encrypted:true,version:4,kdf:"PBKDF2-SHA256-150k",cipher:"AES-GCM-256",salt:b64(salt.buffer),iv:b64(iv.buffer),data:b64(cipher)};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="bladdercare-encrypted-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  encSay('<span class="ok">Encrypted backup exported ✓ Keep the passphrase somewhere safe — it cannot be recovered.</span>');
+ }catch(e){encSay('<span class="error">Encryption failed in this browser. Use the plain JSON backup and store it privately.</span>');}
+});
+var encFile=$("#encRestoreFile");
+if(encFile)encFile.addEventListener("change",function(){
+ var file=encFile.files&&encFile.files[0];if(!file)return;
+ var pass=($("#backupPass")||{}).value||"";
+ var reader=new FileReader();
+ reader.onload=async function(){
+  try{
+   if(pass.length<8)throw new Error("pass");
+   var payload=JSON.parse(String(reader.result||""));
+   if(!payload.encrypted||payload.app!=="BladderCare Connect")throw new Error("bad");
+   var key=await deriveKey(pass,new Uint8Array(unb64(payload.salt)));
+   var plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(unb64(payload.iv))},key,unb64(payload.data));
+   var parsed=JSON.parse(new TextDecoder().decode(plain));
+   var keys=Object.keys(parsed.data||{}).filter(function(k){return k.indexOf("bc_")===0&&typeof parsed.data[k]==="string"});
+   if(!keys.length)throw new Error("empty");
+   if(!window.confirm("Restore encrypted backup? It replaces current BladderCare data ("+keys.length+" items)."))return;
+   Object.keys(localStorage).filter(function(k){return k.indexOf("bc_")===0}).forEach(function(k){localStorage.removeItem(k)});
+   keys.forEach(function(k){localStorage.setItem(k,parsed.data[k])});
+   location.reload();
+  }catch(e){encSay('<span class="error">Could not decrypt — check the passphrase and file. Nothing was changed.</span>');}
+ };
+ reader.readAsText(file);encFile.value="";
+});
+})();
+</script>
+
 </body>
 </html>
