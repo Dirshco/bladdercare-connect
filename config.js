@@ -32,14 +32,9 @@ window.BC_CONFIG = {
     { title: "5 maneras de aprovechar al máximo su visita al médico (en español)", source: "National Institute on Aging (NIA/NIH)", url: "https://www.youtube.com/watch?v=BincCVl-YsI", length: "Video", topic: "Caregiver" }
   ],
 
-  // TODO(coordinator): Replace placeholders with the real
-  // CRF + TGRF collaborator roster (name, role, affiliation).
+  // Add collaborators here as they are confirmed; only confirmed
+  // names are shown on the live About page.
   COLLABORATORS: [
-    { name: "[Name placeholder]", role: "Project Lead", affiliation: "Combined Research Foundation (CRF)" },
-    { name: "[Name placeholder]", role: "Clinical Reviewer", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
-    { name: "Dr. Malaz Hasan", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
-    { name: "[Name placeholder]", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
-    { name: "[Name placeholder]", role: "Community Partner", affiliation: "[Affiliation placeholder]" },
-    { name: "[Name placeholder]", role: "Design & Accessibility", affiliation: "[Affiliation placeholder]" }
+    { name: "Dr. Malaz Hasan", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" }
   ]
 };

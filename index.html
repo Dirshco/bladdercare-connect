@@ -83,6 +83,33 @@ nav.tabs button[aria-current="page"]{background:var(--teal);color:#fff}
 .timer-count{font-size:1.2rem;font-weight:700}
 progress{width:100%;height:22px}
 #printArea{background:#fff;border:1px dashed var(--muted);border-radius:var(--radius);padding:16px;white-space:pre-wrap;font-family:inherit}
+
+/* v2 colorful interactive */
+.hero{background:linear-gradient(135deg,#0f2a44,#0a5c60 55%,#7b4fa6);color:#fff;border-radius:22px;padding:22px;margin:12px 0;box-shadow:var(--shadow)}
+.hero h3{color:#fff;font-size:1.35rem}.hero .btn{background:#ffb703;color:#3a2a00;border-color:#ffb703}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#fff;border-radius:16px;padding:14px;text-align:center;border-top:6px solid var(--teal);box-shadow:var(--shadow)}
+.stat b{font-size:1.5rem;display:block;color:var(--navy)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{border:0;border-radius:20px;padding:18px;min-height:118px;text-align:left;font:inherit;cursor:pointer;color:#102a43;box-shadow:var(--shadow)}
+.tile .ic{font-size:2rem;display:block}.tile strong{font-size:1.08rem;display:block}.tile small{color:#334e68}
+.tile[aria-pressed="true"]{outline:4px solid var(--navy)}
+.learn-card{border-left:10px solid var(--teal);border-radius:18px}
+.learn-card summary{min-height:48px;cursor:pointer;font-weight:800;color:var(--navy);font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.cat-Types{border-left-color:#7b4fa6}.cat-Daily{border-left-color:#f59e0b}.cat-Kegels{border-left-color:#0a5c60}.cat-Skin{border-left-color:#e56b6f}.cat-Caregiver{border-left-color:#2a9d8f}.cat-Videos{border-left-color:#4361ee}
+.badge.read{background:#dff5e3;color:#14532d;border-color:#65a30d}
+.overlay{position:fixed;inset:0;background:rgba(8,25,42,.72);z-index:100;display:grid;place-items:center;padding:16px}
+.overlay[hidden]{display:none}
+.sheet{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.sheet .bigic{font-size:3.2rem}.dots{display:flex;gap:8px;margin:16px 0}.dots i{width:12px;height:12px;border-radius:50%;background:#cbd5e1}.dots i.on{background:var(--teal)}
+.checklist label{display:flex;gap:12px;align-items:flex-start;font-weight:600;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.checklist input{width:28px;height:28px;flex:0 0 28px;min-height:28px}
+.sos{background:linear-gradient(135deg,#8f1d1d,#e56b6f);color:#fff;border:0;border-radius:20px;padding:18px;width:100%;font:inherit;font-weight:800;cursor:pointer;min-height:64px}
+.breath{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#a7f3d0,#0a5c60);margin:18px auto;display:grid;place-items:center;color:#fff;font-weight:800;transition:transform 4s ease-in-out;text-align:center;padding:12px}
+.breath.in{transform:scale(1.22)}
+.goalbar{height:20px;background:#e2e8f0;border-radius:999px;overflow:hidden}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#0a5c60,#65a30d)}
+
 @media print{
   body{padding:0;background:#fff}
   header,.banner,nav.tabs,footer,.no-print{display:none!important}
@@ -124,6 +151,34 @@ progress{width:100%;height:22px}
   <h2 id="home-h">Hello, and welcome</h2>
   <p>Bladder leaks are common. They are not a normal part of aging that you must just live with, and help is available. You deserve care that respects your dignity.</p>
   <p class="muted">Start with one small step below.</p>
+  <div class="hero"><h3 id="greeting">Your bladder, your pace 💙</h3><p>Small daily steps build confidence. Log, learn, train — privately on this device.</p>
+  <p><button type="button" class="btn" data-goto="diary">Log now</button> <button type="button" class="btn secondary" id="replayOnboardHome">Replay introduction</button></p></div>
+  <button type="button" class="sos" id="sosBtn">🆘 Urge SOS — 60-second calm wave</button>
+  <div class="statgrid" aria-label="Your progress">
+    <div class="stat"><b id="statStreak">0</b>day streak</div>
+    <div class="stat"><b id="statToday">0</b>entries today</div>
+    <div class="stat"><b id="statBadges">0</b>badges earned</div>
+  </div>
+  <div class="card"><h3>🎯 Today's goal</h3><p id="goalText">Log 3 entries today.</p><div class="goalbar" aria-hidden="true"><i id="goalFill" style="width:0%"></i></div><p id="badgeText" class="muted"></p>
+  <label for="modeSelect">I am using this app as</label><select id="modeSelect"><option value="self">Myself</option><option value="caregiver">A caregiver / family member</option></select></div>
+  <div class="card" id="reminderCard"><h3>⏰ Bathroom reminders (timed voiding)</h3>
+  <p>Choose an interval. Reminders work while this app is open; allow notifications for alerts. Discuss your schedule with your clinician.</p>
+  <div class="grid"><div><label for="remInterval">Every</label><select id="remInterval"><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120" selected>2 hours</option><option value="150">2.5 hours</option><option value="180">3 hours</option></select></div>
+  <div><label for="remStart">Start time</label><input id="remStart" type="time" value="08:00"></div></div>
+  <p><button type="button" class="btn" id="remSave">Save reminders</button> <button type="button" class="btn secondary" id="remNotify">Allow notifications</button></p>
+  <p id="remMsg" aria-live="polite"></p><p id="remNext" class="muted"></p></div>
+  <div class="card"><h3>🩺 Symptom check — when to get help</h3><p>Tick anything you have now. This does not diagnose; it helps you decide how quickly to seek care.</p>
+  <div class="checklist" id="symptomList">
+   <label><input type="checkbox" data-red="1"> Cannot urinate at all</label>
+   <label><input type="checkbox" data-red="1"> Blood in urine</label>
+   <label><input type="checkbox" data-red="1"> Fever, chills, or back/flank pain</label>
+   <label><input type="checkbox" data-red="1"> Sudden confusion</label>
+   <label><input type="checkbox" data-amber="1"> Burning when urinating</label>
+   <label><input type="checkbox" data-amber="1"> New or worsening leaks</label>
+   <label><input type="checkbox" data-amber="1"> Waking 2+ times a night to urinate</label>
+   <label><input type="checkbox" data-amber="1"> Skin redness, rash, or sores</label>
+  </div><p><button type="button" class="btn" id="symptomBtn">Check</button></p><p id="symptomOut" aria-live="polite"></p></div>
+
 
   <details class="redflag">
     <summary>⚠ Get care soon if you have these signs</summary>
@@ -222,7 +277,7 @@ progress{width:100%;height:22px}
     <h3>Day vs. night</h3>
     <p class="muted">Day = 6:00 AM–9:59 PM. Night = 10:00 PM–5:59 AM.</p>
     <div id="dayNightChart" aria-label="Day versus night chart"></div>
-    <h3>Triggers</h3>
+    <h3>Insights</h3><div id="insights"></div><h3>Last 7 days — leaks per day</h3><div id="weekChart"></div><h3>Triggers</h3>
     <div id="triggerChart" aria-label="Triggers chart"></div>
   </div>
 
@@ -241,7 +296,7 @@ progress{width:100%;height:22px}
     <div id="printArea" aria-label="Printable 3-day diary">No entries yet.</div>
     <p class="no-print">
       <button type="button" class="btn" id="printBtn">🖨 Print 3-day diary</button>
-      <button type="button" class="btn secondary" id="copyBtn">Copy text</button>
+      <button type="button" class="btn secondary" id="copyBtn">Copy text</button> <button type="button" class="btn secondary" id="weekBtn">7-day doctor report</button> <button type="button" class="btn secondary" id="shareBtn">Share report</button>
     </p>
     <p id="copyMsg" aria-live="polite" class="no-print"></p>
   </div>
@@ -294,21 +349,49 @@ progress{width:100%;height:22px}
       </div>
       <h3>Skin barriers</h3>
       <p>Urine on skin can cause redness and soreness (dermatitis). Wash gently, pat dry, and use a thin layer of barrier cream (such as zinc oxide or petrolatum) if your clinician agrees. Change wet products soon. See Learn → Skin for more.</p>
+      <h3>🧭 Product size finder</h3>
+      <div class="grid"><div><label for="waist">Waist/hip (inches)</label><input id="waist" type="number" min="20" max="80" placeholder="e.g. 38"></div>
+      <div><label for="finderLeak">Usual leak</label><select id="finderLeak"><option>Small</option><option selected>Moderate</option><option>Large / overnight</option></select></div></div>
+      <label for="finderMobility">Mobility</label><select id="finderMobility"><option value="independent">Independent, can pull clothing down</option><option value="help">Needs caregiver help changing</option><option value="bed">Mostly in bed/chair</option></select>
+      <p><button type="button" class="btn" id="finderBtn">Find my product</button></p><p id="finderOut" aria-live="polite"></p>
+      <h3>🧳 Travel / outing kit checklist</h3><div class="checklist" data-checklist="travel">
+      <label><input type="checkbox"> 2 spare products + underwear</label><label><input type="checkbox"> Wipes + small trash bags</label>
+      <label><input type="checkbox"> Barrier cream</label><label><input type="checkbox"> Change of clothes</label>
+      <label><input type="checkbox"> Water bottle</label><label><input type="checkbox"> Know nearest restroom</label></div>
+      <h3>🌙 Nighttime plan</h3><div class="checklist" data-checklist="night">
+      <label><input type="checkbox"> Bathroom trip right before bed (double-void: wait a minute, try again)</label>
+      <label><input type="checkbox"> Night-light + clear path / bedside urinal or commode</label>
+      <label><input type="checkbox"> Overnight product fitted snugly</label>
+      <label><input type="checkbox"> Evening caffeine/alcohol reduced (ask clinician about fluids)</label>
+      <label><input type="checkbox"> Legs elevated in evening if clinician advises</label></div>
+
     </div>
   </div>
 </section>
 
 <!-- LEARN -->
 <section id="view-learn" class="view" aria-labelledby="learn-h">
-  <h2 id="learn-h">Learn</h2>
-  <p>Short, plain-language cards. Pick a topic:</p>
+  <h2 id="learn-h">Learn 🌈</h2>
+  <p>Tap a colorful topic tile. Open a card, read, mark it done — watch your progress grow.</p>
+  <div class="card"><strong id="learnProgressText">0 of 0 lessons read</strong><div class="goalbar"><i id="learnProgressFill" style="width:0%"></i></div></div>
+  <label for="learnSearch">Search lessons</label><input id="learnSearch" type="search" placeholder="Try: caffeine, skin, night, caregiver…">
+  <div class="tiles" id="learnTiles" role="group" aria-label="Lesson topics"></div>
   <div class="chips" id="learnChips" role="group" aria-label="Filter learn cards"></div>
   <div id="learnCards"></div>
 
-  <div class="card" id="kegelTimerCard" data-category="Kegels" aria-labelledby="timer-h">
+  
+  <div class="card" id="trainingCard"><h3>📈 Bladder training plan (6 weeks)</h3>
+  <p>With your clinician's OK, stretch time between trips slowly. Pick your week:</p>
+  <label for="trainWeek">Week</label><select id="trainWeek"><option value="1">Week 1 — every 1.5–2 hours</option><option value="2">Week 2 — add 15 minutes</option><option value="3">Week 3 — add 15 minutes</option><option value="4">Week 4 — toward 2.5–3 hours</option><option value="5">Week 5 — hold steady, practice urge control</option><option value="6">Week 6 — maintain your comfortable interval</option></select>
+  <p id="trainTip"></p><p><button type="button" class="btn secondary" id="trainDone">I practiced urge control today ✓</button></p><p id="trainMsg" aria-live="polite"></p></div>
+  <div class="card"><h3>💊 Medicines that can affect the bladder (education)</h3>
+  <p>Some water pills (diuretics), sleep/allergy medicines, decongestants, some antidepressants, and diabetes medicines can change urination. <strong>Never stop a medicine on your own.</strong> Bring your full list — including vitamins and over-the-counter products — to every visit and ask: “Could any of these affect my bladder?”</p></div>
+  <div class="card" id="quizCard"><h3>🧠 Quick check — 3 questions</h3><div id="quizBox"></div><p id="quizOut" aria-live="polite"></p></div>
+<div class="card" id="kegelTimerCard" data-category="Kegels" aria-labelledby="timer-h">
     <h3 id="timer-h">Guided Kegel timer</h3>
     <p>Squeeze and hold, then relax. Breathe normally. Do not hold your breath. Stop if you feel pain, and ask your clinician if Kegels are right for you.</p>
-    <div class="timer-face">
+    <label for="kegelLevel">Program level</label><select id="kegelLevel"><option value="beginner">Beginner — hold 3s, relax 5s, 6 reps</option><option value="building" selected>Building — hold 5s, relax 5s, 10 reps</option><option value="strong">Strong — hold 8s, relax 8s, 12 reps</option><option value="quick">Quick flicks — hold 1s, relax 1s, 10 reps (urge control)</option></select>
+    <p id="kegelStreak" class="muted"></p><div class="timer-face">
       <div class="timer-phase" id="timerPhase" aria-live="polite">Ready</div>
       <div class="timer-count"><span id="timerSeconds">—</span></div>
       <progress id="timerProgress" max="5" value="0" aria-label="Timer progress"></progress>
@@ -337,20 +420,18 @@ progress{width:100%;height:22px}
 
   <div class="card">
     <h3>Authors and collaborators</h3>
-    <p class="muted">CRF + TGRF collaborator roster. Names marked “placeholder” will be replaced before launch.</p>
+    <p class="muted">Made with CRF and TGRF collaborators.</p>
     <div class="grid grid3" id="collaboratorGrid"></div>
   </div>
 
-  <div class="card">
-    <h3>Privacy</h3>
-    <p>Your diary and text-size choice are saved <strong>only on this device</strong> (in your browser's localStorage). <strong>No data leaves your device.</strong> We do not collect, send, or sell your diary. Clearing your browser data, or tapping “Clear all data” in the Diary, deletes it.</p>
-    <p>Links to Maps, Medicare, Healthgrades, and other sites open those sites, which have their own privacy rules.</p>
-  </div>
-
-  <div class="card">
-    <h3>Disclaimer</h3>
-    <p>This app is for education only and is <strong>not medical advice</strong>. It does not diagnose or treat any condition. Talk with your own clinician about your symptoms, medicines, and care choices. Seek urgent care for the red-flag signs on the Home tab.</p>
-  </div>
+  <div class="card"><h3>Settings</h3>
+  <p><button type="button" class="btn secondary" id="replayOnboard">Replay introduction</button>
+  <button type="button" class="btn danger" id="deleteAllBtn">Delete all my app data</button></p>
+  <p><a class="btn secondary" href="privacy.html">Full Privacy Policy</a> <a class="btn secondary" href="terms.html">Terms &amp; Medical Disclaimer</a></p></div>
+  <div class="card"><h3>Privacy Policy (summary)</h3>
+  <p><strong>Effective December 20, 2026.</strong> BladderCare Connect, by the Combined Research Foundation (CRF), has <strong>no account, no tracking, no ads, and no analytics</strong>. Diary entries, goals, checklists, reminders, and settings are stored only in your browser's localStorage on this device and are never sent to CRF or any server. We cannot see, recover, or delete your data — you control it: use “Delete all my app data” above, “Clear all data” in the Diary, or clear browser site data. If you print, copy, or share a report, you choose who receives it. External links (Maps, Medicare, Healthgrades, YouTube, Zeffy) are governed by those sites' policies. This app is intended for adults; children should use it only with a parent/guardian and clinician guidance. Questions: <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>. Full policy: <a href="privacy.html">privacy.html</a>.</p></div>
+  <div class="card"><h3>Medical Disclaimer</h3>
+  <p>This app is for general education only and is <strong>not medical advice, diagnosis, or treatment</strong>. It does not replace your clinician. Never delay urgent care because of this app: seek emergency care (911 in the U.S.) for inability to urinate, blood in urine, fever/chills, sudden confusion, severe pain, or symptoms that feel severe. Do not start, stop, or change medicines, fluid intake, or exercise programs based on this app without clinician guidance. Content needs ongoing clinical review; report concerns to <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>. Full terms: <a href="terms.html">terms.html</a>.</p></div>
 </section>
 </main>
 
@@ -369,6 +450,17 @@ progress{width:100%;height:22px}
   </div>
 </nav>
 
+
+<div class="overlay" id="onboard" hidden role="dialog" aria-modal="true" aria-labelledby="obTitle"><div class="sheet">
+<div class="bigic" id="obIcon" aria-hidden="true">💙</div><h2 id="obTitle"></h2><p id="obBody"></p><div id="obExtra"></div>
+<div class="dots" id="obDots" aria-hidden="true"></div>
+<p><button type="button" class="btn" id="obNext">Next</button> <button type="button" class="btn secondary" id="obSkip">Skip introduction</button></p>
+</div></div>
+<div class="overlay" id="sosOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="sosTitle"><div class="sheet" style="text-align:center">
+<h2 id="sosTitle">Urge SOS 🌊</h2><p>Stop. Sit or stand still. Squeeze pelvic floor quickly 5 times. Breathe with the circle. The urge wave usually passes in about a minute — then walk calmly.</p>
+<div class="breath" id="breathCircle">Breathe in…</div><p><strong id="sosCount">60</strong> seconds</p>
+<p><button type="button" class="btn" id="sosStart">Start 60 seconds</button> <button type="button" class="btn secondary" id="sosClose">Close</button></p>
+</div></div>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -491,6 +583,18 @@ function renderDiary(){
   var max=Math.max.apply(null,counts.concat([0]));
   $("#triggerChart").innerHTML=triggers.map(function(t,i){return barRow(t,counts[i],max,"trigger")}).join("");
   $("#printArea").textContent=exportText(loadEntries());
+  var all=loadEntries();
+  var caf=all.filter(function(e){return /Coffee|Tea|Soda/.test(e.fluid||"")}).reduce(function(a,e){return a+(Number(e.oz)||0)},0);
+  var eve=all.filter(function(e){return new Date(e.datetime).getHours()>=18}).reduce(function(a,e){return a+(Number(e.oz)||0)},0);
+  var sorted=all.slice().sort(function(a,b){return a.datetime<b.datetime?-1:1});
+  var gaps=[];for(var i=1;i<sorted.length;i++){var g=(new Date(sorted[i].datetime)-new Date(sorted[i-1].datetime))/3600000;if(g>0&&g<12)gaps.push(g);}
+  var avg=gaps.length?(gaps.reduce(function(a,b){return a+b},0)/gaps.length).toFixed(1):"—";
+  $("#insights").innerHTML=all.length?"<p>☕ Caffeine drinks logged: <strong>"+caf+" oz</strong> total · 🌙 Evening fluids (after 6 PM): <strong>"+eve+" oz</strong> · ⏱ Average gap between entries: <strong>"+avg+" hours</strong></p><p class=\"muted\">Patterns to discuss with your clinician — not a diagnosis. Many people find caffeine and late fluids worsen urgency/night trips.</p>":'<p class="muted">Log entries to see caffeine, evening-fluid, and timing patterns.</p>';
+  var days=[];for(var d=6;d>=0;d--){var dt=new Date();dt.setDate(dt.getDate()-d);var key=dt.toDateString();
+    days.push({label:dt.toLocaleDateString([],{weekday:"short"}),n:all.filter(function(e){return new Date(e.datetime).toDateString()===key&&e.leak&&e.leak!=="None"}).length});}
+  var mx=Math.max.apply(null,days.map(function(x){return x.n}).concat([0]));
+  $("#weekChart").innerHTML=days.map(function(x){return barRow(x.label,x.n,mx,"trigger")}).join("");
+  if(window.bcRefresh)window.bcRefresh();
 }
 $("#demoBtn").addEventListener("click",function(){
   var demo=[],base=new Date(); base.setMinutes(0,0,0);
@@ -597,44 +701,73 @@ function videoCards(){
       '<p><a class="btn secondary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Watch video ↗</a></p></article>';
   }).join("");
 }
+var CAT_META={All:["🌈","#e0e7ff","Everything"],Types:["🔍","#ede9fe","Know your leaks"],Daily:["☀️","#fef3c7","Daily habits"],Kegels:["💪","#ccfbf1","Pelvic floor"],Skin:["🧴","#ffe4e6","Skin & safety"],Caregiver:["🤝","#d1fae5","Helping loved ones"],Videos:["▶️","#dbeafe","Watch & learn"]};
+function readSet(){try{return JSON.parse(localStorage.getItem("bc_read")||"[]")}catch(e){return[]}}
+function renderTiles(){
+  $("#learnTiles").innerHTML=FILTERS.map(function(f){var m=CAT_META[f];
+    return '<button type="button" class="tile" data-tile="'+f+'" aria-pressed="'+String(f===currentFilter)+'" style="background:'+m[1]+'"><span class="ic" aria-hidden="true">'+m[0]+'</span><strong>'+f+'</strong><small>'+m[2]+'</small></button>';}).join("");
+  $$("#learnTiles .tile").forEach(function(b){b.addEventListener("click",function(){setLearnFilter(b.getAttribute("data-tile"))})});
+}
 function renderLearn(){
-  var cards=LEARN.filter(function(c){return currentFilter==="All"||c.cat===currentFilter})
-    .map(function(c){return '<article class="card" data-category="'+esc(c.cat)+'"><span class="badge">'+esc(c.cat)+"</span><h3>"+esc(c.title)+"</h3><p>"+esc(c.body)+"</p></article>";}).join("");
-  if(currentFilter==="All"||currentFilter==="Videos")cards+=videoCards();
-  $("#learnCards").innerHTML=cards||'<p class="muted">No cards in this topic yet.</p>';
+  var q=(($("#learnSearch")||{}).value||"").toLowerCase();
+  var read=readSet();
+  var cards=LEARN.filter(function(c){return (q||currentFilter==="All"||c.cat===currentFilter)&&(!q||(c.title+" "+c.body+" "+c.cat).toLowerCase().indexOf(q)>=0)})
+    .map(function(c){var done=read.indexOf(c.title)>=0;var m=CAT_META[c.cat]||CAT_META.All;
+      return '<details class="card learn-card cat-'+esc(c.cat)+'" data-category="'+esc(c.cat)+'"><summary><span aria-hidden="true">'+m[0]+'</span> '+esc(c.title)+' '+(done?'<span class="badge read">✓ Read</span>':'<span class="badge">'+esc(c.cat)+'</span>')+'</summary><p>'+esc(c.body)+'</p><p><button type="button" class="btn secondary small" data-read="'+esc(c.title)+'">'+(done?"Read ✓ (tap to undo)":"Mark as read ✓")+'</button></p></details>';}).join("");
+  if((currentFilter==="All"||currentFilter==="Videos")&&!q)cards+=videoCards();
+  $("#learnCards").innerHTML=cards||'<p class="muted">No lessons match. Try another word or topic.</p>';
+  $$("[data-read]").forEach(function(b){b.addEventListener("click",function(){var r=readSet(),t=b.getAttribute("data-read");
+    r=r.indexOf(t)>=0?r.filter(function(x){return x!==t}):r.concat([t]);
+    try{localStorage.setItem("bc_read",JSON.stringify(r))}catch(e){} renderLearn(); if(window.bcRefresh)window.bcRefresh();})});
+  var total=LEARN.length,doneN=read.filter(function(t){return LEARN.some(function(c){return c.title===t})}).length;
+  $("#learnProgressText").textContent=doneN+" of "+total+" lessons read"+(doneN===total?" — all done, well done! 🏆":"");
+  $("#learnProgressFill").style.width=(total?Math.round(doneN/total*100):0)+"%";
   $("#kegelTimerCard").style.display=(currentFilter==="All"||currentFilter==="Kegels")?"":"none";
   $$("#learnChips .chip").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-filter")===currentFilter))});
+  renderTiles();
 }
 function setLearnFilter(f){if(FILTERS.indexOf(f)>=0){currentFilter=f;renderLearn();}}
 $$("#learnChips .chip").forEach(function(b){b.addEventListener("click",function(){setLearnFilter(b.getAttribute("data-filter"))})});
+$("#learnSearch").addEventListener("input",renderLearn);
 renderLearn();
 
 /* ---- Kegel timer: squeeze-hold / relax ---- */
+var LEVELS={beginner:{hold:3,relax:5,reps:6},building:{hold:5,relax:5,reps:10},strong:{hold:8,relax:8,reps:12},quick:{hold:1,relax:1,reps:10}};
 var timer={id:null,phase:"ready",left:0,reps:0};
+function lvl(){return LEVELS[($("#kegelLevel")||{}).value]||LEVELS.building}
 function timerUI(){
-  $("#timerPhase").textContent=timer.phase==="hold"?"Squeeze and hold":timer.phase==="relax"?"Relax":"Ready";
-  $("#timerSeconds").textContent=timer.phase==="ready"?"—":timer.left+" sec";
-  $("#timerProgress").value=timer.phase==="ready"?0:(5-timer.left);
-  $("#timerReps").textContent=timer.reps;
+  $("#timerPhase").textContent=timer.phase==="hold"?"Squeeze and hold 💪":timer.phase==="relax"?"Relax 🌿":"Ready";
+  $("#timerSeconds").textContent=timer.phase==="ready"?"Goal: "+lvl().reps+" reps":timer.left+" sec";
+  $("#timerProgress").max=timer.phase==="hold"?lvl().hold:lvl().relax;
+  $("#timerProgress").value=timer.phase==="ready"?0:((timer.phase==="hold"?lvl().hold:lvl().relax)-timer.left);
+  $("#timerReps").textContent=timer.reps+" / "+lvl().reps;
   $("#timerStart").textContent=timer.id?"Timer running…":"Start timer";
+  var days=[];try{days=JSON.parse(localStorage.getItem("bc_kegel_days")||"[]")}catch(e){}
+  $("#kegelStreak").textContent=days.length?"Sessions completed on "+days.length+" day(s). Keep going!":"Finish a full set to start your streak.";
 }
 function timerTick(){
   timer.left--;
   if(timer.left<=0){
-    if(timer.phase==="hold"){timer.phase="relax";timer.left=5;}
-    else{timer.reps++;timer.phase="hold";timer.left=5;}
+    if(timer.phase==="hold"){timer.phase="relax";timer.left=lvl().relax;}
+    else{timer.reps++;
+      if(timer.reps>=lvl().reps){clearInterval(timer.id);timer.id=null;timer.phase="ready";
+        var today=new Date().toDateString(),days=[];try{days=JSON.parse(localStorage.getItem("bc_kegel_days")||"[]")}catch(e){}
+        if(days.indexOf(today)<0)days.push(today);try{localStorage.setItem("bc_kegel_days",JSON.stringify(days))}catch(e){}
+        $("#timerPhase").textContent="Set complete 🎉";timerUI();$("#timerPhase").textContent="Set complete 🎉";if(window.bcRefresh)window.bcRefresh();return;}
+      timer.phase="hold";timer.left=lvl().hold;}
   }
   timerUI();
 }
 $("#timerStart").addEventListener("click",function(){
-  if(timer.id)return;
-  timer.phase="hold";timer.left=5;timerUI();
+  if(timer.id)return; if(timer.reps>=lvl().reps)timer.reps=0;
+  timer.phase="hold";timer.left=lvl().hold;timerUI();
   timer.id=setInterval(timerTick,1000);
 });
 $("#timerStop").addEventListener("click",function(){
   if(timer.id)clearInterval(timer.id); timer.id=null; timer.phase="ready"; timer.left=0; timerUI();
 });
 $("#timerReset").addEventListener("click",function(){timer.reps=0;timerUI();});
+$("#kegelLevel").addEventListener("change",function(){timer.reps=0;timerUI();});
 timerUI();
 
 /* ---- About: donation + collaborators from config ---- */
@@ -645,6 +778,185 @@ var collabs=Array.isArray(CFG.COLLABORATORS)?CFG.COLLABORATORS:[];
 $("#collaboratorGrid").innerHTML=collabs.map(function(c){
   return '<div class="card" style="margin:0"><h3>'+esc(c.name)+"</h3><p>"+esc(c.role)+'</p><p class="muted">'+esc(c.affiliation)+"</p></div>";
 }).join("")||'<p class="muted">Roster coming soon.</p>';
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* Onboarding */
+var slides=[
+ {i:"💙",t:"Welcome to BladderCare Connect",b:"Kind, plain-language help for bladder leaks — for older adults and the families who love them. Leaks are common, and help exists."},
+ {i:"✏️",t:"1 · Keep a simple diary",b:"Log drinks, bathroom trips, and leaks in 2 taps for 3 days. Print or share the report with your clinician. It stays only on this device."},
+ {i:"🌈",t:"2 · Learn & train",b:"Colorful short lessons, a guided pelvic-floor timer, bladder training, urge SOS, reminders, skin care, and product help."},
+ {i:"🔒",t:"3 · Private by design",b:"No account. No tracking. No ads. Nothing leaves this device unless you print or share it. This app teaches — it is not medical advice."},
+ {i:"👋",t:"Who is this for?",b:"Choose how you'll use the app. You can change this any time on Home.",extra:"mode"}
+];
+var obIdx=0;
+function obShow(){
+ var sl=slides[obIdx];$("#obIcon").textContent=sl.i;$("#obTitle").textContent=sl.t;$("#obBody").textContent=sl.b;
+ $("#obExtra").innerHTML=sl.extra?'<label for="obMode">I am using this app as</label><select id="obMode"><option value="self">Myself</option><option value="caregiver">A caregiver / family member</option></select>':"";
+ $("#obDots").innerHTML=slides.map(function(_,i){return '<i class="'+(i===obIdx?"on":"")+'"></i>'}).join("");
+ $("#obNext").textContent=obIdx===slides.length-1?"Start using the app ✓":"Next";
+}
+function obOpen(){obIdx=0;$("#onboard").hidden=false;obShow();$("#obNext").focus();}
+function obClose(){var m=$("#obMode");if(m){set("bc_mode",m.value);$("#modeSelect").value=m.value;}
+ set("bc_onboarded",true);$("#onboard").hidden=true;refresh();}
+$("#obNext").addEventListener("click",function(){if(obIdx<slides.length-1){obIdx++;obShow();}else obClose();});
+$("#obSkip").addEventListener("click",obClose);
+$("#replayOnboard").addEventListener("click",obOpen);
+$("#replayOnboardHome").addEventListener("click",obOpen);
+if(!get("bc_onboarded",false))obOpen();
+
+/* Mode */
+$("#modeSelect").value=get("bc_mode","self");
+$("#modeSelect").addEventListener("change",function(){set("bc_mode",this.value);refresh();});
+
+/* Dashboard / streaks / badges */
+function refresh(){
+ var entries=get("bc_diary_v1",[]),today=new Date().toDateString();
+ var todayN=entries.filter(function(e){return new Date(e.datetime).toDateString()===today}).length;
+ var days={};entries.forEach(function(e){days[new Date(e.datetime).toDateString()]=1});
+ var streak=0,d=new Date();
+ if(!days[d.toDateString()])d.setDate(d.getDate()-1);
+ while(days[d.toDateString()]){streak++;d.setDate(d.getDate()-1);}
+ var read=get("bc_read",[]),kegel=get("bc_kegel_days",[]);
+ var badges=[];
+ if(entries.length>=1)badges.push("🌱 First log");
+ if(entries.length>=10)badges.push("📔 Diary keeper");
+ if(streak>=3)badges.push("🔥 3-day streak");
+ if(read.length>=5)badges.push("📚 Curious learner");
+ if(read.length>=17)badges.push("🏆 All lessons");
+ if(kegel.length>=1)badges.push("💪 Pelvic-floor starter");
+ if(kegel.length>=7)badges.push("⭐ Training week");
+ $("#statStreak").textContent=streak;$("#statToday").textContent=todayN;$("#statBadges").textContent=badges.length;
+ $("#goalFill").style.width=Math.min(100,todayN/3*100)+"%";
+ $("#goalText").textContent=todayN>=3?"Goal reached today — well done! 🎉":"Log 3 entries today ("+todayN+" of 3 done).";
+ $("#badgeText").textContent=badges.length?"Badges: "+badges.join(" · "):"Earn your first badge by logging an entry.";
+ $("#greeting").textContent=get("bc_mode","self")==="caregiver"?"Helping with dignity 🤝":"Your bladder, your pace 💙";
+}
+window.bcRefresh=refresh;refresh();
+
+/* Urge SOS */
+var sosId=null,sosLeft=60,breathIn=false;
+function sosStop(){if(sosId)clearInterval(sosId);sosId=null;$("#sosStart").textContent="Start 60 seconds";}
+$("#sosBtn").addEventListener("click",function(){$("#sosOverlay").hidden=false;$("#sosCount").textContent=60;});
+$("#sosClose").addEventListener("click",function(){sosStop();$("#sosOverlay").hidden=true;});
+$("#sosStart").addEventListener("click",function(){
+ sosStop();sosLeft=60;breathIn=true;
+ var c=$("#breathCircle");c.classList.add("in");c.textContent="Breathe in… squeeze";
+ sosId=setInterval(function(){sosLeft--;$("#sosCount").textContent=Math.max(0,sosLeft);
+  if(sosLeft%4===0){breathIn=!breathIn;c.classList.toggle("in",breathIn);c.textContent=breathIn?"Breathe in… squeeze":"Breathe out… relax";}
+  if(sosLeft<=0){sosStop();c.textContent="Wave passed 🌊 Walk calmly now.";set("bc_sos_count",get("bc_sos_count",0)+1);}
+ },1000);
+});
+
+/* Reminders */
+function nextReminder(){
+ var r=get("bc_reminders",null);if(!r)return null;
+ var now=new Date(),start=new Date();var parts=r.start.split(":");start.setHours(+parts[0],+parts[1],0,0);
+ var t=new Date(start);
+ while(t<=now)t=new Date(t.getTime()+r.interval*60000);
+ if(t.getHours()>=22||t.toDateString()!==now.toDateString())return null;
+ return t;
+}
+function remUI(){var n=nextReminder();$("#remNext").textContent=n?"Next reminder today: "+n.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" (then every "+get("bc_reminders",{}).interval+" minutes until 10 PM).":"No reminders set for the rest of today.";}
+$("#remInterval").value=String((get("bc_reminders",{})||{}).interval||120);
+$("#remStart").value=(get("bc_reminders",{})||{}).start||"08:00";
+$("#remSave").addEventListener("click",function(){set("bc_reminders",{interval:+$("#remInterval").value,start:$("#remStart").value});
+ $("#remMsg").innerHTML='<span class="ok">Reminders saved ✓ Keep the app open for alerts.</span>';remUI();});
+$("#remNotify").addEventListener("click",function(){
+ if(!("Notification" in window)){$("#remMsg").textContent="Notifications are not supported in this browser.";return;}
+ Notification.requestPermission().then(function(p){$("#remMsg").textContent=p==="granted"?"Notifications allowed ✓":"Notifications not allowed — in-app reminders still show here.";});
+});
+setInterval(function(){var n=nextReminder();if(!n)return;
+ var key=n.toISOString();if(get("bc_rem_fired","")===key)return;
+ if(Math.abs(Date.now()-n.getTime())<30000){set("bc_rem_fired",key);
+  $("#remMsg").innerHTML="<strong>⏰ Bathroom break time.</strong> Walk calmly — no rushing.";
+  if("Notification" in window&&Notification.permission==="granted")new Notification("BladderCare Connect",{body:"Bathroom break time. Walk calmly — no rushing."});
+  remUI();}
+},20000);
+remUI();
+
+/* Symptom check */
+$("#symptomBtn").addEventListener("click",function(){
+ var red=$$("#symptomList [data-red]:checked").length,amber=$$("#symptomList [data-amber]:checked").length;
+ $("#symptomOut").innerHTML=red?'<span class="error">Please seek urgent care now</span> (urgent care, emergency department, or 911 if severe). Do not wait for a routine visit.':
+  amber?'<strong>Book a clinician visit soon</strong> and bring your 3-day diary. These symptoms deserve evaluation — this app cannot diagnose the cause.':
+  '<span class="ok">No warning signs ticked.</span> Keep learning and logging; mention bladder symptoms at your next visit.';
+});
+
+/* Checklists persist */
+$$("[data-checklist]").forEach(function(box){
+ var name=box.getAttribute("data-checklist"),saved=get("bc_check_"+name,[]);
+ $$("input",box).forEach(function(cb,i){cb.checked=!!saved[i];
+  cb.addEventListener("change",function(){var arr=$$("input",box).map(function(x){return x.checked});set("bc_check_"+name,arr);});});
+});
+
+/* Size finder */
+$("#finderBtn").addEventListener("click",function(){
+ var waist=+$("#waist").value,leak=$("#finderLeak").value,mob=$("#finderMobility").value;
+ var size=!waist?"measure waist/hip":waist<32?"Small (approx. 24–32 in)":waist<44?"Medium (approx. 32–44 in)":waist<58?"Large (approx. 44–58 in)":"XL (approx. 58+ in)";
+ var type=mob!=="independent"?"tab-style briefs (easier caregiver changes)":leak==="Small"?"bladder pads in snug underwear":leak==="Moderate"?"pull-ups (protective underwear)":"heavy/overnight pull-ups or briefs";
+ $("#finderOut").innerHTML="<strong>Suggested starting point:</strong> "+type+", size <strong>"+size+"</strong>. Brands differ — check the package chart, try a sample pack, and ensure snug leg fit without tight marks. Change when wet to protect skin.";
+});
+
+/* Training plan */
+var tips={1:"Go on schedule; when urge comes early, pause, quick-flick squeezes, breathe, wait for the wave to pass.",2:"Stretch gently. Success = calmer urges, not perfection.",3:"Keep diary; note caffeine and evening fluids.",4:"Many people reach a comfortable 2.5–3 hour daytime interval — only if your clinician agrees.",5:"Practice urge control in real life: keys in door, running water.",6:"Maintain. If leaks worsen or you cannot urinate, contact your clinician."};
+function trainUI(){$("#trainTip").textContent=tips[$("#trainWeek").value];}
+$("#trainWeek").value=String(get("bc_train_week",1));trainUI();
+$("#trainWeek").addEventListener("change",function(){set("bc_train_week",+this.value);trainUI();});
+$("#trainDone").addEventListener("click",function(){var n=get("bc_train_days",0)+1;set("bc_train_days",n);
+ $("#trainMsg").innerHTML='<span class="ok">Logged ✓ Practice days: '+n+"</span>";});
+
+/* Quiz */
+var quiz=[
+ {q:"Should you drink much less water to stop leaks?",a:["Yes, restrict fluids","No — dehydration/constipation can worsen symptoms","Only coffee counts"],ok:1,why:"Do not restrict fluids without clinician advice."},
+ {q:"Urge hits suddenly. Best first step?",a:["Rush to the toilet","Stop, squeeze pelvic floor, breathe, let wave pass, then walk calmly","Hold breath and strain"],ok:1,why:"Urge suppression + calm walking prevents falls and leaks."},
+ {q:"Which needs urgent care?",a:["Small leak with cough","Blood in urine or cannot urinate","Waking once at night"],ok:1,why:"Blood, retention, fever, or sudden confusion need urgent evaluation."}
+];
+var quizScore=get("bc_quiz",null);
+$("#quizBox").innerHTML=quiz.map(function(item,qi){
+ return "<p><strong>"+(qi+1)+". "+item.q+"</strong></p>"+item.a.map(function(a,ai){
+  return '<p><button type="button" class="btn secondary" data-quiz="'+qi+":"+ai+'">'+a+"</button></p>";}).join("");
+}).join("");
+var answered={};
+$$("[data-quiz]").forEach(function(b){b.addEventListener("click",function(){
+ var p=b.getAttribute("data-quiz").split(":"),qi=+p[0],ai=+p[1];
+ answered[qi]=ai===quiz[qi].ok;
+ $("#quizOut").innerHTML=(answered[qi]?'<span class="ok">Correct ✓</span> ':'<span class="error">Not quite.</span> ')+quiz[qi].why;
+ if(Object.keys(answered).length===quiz.length){var score=Object.values(answered).filter(Boolean).length;
+  set("bc_quiz",score);$("#quizOut").innerHTML+="<br><strong>Score: "+score+" / 3</strong>"+(score===3?" 🏆":" — review the lessons and try again.");}
+});});
+
+/* Weekly report + share */
+function reportText(days){
+ var entries=get("bc_diary_v1",[]).slice().sort(function(a,b){return a.datetime<b.datetime?-1:1});
+ var cutoff=new Date();cutoff.setDate(cutoff.getDate()-days);
+ var rows=entries.filter(function(e){return new Date(e.datetime)>=cutoff});
+ var lines=["BladderCare Connect — "+days+"-day bladder report","Generated "+new Date().toLocaleString(),"Educational tool only — not medical advice.",""];
+ rows.forEach(function(e){lines.push(new Date(e.datetime).toLocaleString()+" | "+e.event+" | "+(e.fluid!=="None"?e.fluid+" "+e.oz+" oz":"—")+" | Leak: "+e.leak+" | Urgency "+e.urgency+"/3 | "+e.trigger)});
+ var leaks=rows.filter(function(e){return e.leak!=="None"}).length;
+ lines.push("","Totals: "+rows.length+" entries, "+leaks+" leaks.");
+ return lines.join("\n");
+}
+$("#weekBtn").addEventListener("click",function(){$("#printArea").textContent=reportText(7);
+ $("#copyMsg").textContent="7-day report ready above — Print or Copy/Share it for your clinician.";});
+$("#shareBtn").addEventListener("click",function(){
+ var text=$("#printArea").textContent;
+ if(navigator.share)navigator.share({title:"Bladder diary report",text:text}).catch(function(){});
+ else{$("#copyBtn").click();}
+});
+
+/* Delete all */
+$("#deleteAllBtn").addEventListener("click",function(){
+ if(!window.confirm("Delete ALL BladderCare data on this device (diary, goals, settings)? This cannot be undone."))return;
+ Object.keys(localStorage).filter(function(k){return k.indexOf("bc_")===0}).forEach(function(k){localStorage.removeItem(k)});
+ location.reload();
+});
 })();
 </script>
 </body>

@@ -80,3 +80,6 @@ open third-party sites with their own privacy policies.
 Semantic landmarks, skip link, labeled controls, `aria-pressed` toggles/chips,
 `aria-live` status messages, visible focus outlines, 48px+ targets,
 bottom tab bar with `aria-current`, and a persisted Normal/Large/XL text toggle.
+
+## v2 (Dec 20, 2026)
+Onboarding (skippable/replayable), store-grade privacy.html + terms.html, colorful Learn tiles/search/progress/quiz, Urge SOS, timed-voiding reminders + notifications, 6-week bladder training, pelvic-floor levels/streaks, caffeine/evening-fluid insights, 7-day doctor report + share, product size finder, travel/nighttime checklists, symptom check, caregiver mode, goals/streaks/badges. All localStorage-only; educational, not medical advice; clinical review still needed.
