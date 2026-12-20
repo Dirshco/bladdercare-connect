@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BladderCare Connect — Fellows Mission Board</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --sage: #81B29A;
+      --coral: #E07A5F;
+      --gold: #F4B942;
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+    header {
+      background: linear-gradient(135deg, var(--navy), #2d5282);
+      color: #fff;
+      padding: 40px 32px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '💙';
+      position: absolute;
+      right: 32px;
+      top: 32px;
+      font-size: 64px;
+      opacity: 0.3;
+    }
+    header h1 { margin: 0 0 8px 0; font-size: 36px; }
+    header p { margin: 0; opacity: 0.9; font-size: 17px; max-width: 700px; }
+    .badge {
+      display: inline-block;
+      background: var(--coral);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .badge.sage { background: var(--sage); }
+    .badge.gold { background: var(--gold); color: var(--navy); }
+
+    h2 {
+      color: var(--navy);
+      font-size: 26px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2::before {
+      content: '';
+      width: 6px;
+      height: 28px;
+      background: var(--sage);
+      border-radius: 3px;
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .leader-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid var(--border);
+      position: relative;
+      transition: transform 0.2s;
+    }
+    .leader-card:hover { transform: translateY(-4px); }
+    .leader-card.rank-1 { border-color: var(--gold); box-shadow: 0 8px 24px rgba(244, 185, 66, 0.2); }
+    .leader-card.rank-2 { border-color: #C0C0C0; }
+    .leader-card.rank-3 { border-color: #CD7F32; }
+    .rank-badge {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+    }
+    .rank-1 .rank-badge { background: var(--gold); color: var(--navy); }
+    .rank-2 .rank-badge { background: #C0C0C0; }
+    .rank-3 .rank-badge { background: #CD7F32; }
+    .leader-name { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .leader-role { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .leader-points {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--sage);
+      margin: 8px 0;
+    }
+    .leader-points span { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .progress-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage), var(--coral));
+      border-radius: 4px;
+    }
+
+    /* Timeline */
+    .timeline {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-row:last-child { border-bottom: none; }
+    .week-label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 15px;
+    }
+    .milestone { font-size: 15px; }
+    .deadline {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Task Board */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .column {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .column-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .count-pill {
+      background: var(--navy);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .task {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--sage);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .task:hover { transform: translateX(4px); }
+    .task.urgent { border-left-color: var(--coral); }
+    .task.gold { border-left-color: var(--gold); }
+    .task-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .task-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .chip.points { background: var(--sage); color: #fff; }
+    .chip.owner { background: var(--navy); color: #fff; }
+    .chip.target { background: var(--coral); color: #fff; }
+    .chip.due { background: #e5e7eb; color: var(--text); }
+    .task-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* Rules */
+    .rules {
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border-radius: 16px;
+      padding: 24px;
+      border: 2px solid var(--sage);
+      margin-bottom: 32px;
+    }
+    .rules h3 {
+      color: var(--navy);
+      margin-top: 0;
+      font-size: 20px;
+    }
+    .rules ul { padding-left: 20px; }
+    .rules li { margin: 8px 0; }
+
+    /* Rewards */
+    .rewards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .reward {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      border: 2px dashed var(--border);
+    }
+    .reward.unlocked { border-style: solid; border-color: var(--gold); background: #fffbeb; }
+    .reward-icon { font-size: 40px; margin-bottom: 8px; }
+    .reward-title { font-weight: 700; color: var(--navy); font-size: 15px; }
+    .reward-req { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">8-WEEK SPRINT</span>
+      <span class="badge sage">LAUNCH: FEB 15, 2027</span>
+      <h1>🏆 Fellows Mission Board</h1>
+      <p>
+        BladderCare Connect is entering its final push to clinical launch. This board tracks every task, assigns ownership, and ranks fellows by contribution points. <strong>Top contributor earns a letter of recommendation from Dr. Abdelrahman + featured spot on the CRF website.</strong>
+      </p>
+    </header>
+
+    <!-- LEADERBOARD -->
+    <h2>📊 Live Leaderboard</h2>
+    <div class="leaderboard">
+      <div class="leader-card rank-1">
+        <div class="rank-badge">1</div>
+        <div class="leader-name">Dr. Malaz Salah</div>
+        <div class="leader-role">Clinical Review Lead</div>
+        <div class="leader-points">2,450 <span>pts</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 82%"></div></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px;">82% to 3,000-pt "Platinum Fellow" tier</div>
+      </div>
+      <div class="leader-card rank-2">
+        <div class="rank-badge">2</div>
+        <div class="leader-name">Dr. Noon Yousif</div>
+        <div class="leader-role">Content & Curriculum Lead</div>
+        <div class="leader-points">2,180 <span>pts</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 73%"></div></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px;">73% to Platinum</div>
+      </div>
+      <div class="leader-card rank-3">
+        <div class="rank-badge">3</div>
+        <div class="leader-name">Dr. Ryan Badawi</div>
+        <div class="leader-role">QA & Beta Testing Lead</div>
+        <div class="leader-points">1,920 <span>pts</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 64%"></div></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px;">64% to Platinum</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name">🎯 Open Slot</div>
+        <div class="leader-role">Community Outreach Lead</div>
+        <div class="leader-points">0 <span>pts</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+        <div style="font-size:12px; color:var(--coral); margin-top:6px; font-weight:700;">Apply by Jan 10 → info@crfoundation.us</div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <h2>📅 8-Week Sprint Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-row">
+        <div class="week-label">Week 1–2</div>
+        <div class="milestone"><strong>Clinical Content Lock</strong> — All 17 Learn lessons reviewed & signed off</div>
+        <div class="deadline">Jan 4, 2027</div>
+      </div>
+      <div class="timeline-row">
+        <div class="week-label">Week 3–4</div>
+        <div class="milestone"><strong>Private Beta</strong> — 30 real older-adult testers recruited & onboarded</div>
+        <div class="deadline">Jan 18, 2027</div>
+      </div>
+      <div class="timeline-row">
+        <div class="week-label">Week 5–6</div>
+        <div class="milestone"><strong>Accessibility & QA Pass</strong> — WCAG 2.2 AAA audit + 50 bug fixes</div>
+        <div class="deadline">Feb 1, 2027</div>
+      </div>
+      <div class="timeline-row">
+        <div class="week-label">Week 7</div>
+        <div class="milestone"><strong>Store Submission</strong> — iOS + Android submitted for review</div>
+        <div class="deadline">Feb 8, 2027</div>
+      </div>
+      <div class="timeline-row">
+        <div class="week-label">Week 8</div>
+        <div class="milestone"><strong>🚀 Public Launch</strong> — Press release + clinician outreach</div>
+        <div class="deadline">Feb 15, 2027</div>
+      </div>
+    </div>
+
+    <!-- TASK BOARD -->
+    <h2>📋 Task Board</h2>
+    <div class="board">
+      <!-- CLINICAL REVIEW -->
+      <div class="column">
+        <div class="column-header">
+          <div class="column-title">🩺 Clinical Review <span class="count-pill">6</span></div>
+          <span style="font-size:12px; color:var(--muted);">Lead: Dr. Malaz</span>
+        </div>
+
+        <div class="task urgent">
+          <div class="task-title">⚡ Review all 17 "Learn" lessons for clinical accuracy</div>
+          <div class="task-desc">Cross-reference each lesson against AUA/SUFU guidelines. Flag any outdated claims.</div>
+          <div class="task-meta">
+            <span class="chip points">+300 pts</span>
+            <span class="chip target">Target: 17/17</span>
+            <span class="chip due">Due Jan 4</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Validate Urge SOP breathing protocol</div>
+          <div class="task-desc">Confirm 4-2-4 pattern is safe for cardiac patients. Document rationale.</div>
+          <div class="task-meta">
+            <span class="chip points">+150 pts</span>
+            <span class="chip due">Due Jan 4</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Review red-flag symptom list</div>
+          <div class="task-desc">Ensure all 911-worthy symptoms are listed. Add 2–3 geriatric-specific flags (e.g., sudden confusion = UTI).</div>
+          <div class="task-meta">
+            <span class="chip points">+200 pts</span>
+            <span class="chip target">Target: 12 flags</span>
+            <span class="chip due">Due Jan 4</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Sign off on 7-day insight plain-language templates</div>
+          <div class="task-desc">Review every auto-generated message for clinical safety and tone.</div>
+          <div class="task-meta">
+            <span class="chip points">+180 pts</span>
+            <span class="chip target">Target: 8 templates</span>
+            <span class="chip due">Due Jan 11</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Kegel progression safety review</div>
+          <div class="task-desc">Confirm 3s → 5s → 10s holds are appropriate for pelvic-floor rehab in older adults.</div>
+          <div class="task-meta">
+            <span class="chip points">+120 pts</span>
+            <span class="chip due">Due Jan 11</span>
+          </div>
+        </div>
+
+        <div class="task gold">
+          <div class="task-title">🏅 Write clinical validation letter for App Store submission</div>
+          <div class="task-desc">Signed letter stating app is educational, not diagnostic. Required for Apple review.</div>
+          <div class="task-meta">
+            <span class="chip points">+500 pts</span>
+            <span class="chip owner">Dr. Abdelrahman co-signs</span>
+            <span class="chip due">Due Feb 1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BETA & QA -->
+      <div class="column">
+        <div class="column-header">
+          <div class="column-title">🧪 Beta & QA <span class="count-pill">7</span></div>
+          <span style="font-size:12px; color:var(--muted);">Lead: Dr. Ryan</span>
+        </div>
+
+        <div class="task urgent">
+          <div class="task-title">⚡ Recruit 30 older-adult beta testers</div>
+          <div class="task-desc">Ages 65+. Mix of iOS/Android. At least 10 with vision or motor limitations.</div>
+          <div class="task-meta">
+            <span class="chip points">+400 pts</span>
+            <span class="chip target">Target: 30 testers</span>
+            <span class="chip due">Due Jan 18</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Run 10 moderated usability sessions</div>
+          <div class="task-desc">30-min Zoom sessions watching testers use Urge SOS, Diary, and Kegel Timer. Record findings.</div>
+          <div class="task-meta">
+            <span class="chip points">+350 pts</span>
+            <span class="chip target">Target: 10 sessions</span>
+            <span class="chip due">Due Jan 25</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">WCAG 2.2 AAA accessibility audit</div>
+          <div class="task-desc">Test with VoiceOver + TalkBack. Verify 200% text scaling. Document all fixes.</div>
+          <div class="task-meta">
+            <span class="chip points">+300 pts</span>
+            <span class="chip target">Target: 100% pass</span>
+            <span class="chip due">Due Feb 1</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Log and triage 50+ beta bugs</div>
+          <div class="task-desc">Use GitHub Issues. Prioritize P0 (crash) → P3 (cosmetic). Close all P0s before launch.</div>
+          <div class="task-meta">
+            <span class="chip points">+250 pts</span>
+            <span class="chip target">Target: 50 bugs logged</span>
+            <span class="chip due">Due Feb 1</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Test PDF reports on 5 real printers</div>
+          <div class="task-desc">Home inkjet, office laser, library printer, pharmacy kiosk, mobile print. Verify legibility.</div>
+          <div class="task-meta">
+            <span class="chip points">+150 pts</span>
+            <span class="chip target">Target: 5 printers</span>
+            <span class="chip due">Due Feb 1</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Caregiver Mode security review</div>
+          <div class="task-desc">Attempt PIN bypass. Verify Keychain/Keystore storage. Test biometric fallback.</div>
+          <div class="task-meta">
+            <span class="chip points">+200 pts</span>
+            <span class="chip due">Due Jan 25</span>
+          </div>
+        </div>
+
+        <div class="task gold">
+          <div class="task-title">🏅 Recruit 5 caregivers as separate beta cohort</div>
+          <div class="task-desc">Adult children or spouses. Test Caregiver Mode specifically. Document workflow friction.</div>
+          <div class="task-meta">
+            <span class="chip points">+300 pts</span>
+            <span class="chip target">Target: 5 caregivers</span>
+            <span class="chip due">Due Jan 25</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT & OUTREACH -->
+      <div class="column">
+        <div class="column-header">
+          <div class="column-title">📚 Content & Outreach <span class="count-pill">7</span></div>
+          <span style="font-size:12px; color:var(--muted);">Lead: Dr. Noon</span>
+        </div>
+
+        <div class="task urgent">
+          <div class="task-title">⚡ Curate 20 trusted video links</div>
+          <div class="task-desc">Sources: Cleveland Clinic, Mayo, NHS, NIH, AUA. Verify each link works + is current.</div>
+          <div class="task-meta">
+            <span class="chip points">+250 pts</span>
+            <span class="chip target">Target: 20 videos</span>
+            <span class="chip due">Due Jan 4</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Write 5 quiz questions per lesson (85 total)</div>
+          <div class="task-desc">3-answer multiple choice. Plain language. Include "why" in answer explanations.</div>
+          <div class="task-meta">
+            <span class="chip points">+400 pts</span>
+            <span class="chip target">Target: 85 questions</span>
+            <span class="chip due">Due Jan 11</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Translate app intro into Spanish</div>
+          <div class="task-desc">Onboarding + disclaimer + 3 key screens. Native-level medical Spanish required.</div>
+          <div class="task-meta">
+            <span class="chip points">+350 pts</span>
+            <span class="chip target">Target: 5 screens</span>
+            <span class="chip due">Due Jan 18</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Create Travel & Nighttime checklists</div>
+          <div class="task-desc">Practical, printable checklists. Test with 3 older adults for clarity.</div>
+          <div class="task-meta">
+            <span class="chip points">+180 pts</span>
+            <span class="chip target">Target: 2 checklists</span>
+            <span class="chip due">Due Jan 18</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Draft App Store description + screenshots</div>
+          <div class="task-desc">iOS + Play Store. 5 screenshots each. ASO-optimized keywords.</div>
+          <div class="task-meta">
+            <span class="chip points">+200 pts</span>
+            <span class="chip due">Due Feb 1</span>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-title">Record 30-sec App Preview video</div>
+          <div class="task-desc">Screen recording + voiceover showing 2-tap log, Urge SOS, and PDF export.</div>
+          <div class="task-meta">
+            <span class="chip points">+250 pts</span>
+            <span class="chip due">Due Feb 8</span>
+          </div>
+        </div>
+
+        <div class="task gold">
+          <div class="task-title">🏅 Secure 3 clinician endorsement quotes</div>
+          <div class="task-desc">Get written quotes from geriatricians/urologists for website + store listing.</div>
+          <div class="task-meta">
+            <span class="chip points">+500 pts</span>
+            <span class="chip target">Target: 3 quotes</span>
+            <span class="chip due">Due Feb 8</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORING RULES -->
+    <div class="rules">
+      <h3>🎯 Scoring Rules</h3>
+      <ul>
+        <li><strong>Base points</strong> are awarded per task (see chips above).</li>
+        <li><strong>Early-bird bonus:</strong> +20% points for tasks completed ≥3 days before deadline.</li>
+        <li><strong>Quality bonus:</strong> +50% points if deliverable requires zero revisions from Dr. Abdelrahman.</li>
+        <li><strong>Teamwork bonus:</strong> +100 points each time you help another fellow complete their task (must be documented in GitHub PR or Slack).</li>
+        <li><strong>Stretch goals</strong> (marked 🏅) award 300–500 bonus points and count toward the Platinum tier.</li>
+        <li>Points are tracked weekly in a shared Google Sheet. Disputes resolved by Dr. Abdelrahman.</li>
+      </ul>
+    </div>
+
+    <!-- REWARDS -->
+    <h2>🏅 Rewards & Recognition</h2>
+    <div class="rewards">
+      <div class="reward">
+        <div class="reward-icon">🥉</div>
+        <div class="reward-title">Bronze Fellow</div>
+        <div class="reward-req">1,000+ points<br/>Certificate of Contribution</div>
+      </div>
+      <div class="reward">
+        <div class="reward-icon">🥈</div>
+        <div class="reward-title">Silver Fellow</div>
+        <div class="reward-req">2,000+ points<br/>LinkedIn recommendation from Dr. Abdelrahman</div>
+      </div>
+      <div class="reward unlocked">
+        <div class="reward-icon">🥇</div>
+        <div class="reward-title">Platinum Fellow</div>
+        <div class="reward-req">3,000+ points<br/>Featured on CRF website + co-authorship on launch paper</div>
+      </div>
+      <div class="reward">
+        <div class="reward-icon">👑</div>
+        <div class="reward-title">#1 Top Contributor</div>
+        <div class="reward-req">Highest points at launch<br/>Personal letter of recommendation + $200 honorarium</div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <h3>📌 How to Get Started</h3>
+      <ul>
+        <li><strong>Step 1:</strong> Reply to <a href="mailto:info@crfoundation.us">info@crfoundation.us</a> with your preferred lead role (Clinical / QA / Content / Outreach).</li>
+        <li><strong>Step 2:</strong> Get added to the private GitHub repo and Slack channel <code>#bladdercare-sprint</code>.</li>
+        <li><strong>Step 3:</strong> Claim your first task by commenting on the GitHub Issue. First claim = first ownership.</li>
+        <li><strong>Step 4:</strong> Submit deliverables via PR. Dr. Abdelrahman reviews weekly (Fridays 4 PM).</li>
+        <li><strong>Step 5:</strong> Points are posted every Monday morning. Leaderboard updates in real time.</li>
+      </ul>
+    </div>
+
+    <footer>
+      💙 BladderCare Connect · Fellows Mission Board · Combined Research Foundation × Telegeriatric Research Fellowship<br/>
+      Questions? <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>
+    </footer>
+  </div>
+</body>
+</html>
