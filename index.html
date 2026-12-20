@@ -842,7 +842,8 @@ $("#donateBtn").href=donate;
 if(/YOUR-DONATION-LINK-HERE/.test(donate))$("#donateNote").textContent="Placeholder link — coordinator: set DONATION_URL in config.js before launch.";
 var collabs=Array.isArray(CFG.COLLABORATORS)?CFG.COLLABORATORS:[];
 $("#collaboratorGrid").innerHTML=collabs.map(function(c){
-  return '<div class="card" style="margin:0"><h3>'+esc(c.name)+"</h3><p>"+esc(c.role)+'</p><p class="muted">'+esc(c.affiliation)+"</p></div>";
+  var aff=c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.affiliation)+' ↗</a>':esc(c.affiliation);
+  return '<div class="card" style="margin:0"><h3>'+esc(c.name)+"</h3><p>"+esc(c.role)+'</p><p class="muted">'+aff+"</p></div>";
 }).join("")||'<p class="muted">Roster coming soon.</p>';
 })();
 </script>

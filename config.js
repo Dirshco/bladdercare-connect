@@ -38,6 +38,7 @@ window.BC_CONFIG = {
     { name: "Dr. Nadir Abdelrahman, MD, CMD", role: "Founder & Lead", affiliation: "Combined Research Foundation (CRF) / Telegeriatric Research Fellowship (TGRF)" },
     { name: "Dr. Malaz Salah", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
     { name: "Dr. Ryan Badawi", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
-    { name: "Dr. Noon Yousif", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" }
+    { name: "Dr. Noon Yousif", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
+    { name: "Dr. Ahmed D. Abdalrhim, M.D.", role: "Consultant", affiliation: "Mayo Clinic", url: "https://www.mayoclinic.org/biographies/abdalrhim-ahmed-d-m-d/bio-20505095" }
   ]
 };
