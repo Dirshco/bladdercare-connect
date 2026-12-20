@@ -35,6 +35,9 @@ window.BC_CONFIG = {
   // Add collaborators here as they are confirmed; only confirmed
   // names are shown on the live About page.
   COLLABORATORS: [
-    { name: "Dr. Malaz Hasan", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" }
+    { name: "Dr. Nadir Abdelrahman, MD, CMD", role: "Founder & Lead", affiliation: "Combined Research Foundation (CRF) / Telegeriatric Research Fellowship (TGRF)" },
+    { name: "Dr. Malaz Hasan", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
+    { name: "Dr. Ryan Badawi", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
+    { name: "Dr. Noon Yousif", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" }
   ]
 };
