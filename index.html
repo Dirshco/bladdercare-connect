@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="BladderCare Connect: plain-language bladder health education, a private on-device diary, and help finding care and supplies. Educational only, not medical advice.">
 <title>BladderCare Connect</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a5c60">
 <style>
 :root{
   --navy:#0f2a44; --navy2:#163a5c; --teal:#0a5c60; --teal-dark:#07484b;
@@ -293,6 +296,8 @@ progress{width:100%;height:22px}
   <div class="card" id="printCard" aria-labelledby="export-h">
     <h3 id="export-h" class="no-print">3-day diary export</h3>
     <p class="no-print">Print this or copy the text to share with your clinician. It shows the last 3 days in your diary.</p>
+    <div class="no-print"><label for="patientInitials">Patient initials for the report header (optional, e.g. J.S.)</label>
+    <input id="patientInitials" type="text" maxlength="12" autocomplete="off" placeholder="Initials only — no full name needed"></div>
     <div id="printArea" aria-label="Printable 3-day diary">No entries yet.</div>
     <p class="no-print">
       <button type="button" class="btn" id="printBtn">🖨 Print 3-day diary</button>
@@ -384,8 +389,13 @@ progress{width:100%;height:22px}
   <p>With your clinician's OK, stretch time between trips slowly. Pick your week:</p>
   <label for="trainWeek">Week</label><select id="trainWeek"><option value="1">Week 1 — every 1.5–2 hours</option><option value="2">Week 2 — add 15 minutes</option><option value="3">Week 3 — add 15 minutes</option><option value="4">Week 4 — toward 2.5–3 hours</option><option value="5">Week 5 — hold steady, practice urge control</option><option value="6">Week 6 — maintain your comfortable interval</option></select>
   <p id="trainTip"></p><p><button type="button" class="btn secondary" id="trainDone">I practiced urge control today ✓</button></p><p id="trainMsg" aria-live="polite"></p></div>
-  <div class="card"><h3>💊 Medicines that can affect the bladder (education)</h3>
-  <p>Some water pills (diuretics), sleep/allergy medicines, decongestants, some antidepressants, and diabetes medicines can change urination. <strong>Never stop a medicine on your own.</strong> Bring your full list — including vitamins and over-the-counter products — to every visit and ask: “Could any of these affect my bladder?”</p></div>
+  <div class="card"><h3>💊 Check my meds (education only)</h3>
+  <p class="banner" style="border-radius:12px"><strong>For discussion with your prescriber only.</strong> This local checker tags medicine groups that <em>can</em> affect urination in some people. It does not diagnose, and it must never be used to stop or change a medicine. <strong>Never stop a medicine on your own.</strong></p>
+  <label for="medsInput">Type your medicines, one per line or separated by commas (checked only on this device, never sent anywhere)</label>
+  <textarea id="medsInput" rows="4" placeholder="e.g. furosemide, diphenhydramine, pseudoephedrine"></textarea>
+  <p><button type="button" class="btn" id="medsBtn">Check my list</button></p>
+  <div id="medsOut" aria-live="polite"></div>
+  <p class="muted">Bring your full list — including vitamins and over-the-counter products — to every visit and ask: “Could any of these affect my bladder?”</p></div>
   <div class="card" id="quizCard"><h3>🧠 Quick check — 3 questions</h3><div id="quizBox"></div><p id="quizOut" aria-live="polite"></p></div>
 <div class="card" id="kegelTimerCard" data-category="Kegels" aria-labelledby="timer-h">
     <h3 id="timer-h">Guided Kegel timer</h3>
@@ -427,7 +437,13 @@ progress{width:100%;height:22px}
   <div class="card"><h3>Settings</h3>
   <p><button type="button" class="btn secondary" id="replayOnboard">Replay introduction</button>
   <button type="button" class="btn danger" id="deleteAllBtn">Delete all my app data</button></p>
-  <p><a class="btn secondary" href="privacy.html">Full Privacy Policy</a> <a class="btn secondary" href="terms.html">Terms &amp; Medical Disclaimer</a></p></div>
+  <p><a class="btn secondary" href="privacy.html">Full Privacy Policy</a> <a class="btn secondary" href="terms.html">Terms &amp; Medical Disclaimer</a></p>
+  <h3>Backup / restore (JSON)</h3>
+  <p>Your data lives only on this device. Export a backup file before changing phones or clearing browser data, and keep it somewhere private — it contains your diary. Restoring replaces current app data.</p>
+  <p><button type="button" class="btn secondary" id="backupBtn">⬇ Export backup (JSON)</button>
+  <label class="btn secondary" for="restoreFile" style="display:inline-flex">⬆ Restore from backup</label>
+  <input id="restoreFile" type="file" accept="application/json,.json" hidden></p>
+  <p id="backupMsg" aria-live="polite"></p></div>
   <div class="card"><h3>Privacy Policy (summary)</h3>
   <p><strong>Effective December 20, 2026.</strong> BladderCare Connect, by the Combined Research Foundation (CRF), has <strong>no account, no tracking, no ads, and no analytics</strong>. Diary entries, goals, checklists, reminders, and settings are stored only in your browser's localStorage on this device and are never sent to CRF or any server. We cannot see, recover, or delete your data — you control it: use “Delete all my app data” above, “Clear all data” in the Diary, or clear browser site data. If you print, copy, or share a report, you choose who receives it. External links (Maps, Medicare, Healthgrades, YouTube, Zeffy) are governed by those sites' policies. This app is intended for adults; children should use it only with a parent/guardian and clinician guidance. Questions: <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>. Full policy: <a href="privacy.html">privacy.html</a>.</p></div>
   <div class="card"><h3>Medical Disclaimer</h3>
@@ -458,10 +474,11 @@ progress{width:100%;height:22px}
 </div></div>
 <div class="overlay" id="sosOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="sosTitle"><div class="sheet" style="text-align:center">
 <h2 id="sosTitle">Urge SOS 🌊</h2><p>Stop. Sit or stand still. Squeeze pelvic floor quickly 5 times. Breathe with the circle. The urge wave usually passes in about a minute — then walk calmly.</p>
-<div class="breath" id="breathCircle">Breathe in…</div><p><strong id="sosCount">60</strong> seconds</p>
+<div class="breath" id="breathCircle" aria-live="polite">Breathe in…</div><p aria-live="polite" aria-atomic="true"><strong id="sosCount">60</strong> seconds remaining</p>
 <p><button type="button" class="btn" id="sosStart">Start 60 seconds</button> <button type="button" class="btn secondary" id="sosClose">Close</button></p>
 </div></div>
 <script src="config.js"></script>
+<script src="native-bridge.js"></script>
 <script>
 (function(){
 "use strict";
@@ -541,7 +558,8 @@ function exportText(list){
   var last=new Date(sorted[sorted.length-1].datetime); last.setHours(23,59,59,999);
   var start=new Date(last); start.setDate(start.getDate()-2); start.setHours(0,0,0,0);
   var rows=sorted.filter(function(e){var d=new Date(e.datetime);return d>=start&&d<=last;});
-  var lines=["BladderCare Connect — 3-day bladder diary",
+  var initials="";try{initials=JSON.parse(localStorage.getItem("bc_patient_initials")||'""')}catch(e){}
+  var lines=["BladderCare Connect — 3-day bladder diary"+(initials?" — Patient: "+initials:""),
     "Dates: "+start.toLocaleDateString()+" to "+last.toLocaleDateString(),
     "Educational tool only — not medical advice. Diary kept on patient's device.","","Date/time | Event | Fluid | Leak | Urgency (1-3) | Trigger"];
   rows.forEach(function(e){
@@ -698,7 +716,9 @@ function videoCards(){
   return vids.map(function(v){
     return '<article class="card" data-category="Videos"><span class="badge">'+(v.placeholder?"Placeholder — replace with verified link":"Video")+'</span>'+
       "<h3>"+esc(v.title)+"</h3><p class=\"muted\">"+esc(v.source||"")+(v.length&&v.length!=="—"?" · "+esc(v.length):"")+(v.topic?" · "+esc(v.topic):"")+"</p>"+
-      '<p><a class="btn secondary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Watch video ↗</a></p></article>';
+      '<p>'+esc(v.summary||"Short, plain-language video from a trusted source. If you are offline, the key points are in the lessons above — watch when you are back online.")+'</p>'+
+      '<p><a class="btn secondary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Watch video ↗</a></p>'+
+      '<p class="muted offline-note" hidden>📴 You appear to be offline — this video needs internet. The summary above still works.</p></article>';
   }).join("");
 }
 var CAT_META={All:["🌈","#e0e7ff","Everything"],Types:["🔍","#ede9fe","Know your leaks"],Daily:["☀️","#fef3c7","Daily habits"],Kegels:["💪","#ccfbf1","Pelvic floor"],Skin:["🧴","#ffe4e6","Skin & safety"],Caregiver:["🤝","#d1fae5","Helping loved ones"],Videos:["▶️","#dbeafe","Watch & learn"]};
@@ -937,7 +957,8 @@ function reportText(days){
  var entries=get("bc_diary_v1",[]).slice().sort(function(a,b){return a.datetime<b.datetime?-1:1});
  var cutoff=new Date();cutoff.setDate(cutoff.getDate()-days);
  var rows=entries.filter(function(e){return new Date(e.datetime)>=cutoff});
- var lines=["BladderCare Connect — "+days+"-day bladder report","Generated "+new Date().toLocaleString(),"Educational tool only — not medical advice.",""];
+ var initials=get("bc_patient_initials","");
+ var lines=["BladderCare Connect — "+days+"-day bladder report"+(initials?" — Patient: "+initials:""),"Generated "+new Date().toLocaleString(),"Educational tool only — not medical advice.",""];
  rows.forEach(function(e){lines.push(new Date(e.datetime).toLocaleString()+" | "+e.event+" | "+(e.fluid!=="None"?e.fluid+" "+e.oz+" oz":"—")+" | Leak: "+e.leak+" | Urgency "+e.urgency+"/3 | "+e.trigger)});
  var leaks=rows.filter(function(e){return e.leak!=="None"}).length;
  lines.push("","Totals: "+rows.length+" entries, "+leaks+" leaks.");
@@ -957,6 +978,107 @@ $("#deleteAllBtn").addEventListener("click",function(){
  Object.keys(localStorage).filter(function(k){return k.indexOf("bc_")===0}).forEach(function(k){localStorage.removeItem(k)});
  location.reload();
 });
+})();
+</script>
+<script>
+/* v3 hardening: backup/restore, meds tagger, initials, SOS wake-lock/haptics, offline notes */
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* Patient initials (caregiver report header) */
+var initInput=$("#patientInitials");
+if(initInput){initInput.value=get("bc_patient_initials","");
+ initInput.addEventListener("input",function(){set("bc_patient_initials",initInput.value.trim().slice(0,12));});
+ initInput.addEventListener("change",function(){location.hash="";var w=$("#weekBtn");if(w)w.click();});}
+
+/* JSON backup export / import restore (bc_* keys only) */
+var backupBtn=$("#backupBtn"),restoreFile=$("#restoreFile"),backupMsg=$("#backupMsg");
+if(backupBtn)backupBtn.addEventListener("click",function(){
+ var data={app:"BladderCare Connect",version:3,exportedAt:new Date().toISOString(),data:{}};
+ Object.keys(localStorage).filter(function(k){return k.indexOf("bc_")===0})
+  .forEach(function(k){data.data[k]=localStorage.getItem(k);});
+ var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="bladdercare-backup-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ if(backupMsg)backupMsg.innerHTML='<span class="ok">Backup exported ✓ Keep it private — it contains your diary.</span>';
+});
+if(restoreFile)restoreFile.addEventListener("change",function(){
+ var file=restoreFile.files&&restoreFile.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var parsed=JSON.parse(String(reader.result||""));
+   if(!parsed||parsed.app!=="BladderCare Connect"||!parsed.data||typeof parsed.data!=="object")throw new Error("bad file");
+   var keys=Object.keys(parsed.data).filter(function(k){return k.indexOf("bc_")===0&&typeof parsed.data[k]==="string"});
+   if(!keys.length)throw new Error("empty");
+   if(!window.confirm("Restore this backup? It replaces current BladderCare data on this device ("+keys.length+" items)."))return;
+   Object.keys(localStorage).filter(function(k){return k.indexOf("bc_")===0})
+    .forEach(function(k){localStorage.removeItem(k);});
+   keys.forEach(function(k){localStorage.setItem(k,parsed.data[k]);});
+   location.reload();
+  }catch(e){if(backupMsg)backupMsg.innerHTML='<span class="error">That file is not a valid BladderCare backup. Nothing was changed.</span>';}
+ };
+ reader.readAsText(file);restoreFile.value="";
+});
+
+/* Check my meds — local educational tagger, no diagnosis, never advise stopping */
+var MED_GROUPS=[
+ {label:"Water pills (diuretics)",effect:"can increase urine amount/frequency, sometimes urgency or night trips",terms:["furosemide","lasix","hydrochlorothiazide","hctz","bumetanide","torsemide","chlorthalidone","spironolactone","metolazone"]},
+ {label:"Sleep / allergy medicines with anticholinergic effects",effect:"can make emptying harder, dry mouth, constipation, confusion in some older adults",terms:["diphenhydramine","benadryl","doxylamine","hydroxyzine","oxybutynin","tolterodine","solifenacin","darifenacin","trospium","meclizine","promethazine","cyclobenzaprine"]},
+ {label:"Decongestants",effect:"can tighten the bladder outlet and make starting urination harder, especially with prostate enlargement",terms:["pseudoephedrine","phenylephrine","sudafed"]},
+ {label:"Some antidepressants / mood medicines",effect:"can affect bladder emptying or urgency in some people",terms:["amitriptyline","nortriptyline","imipramine","paroxetine","duloxetine","venlafaxine","lithium"]},
+ {label:"Alpha-blockers (prostate / blood pressure)",effect:"often prescribed to help emptying; can also cause dizziness or leaks in some people",terms:["tamsulosin","flomax","alfuzosin","silodosin","doxazosin","terazosin","prazosin"]},
+ {label:"Diabetes medicines (SGLT2 group)",effect:"increase sugar in urine; genital yeast infections and urinary symptoms are more common",terms:["empagliflozin","jardiance","dapagliflozin","farxiga","canagliflozin","invokana","ertugliflozin"]},
+ {label:"Opioid pain medicines",effect:"can cause constipation and difficulty emptying the bladder",terms:["oxycodone","hydrocodone","tramadol","morphine","codeine","fentanyl"]},
+ {label:"Calcium-channel blood-pressure medicines",effect:"can contribute to ankle swelling and night-time urination in some people",terms:["amlodipine","nifedipine","diltiazem","verapamil","felodipine"]}
+];
+var medsBtn=$("#medsBtn");
+if(medsBtn)medsBtn.addEventListener("click",function(){
+ var raw=($("#medsInput").value||"").toLowerCase();
+ var out=$("#medsOut");if(!out)return;
+ if(!raw.trim()){out.innerHTML='<p class="muted">Type at least one medicine name first.</p>';return;}
+ var hits=[];
+ MED_GROUPS.forEach(function(g){
+  var matched=g.terms.filter(function(t){return raw.indexOf(t)>=0;});
+  if(matched.length)hits.push({g:g,matched:matched});
+ });
+ if(!hits.length){out.innerHTML='<p><strong>No matches in this educational list.</strong> That does not rule out a medicine effect — many medicines are not listed. Ask your prescriber or pharmacist about your full list.</p>';return;}
+ out.innerHTML='<p><strong>Possible bladder-related groups to discuss with your prescriber:</strong></p><ul>'+
+  hits.map(function(h){return "<li><strong>"+h.g.label+"</strong> ("+h.matched.join(", ")+") — "+h.g.effect+".</li>";}).join("")+
+  '</ul><p class="banner" style="border-radius:12px"><strong>Do not stop or change any medicine because of this list.</strong> Timing or dose changes are prescriber decisions. Bring this list to your next visit.</p>';
+});
+
+/* Urge SOS: Wake Lock + haptics/vibration at start, midway, finish */
+var wakeLock=null,sosTimers=[];
+function clearSosTimers(){sosTimers.forEach(clearTimeout);sosTimers=[];}
+function releaseWake(){if(wakeLock&&wakeLock.release)wakeLock.release().catch(function(){});wakeLock=null;}
+function buzz(style){if(window.BCNative)window.BCNative.haptic(style);else if(navigator.vibrate)navigator.vibrate(80);}
+var sosStart=$("#sosStart"),sosClose=$("#sosClose");
+if(sosStart)sosStart.addEventListener("click",function(){
+ clearSosTimers();buzz("MEDIUM");
+ if(navigator.wakeLock&&navigator.wakeLock.request)
+  navigator.wakeLock.request("screen").then(function(w){wakeLock=w;}).catch(function(){});
+ sosTimers.push(setTimeout(function(){buzz("LIGHT");},30000));
+ sosTimers.push(setTimeout(function(){buzz("HEAVY");releaseWake();},60000));
+});
+if(sosClose)sosClose.addEventListener("click",function(){clearSosTimers();releaseWake();});
+document.addEventListener("visibilitychange",function(){if(document.hidden)releaseWake();});
+
+/* Offline video fallback notes */
+function offlineUI(){$$(".offline-note").forEach(function(n){n.hidden=navigator.onLine;});}
+window.addEventListener("online",offlineUI);window.addEventListener("offline",offlineUI);offlineUI();
+
+/* Reminder save also refreshes the native rolling queue when wrapped */
+var remSave=$("#remSave");
+if(remSave)remSave.addEventListener("click",function(){
+ if(window.BCNative)window.BCNative.scheduleReminders();
+});
+if(window.BCNative)window.BCNative.migrateToPreferences();
 })();
 </script>
 </body>

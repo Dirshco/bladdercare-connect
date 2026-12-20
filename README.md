@@ -81,5 +81,8 @@ Semantic landmarks, skip link, labeled controls, `aria-pressed` toggles/chips,
 `aria-live` status messages, visible focus outlines, 48px+ targets,
 bottom tab bar with `aria-current`, and a persisted Normal/Large/XL text toggle.
 
+## v2.1 hardening (Dec 20, 2026)
+Audit pass (viewport/alt/aria/rel clean), PWA `manifest.json` + `icon.svg`, JSON backup export/import, Urge SOS `aria-live` + Wake Lock + vibration/haptics, offline video fallback summaries, local "Check my meds" educational tagger (prescriber-discussion banner, never stop meds), patient-initials report header, guarded Capacitor bridge (`native-bridge.js`: rolling 3-day local-notification queue under iOS 64 cap, Preferences migration shim — no-op on web), `capacitor.config.json`/`package.json` scaffold, `CAPACITOR.md`, `STORE-COMPLIANCE.md`. Native build, clinical review, and store submission still pending — see STORE-COMPLIANCE.md blockers.
+
 ## v2 (Dec 20, 2026)
 Onboarding (skippable/replayable), store-grade privacy.html + terms.html, colorful Learn tiles/search/progress/quiz, Urge SOS, timed-voiding reminders + notifications, 6-week bladder training, pelvic-floor levels/streaks, caffeine/evening-fluid insights, 7-day doctor report + share, product size finder, travel/nighttime checklists, symptom check, caregiver mode, goals/streaks/badges. All localStorage-only; educational, not medical advice; clinical review still needed.
