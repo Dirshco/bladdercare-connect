@@ -419,7 +419,7 @@ header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
 
 <!-- LEARN -->
 <section id="view-learn" class="view" aria-labelledby="learn-h">
-  <h2 id="learn-h">Learn 🌈</h2>
+  <h2 id="learn-h">Learn 📚</h2>
   <p>Tap a colorful topic tile. Open a card, read, mark it done — watch your progress grow.</p>
   <div class="card"><strong id="learnProgressText">0 of 0 lessons read</strong><div class="goalbar"><i id="learnProgressFill" style="width:0%"></i></div></div>
   <label for="learnSearch">Search lessons</label><input id="learnSearch" type="search" placeholder="Try: caffeine, skin, night, caregiver…">
@@ -767,7 +767,7 @@ function videoCards(){
       '<p class="muted offline-note" hidden>📴 You appear to be offline — this video needs internet. The summary above still works.</p></article>';
   }).join("");
 }
-var CAT_META={All:["🌈","#e0e7ff","Everything"],Types:["🔍","#ede9fe","Know your leaks"],Daily:["☀️","#fef3c7","Daily habits"],Kegels:["💪","#ccfbf1","Pelvic floor"],Skin:["🧴","#ffe4e6","Skin & safety"],Caregiver:["🤝","#d1fae5","Helping loved ones"],Videos:["▶️","#dbeafe","Watch & learn"]};
+var CAT_META={All:["📚","#e0e7ff","Everything"],Types:["🔍","#ede9fe","Know your leaks"],Daily:["☀️","#fef3c7","Daily habits"],Kegels:["💪","#ccfbf1","Pelvic floor"],Skin:["🧴","#ffe4e6","Skin & safety"],Caregiver:["🤝","#d1fae5","Helping loved ones"],Videos:["▶️","#dbeafe","Watch & learn"]};
 function readSet(){try{return JSON.parse(localStorage.getItem("bc_read")||"[]")}catch(e){return[]}}
 function renderTiles(){
   $("#learnTiles").innerHTML=FILTERS.map(function(f){var m=CAT_META[f];
@@ -858,7 +858,7 @@ function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var slides=[
  {i:"💙",t:"Welcome to BladderCare Connect",b:"Kind, plain-language help for bladder leaks — for older adults and the families who love them. Leaks are common, and help exists."},
  {i:"✏️",t:"1 · Keep a simple diary",b:"Log drinks, bathroom trips, and leaks in 2 taps for 3 days. Print or share the report with your clinician. It stays only on this device."},
- {i:"🌈",t:"2 · Learn & train",b:"Colorful short lessons, a guided pelvic-floor timer, bladder training, urge SOS, reminders, skin care, and product help."},
+ {i:"📚",t:"2 · Learn & train",b:"Colorful short lessons, a guided pelvic-floor timer, bladder training, urge SOS, reminders, skin care, and product help."},
  {i:"🔒",t:"3 · Private by design",b:"No account. No tracking. No ads. Nothing leaves this device unless you print or share it. This app teaches — it is not medical advice."},
  {i:"👋",t:"Who is this for?",b:"Choose how you'll use the app. You can change this any time on Home.",extra:"mode"}
 ];
