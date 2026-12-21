@@ -163,6 +163,48 @@ header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
   #view-diary #printCard{display:block!important;border:0;box-shadow:none}
   #printArea{border:0}
 }
+/* v5 accordion menu, profile, medications, radio choices, color, dark mode */
+nav.tabs .inner{grid-template-columns:repeat(6,1fr)}
+nav.tabs button{font-size:.8rem}
+fieldset{border:0;padding:0;margin:14px 0}legend{font-weight:800;color:var(--navy);font-size:1.05rem;padding:0;margin-bottom:8px}
+.radio-list{display:grid;gap:10px}
+.radio-card{display:flex;gap:14px;align-items:center;min-height:64px;padding:14px 16px;margin:0;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font-weight:700;color:var(--ink)}
+.radio-card small{display:block;font-weight:500;color:var(--muted)}
+.radio-card input{width:30px;height:30px;min-height:30px;flex:0 0 30px;accent-color:var(--teal)}
+.radio-card:has(input:checked){border-color:var(--teal);background:#e6f4f1;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+.accordion{display:grid;gap:12px;margin:14px 0}
+.acc{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.acc>summary{min-height:68px;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:1.18rem;font-weight:850;color:#fff;list-style:none}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"＋";margin-left:auto;font-size:1.5rem}
+.acc[open]>summary::after{content:"−"}
+.acc-body{padding:6px 18px 18px}
+.acc-profile>summary{background:linear-gradient(135deg,#1e3a5f,#2f6f9f)}
+.acc-meds>summary{background:linear-gradient(135deg,#7c2d12,#c2410c)}
+.acc-exercise>summary{background:linear-gradient(135deg,#14532d,#5f8d6e)}
+.acc-privacy>summary{background:linear-gradient(135deg,#4c1d95,#7b4fa6)}
+.acc-disclaimer>summary{background:linear-gradient(135deg,#713f12,#b45309)}
+.acc-team>summary{background:linear-gradient(135deg,#831843,#db2777)}
+.acc-contact>summary{background:linear-gradient(135deg,#134e4a,#0f766e)}
+.color-0{border-top:8px solid #2f6f9f!important;background:linear-gradient(180deg,#eef6fd,var(--card) 42%)!important}
+.color-1{border-top:8px solid #db2777!important;background:linear-gradient(180deg,#fdf0f6,var(--card) 42%)!important}
+.color-2{border-top:8px solid #5f8d6e!important;background:linear-gradient(180deg,#eef7ef,var(--card) 42%)!important}
+.color-3{border-top:8px solid #d97706!important;background:linear-gradient(180deg,#fff7e8,var(--card) 42%)!important}
+.color-4{border-top:8px solid #7b4fa6!important;background:linear-gradient(180deg,#f4eefc,var(--card) 42%)!important}
+.color-5{border-top:8px solid #0f766e!important;background:linear-gradient(180deg,#e9f7f4,var(--card) 42%)!important}
+.team-card{border-radius:18px;padding:16px;margin:0;border:2px solid var(--line)}
+.med-card{border-left:10px solid #c2410c}
+.med-explain{background:#fff7e8;border-radius:12px;padding:10px 12px}
+.intro-card{background:linear-gradient(135deg,#fff1e8,#e8f2f9 55%,#e7f0e8);border:2px solid #2f6f9f}
+html[data-theme="dark"]{--warm:#101820;--card:#1b2733;--ink:#f1f5f9;--muted:#c3d0dc;--line:#43576a;--navy:#dbeafe;--amber-bg:#3a2c10;--amber-ink:#fde68a;--red-bg:#3d1717;--sage-bg:#17351f;--coral-bg:#3a2115;--calm-bg:#17334a}
+html[data-theme="dark"] body{background:#101820}
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] label,html[data-theme="dark"] legend{color:#dbeafe}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .sheet,html[data-theme="dark"] .stat,html[data-theme="dark"] .radio-card,html[data-theme="dark"] #printArea,html[data-theme="dark"] table{background:#223140;color:#f1f5f9}
+html[data-theme="dark"] .radio-card:has(input:checked){background:#134e4a}
+html[data-theme="dark"] .btn.secondary{background:#223140;color:#a7f3d0}
+html[data-theme="dark"] .quick strong{color:#dbeafe}
+html[data-theme="dark"] .med-explain{background:#3a2c10}
+html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-theme="dark"] .color-2,html[data-theme="dark"] .color-3,html[data-theme="dark"] .color-4,html[data-theme="dark"] .color-5{background:#1b2733!important}
 </style>
 </head>
 <body>
@@ -196,7 +238,8 @@ header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
   <p>Bladder leaks are common. They are not a normal part of aging that you must just live with, and help is available. You deserve care that respects your dignity.</p>
   <p class="muted">Start with one small step below.</p>
   <div class="hero"><h3 id="greeting">Your bladder, your pace 💙</h3><p>Small daily steps build confidence. Log, learn, train — privately on this device.</p>
-  <p><button type="button" class="btn" data-goto="diary">Log now</button> <button type="button" class="btn secondary" id="replayOnboardHome">Replay introduction</button></p></div>
+  <p><button type="button" class="btn" data-goto="diary">Log now</button> <button type="button" class="btn secondary" id="replayOnboardHome">▶ Watch the introduction</button> <button type="button" class="btn secondary" data-goto="menu">☰ Open menu</button></p></div>
+  <div class="card intro-card"><h3>👋 New here? Start with the introduction</h3><p>A short, friendly tour: diary, lessons and training, privacy, and choosing how you use the app.</p><p><button type="button" class="btn" id="introCardBtn">Start introduction</button></p></div>
   <button type="button" class="sos" id="sosBtn">🆘 Urge SOS — 60-second calm wave</button>
   <div class="statgrid" aria-label="Your progress">
     <div class="stat"><b id="statStreak">0</b>day streak</div>
@@ -205,7 +248,10 @@ header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
   </div>
   <div class="card garden" aria-label="Your garden progress"><div class="drop" aria-hidden="true"><i id="gardenFill" style="height:0%"></i><span id="gardenIcon">🌱</span></div><div><h3 id="gardenTitle">Your garden is starting</h3><p id="gardenText" class="muted">Log entries, read a lesson, or train today — your garden grows with gentle consistency, never shame.</p><p id="streakNote" aria-live="polite"></p></div></div>
   <div class="card"><h3>🎯 Today's goal</h3><p id="goalText">Log 3 entries today.</p><div class="goalbar" aria-hidden="true"><i id="goalFill" style="width:0%"></i></div><p id="badgeText" class="muted"></p>
-  <label for="modeSelect">I am using this app as</label><select id="modeSelect"><option value="self">Myself</option><option value="caregiver">A caregiver / family member</option></select></div>
+  <fieldset><legend>I am using this app as</legend><div class="radio-list">
+  <label class="radio-card"><input type="radio" name="modeRadio" value="self"><span>🙋 Myself<small>I am tracking my own bladder health.</small></span></label>
+  <label class="radio-card"><input type="radio" name="modeRadio" value="caregiver"><span>🤝 A caregiver / family member<small>I am helping a loved one, with dignity.</small></span></label>
+  </div></fieldset></div>
   <div class="card" id="reminderCard"><h3>⏰ Bathroom reminders (timed voiding)</h3>
   <p>Choose an interval. Reminders work while this app is open; allow notifications for alerts. Discuss your schedule with your clinician.</p>
   <div class="grid"><div><label for="remInterval">Every</label><select id="remInterval"><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120" selected>2 hours</option><option value="150">2.5 hours</option><option value="180">3 hours</option></select></div>
@@ -495,6 +541,144 @@ header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
   <div class="card"><h3>Medical Disclaimer</h3>
   <p>This app is for general education only and is <strong>not medical advice, diagnosis, or treatment</strong>. It does not replace your clinician. Never delay urgent care because of this app: seek emergency care (911 in the U.S.) for inability to urinate, blood in urine, fever/chills, sudden confusion, severe pain, or symptoms that feel severe. Do not start, stop, or change medicines, fluid intake, or exercise programs based on this app without clinician guidance. Content needs ongoing clinical review; report concerns to <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>. Full terms: <a href="terms.html">terms.html</a>.</p></div>
 </section>
+
+<!-- MENU / ACCORDION -->
+<section id="view-menu" class="view" aria-labelledby="menu-h">
+  <h2 id="menu-h">☰ Menu</h2>
+  <p>Tap a heading to open it. Everything you save here stays <strong>on this device only</strong>.</p>
+  <p><button type="button" class="btn" id="replayOnboardMenu">▶ Watch the introduction again</button></p>
+  <div class="accordion" id="mainAccordion">
+
+  <details class="acc acc-profile" id="accProfile">
+    <summary>👤 Profile</summary>
+    <div class="acc-body">
+      <h3>Your profile</h3>
+      <label for="profileName">Your name or initials</label>
+      <input id="profileName" type="text" autocomplete="name" placeholder="e.g. Mary S.">
+      <label for="profileInitials">Initials for doctor reports</label>
+      <input id="profileInitials" type="text" maxlength="12" placeholder="e.g. M.S.">
+      <fieldset><legend>I am using this app as</legend><div class="radio-list">
+        <label class="radio-card"><input type="radio" name="profileModeRadio" value="self"><span>🙋 Myself<small>My own bladder health.</small></span></label>
+        <label class="radio-card"><input type="radio" name="profileModeRadio" value="caregiver"><span>🤝 A caregiver / family member<small>Helping a loved one.</small></span></label>
+      </div></fieldset>
+      <h3>Caregiver</h3>
+      <label for="caregiverName">Caregiver name</label>
+      <input id="caregiverName" type="text" placeholder="Name of family member / helper">
+      <label for="caregiverRelation">Relationship</label>
+      <input id="caregiverRelation" type="text" placeholder="e.g. daughter, spouse, home aide">
+      <label for="caregiverPhone">Caregiver phone (optional)</label>
+      <input id="caregiverPhone" type="tel" autocomplete="tel" placeholder="Phone number">
+      <h3>Passcode</h3>
+      <p>Optional 4-digit caregiver passcode for the caregiver summary view. This is a privacy screen on a shared device, not bank-grade security.</p>
+      <label for="profilePin">4-digit passcode</label>
+      <input id="profilePin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••">
+      <p><button type="button" class="btn secondary" id="profilePinSet">Set / change passcode</button>
+      <button type="button" class="btn danger" id="profilePinClear">Remove passcode</button></p>
+      <p id="profilePinMsg" aria-live="polite"></p>
+      <h3>Preferences</h3>
+      <label for="prefLanguage">Language</label>
+      <select id="prefLanguage">
+        <option value="en">English</option><option value="es">Español (Spanish)</option>
+        <option value="ar">العربية (Arabic)</option><option value="fr">Français (French)</option>
+      </select>
+      <p class="muted" id="languageNote">Your language choice is saved. Full translations are being added; lessons are in English for now.</p>
+      <fieldset><legend>Font size</legend><div class="radio-list">
+        <label class="radio-card"><input type="radio" name="fontRadio" value="normal"><span>Normal text</span></label>
+        <label class="radio-card"><input type="radio" name="fontRadio" value="large"><span>Large text<small>Easier to read.</small></span></label>
+        <label class="radio-card"><input type="radio" name="fontRadio" value="xl"><span>Extra-large text<small>Largest, clearest words.</small></span></label>
+      </div></fieldset>
+      <fieldset><legend>Background</legend><div class="radio-list">
+        <label class="radio-card"><input type="radio" name="themeRadio" value="light"><span>☀️ Light background</span></label>
+        <label class="radio-card"><input type="radio" name="themeRadio" value="dark"><span>🌙 Dark background<small>Gentler at night.</small></span></label>
+        <label class="radio-card"><input type="radio" name="themeRadio" value="system"><span>📱 Match my device</span></label>
+      </div></fieldset>
+      <p><button type="button" class="btn" id="profileSave">Save profile</button></p>
+      <p id="profileMsg" aria-live="polite"></p>
+    </div>
+  </details>
+
+  <details class="acc acc-meds" id="accMeds">
+    <summary>💊 Medications</summary>
+    <div class="acc-body">
+      <h3>My medication list — for doctor visits</h3>
+      <p>Add every medicine you take, including vitamins and over-the-counter products. Bring this list to every visit. Plain-word explanations help you ask good questions.</p>
+      <p class="banner" style="border-radius:12px"><strong>Education only.</strong> Never start, stop, or change a medicine because of this app. Ask your prescriber or pharmacist.</p>
+      <form id="medForm">
+        <label for="medName">Medication name *</label>
+        <input id="medName" type="text" required placeholder="e.g. Lasix">
+        <div class="grid">
+          <div><label for="medDose">Dose / strength</label><input id="medDose" type="text" placeholder="e.g. 20 mg, 1 tablet"></div>
+          <div><label for="medSchedule">When you take it</label><input id="medSchedule" type="text" placeholder="e.g. every morning"></div>
+        </div>
+        <label for="medPurpose">Why you take it (your words)</label>
+        <input id="medPurpose" type="text" placeholder="e.g. fluid / swelling">
+        <label for="medPrescriber">Prescriber (optional)</label>
+        <input id="medPrescriber" type="text" placeholder="Doctor or clinic">
+        <p><button type="submit" class="btn coral" id="medSaveBtn">＋ Add medication</button>
+        <button type="button" class="btn secondary" id="medCancelEdit" hidden>Cancel edit</button></p>
+        <p id="medMsg" aria-live="polite"></p>
+      </form>
+      <h3>Saved medications (<span id="medCount">0</span>)</h3>
+      <div id="medList"><p class="muted">No medications saved yet. Add your first one above.</p></div>
+      <p>
+        <button type="button" class="btn" id="medDoctorBtn">🩺 Prepare doctor-visit list</button>
+        <button type="button" class="btn secondary" id="medCopyBtn">Copy list</button>
+        <button type="button" class="btn secondary" id="medShareBtn">Share list</button>
+      </p>
+      <p id="medExportMsg" aria-live="polite"></p>
+      <p class="muted">“Prepare doctor-visit list” puts your medications into the printable report in the Diary tab, ready to print with your bladder diary.</p>
+    </div>
+  </details>
+
+  <details class="acc acc-exercise" id="accExercises">
+    <summary>💪 Exercises</summary>
+    <div class="acc-body">
+      <h3>Pelvic-floor (Kegel) training</h3>
+      <p>Squeeze and lift the muscles you would use to stop urine flow or hold in gas. Breathe normally, keep belly and thighs relaxed, and relax fully between squeezes. Stop if you feel pain, and ask your clinician if Kegels are right for you.</p>
+      <div id="exerciseTimerSlot"></div>
+      <p><button type="button" class="btn sage" data-goto="learn" data-learn-filter="Kegels">Open Kegel lessons</button></p>
+    </div>
+  </details>
+
+  <details class="acc acc-privacy" id="accPrivacy">
+    <summary>🔒 Privacy</summary>
+    <div class="acc-body">
+      <p><strong>Your information stays on this device.</strong> BladderCare Connect has no account, no tracking, no ads, and no analytics. Your profile, medications, diary, goals, and settings are stored only in this browser/device and are never sent to CRF or any server.</p>
+      <p>You control your data: export a backup, delete all app data in About → Settings, or clear browser site data. If you print, copy, or share a report, you choose who receives it.</p>
+      <p><a class="btn secondary" href="privacy.html">Read the full Privacy Policy</a></p>
+    </div>
+  </details>
+
+  <details class="acc acc-disclaimer" id="accDisclaimer">
+    <summary>⚠️ Disclaimer</summary>
+    <div class="acc-body">
+      <p>This app is for <strong>general education and self-tracking only</strong>. It is <strong>not medical advice, diagnosis, or treatment</strong>, and it does not replace your clinician.</p>
+      <p>Seek emergency care (911 in the U.S.) for inability to urinate, blood in urine, fever/chills, sudden confusion, severe pain, or symptoms that feel severe. Do not start, stop, or change medicines, fluids, or exercise programs based on this app without clinician guidance.</p>
+      <p><a class="btn secondary" href="terms.html">Read Terms &amp; Medical Disclaimer</a></p>
+    </div>
+  </details>
+
+  <details class="acc acc-team" id="accTeam">
+    <summary>👥 Our Team</summary>
+    <div class="acc-body">
+      <p>Made with care by the Combined Research Foundation (CRF) and Telegeriatric Research Fellowship (TGRF) collaborators.</p>
+      <div class="grid grid3" id="menuTeamGrid"></div>
+    </div>
+  </details>
+
+  <details class="acc acc-contact" id="accContact">
+    <summary>✉️ Contact Us</summary>
+    <div class="acc-body">
+      <p>Questions, corrections, or ideas? We would love to hear from you.</p>
+      <p><a class="btn" href="mailto:info@crfoundation.us?subject=BladderCare%20Connect">✉️ Email info@crfoundation.us</a></p>
+      <p><a class="btn secondary" href="https://crfoundation.us/" target="_blank" rel="noopener noreferrer">Combined Research Foundation ↗</a></p>
+      <p><a class="btn secondary" href="https://www.zeffy.com/en-US/donation-form/donate-to-empower-new-researchers" target="_blank" rel="noopener noreferrer">Donate to CRF ↗</a></p>
+      <p class="muted">Please do not email urgent symptoms — contact your clinician or emergency services. Do not send sensitive medical details by email.</p>
+    </div>
+  </details>
+
+  </div>
+</section>
 </main>
 
 <footer class="wrap">
@@ -509,6 +693,7 @@ header{background:linear-gradient(135deg,#162f4d,#1e3a5f 55%,#115e59)}
     <button type="button" role="tab" data-tab="find" aria-selected="false"><span class="icon" aria-hidden="true">📍</span>Find Care</button>
     <button type="button" role="tab" data-tab="learn" aria-selected="false"><span class="icon" aria-hidden="true">📚</span>Learn</button>
     <button type="button" role="tab" data-tab="about" aria-selected="false"><span class="icon" aria-hidden="true">ℹ️</span>About</button>
+    <button type="button" role="tab" data-tab="menu" aria-selected="false"><span class="icon" aria-hidden="true">☰</span>Menu</button>
   </div>
 </nav>
 
@@ -788,7 +973,7 @@ function renderLearn(){
   var total=LEARN.length,doneN=read.filter(function(t){return LEARN.some(function(c){return c.title===t})}).length;
   $("#learnProgressText").textContent=doneN+" of "+total+" lessons read"+(doneN===total?" — all done, well done! 🏆":"");
   $("#learnProgressFill").style.width=(total?Math.round(doneN/total*100):0)+"%";
-  $("#kegelTimerCard").style.display=(currentFilter==="All"||currentFilter==="Kegels")?"":"none";
+  $("#kegelTimerCard").style.display="";
   $$("#learnChips .chip").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-filter")===currentFilter))});
   renderTiles();
 }
@@ -841,9 +1026,9 @@ var donate=CFG.DONATION_URL||"https://www.zeffy.com/en-US/donation-form/donate-t
 $("#donateBtn").href=donate;
 if(/YOUR-DONATION-LINK-HERE/.test(donate))$("#donateNote").textContent="Placeholder link — coordinator: set DONATION_URL in config.js before launch.";
 var collabs=Array.isArray(CFG.COLLABORATORS)?CFG.COLLABORATORS:[];
-$("#collaboratorGrid").innerHTML=collabs.map(function(c){
+$("#collaboratorGrid").innerHTML=collabs.map(function(c,i){
   var aff=c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.affiliation)+' ↗</a>':esc(c.affiliation);
-  return '<div class="card" style="margin:0"><h3>'+esc(c.name)+"</h3><p>"+esc(c.role)+'</p><p class="muted">'+aff+"</p></div>";
+  return '<div class="card team-card color-'+(i%6)+'" style="margin:0"><h3>'+esc(c.name)+"</h3><p><strong>"+esc(c.role)+'</strong></p><p class="muted">'+aff+"</p></div>";
 }).join("")||'<p class="muted">Roster coming soon.</p>';
 })();
 </script>
@@ -865,22 +1050,27 @@ var slides=[
 var obIdx=0;
 function obShow(){
  var sl=slides[obIdx];$("#obIcon").textContent=sl.i;$("#obTitle").textContent=sl.t;$("#obBody").textContent=sl.b;
- $("#obExtra").innerHTML=sl.extra?'<label for="obMode">I am using this app as</label><select id="obMode"><option value="self">Myself</option><option value="caregiver">A caregiver / family member</option></select>':"";
+ $("#obExtra").innerHTML=sl.extra?'<fieldset><legend>I am using this app as</legend><div class="radio-list"><label class="radio-card"><input type="radio" name="obModeRadio" value="self"'+(get("bc_mode","self")==="self"?" checked":"")+'><span>🙋 Myself<small>I am tracking my own bladder health.</small></span></label><label class="radio-card"><input type="radio" name="obModeRadio" value="caregiver"'+(get("bc_mode","self")==="caregiver"?" checked":"")+'><span>🤝 A caregiver / family member<small>I am helping a loved one, with dignity.</small></span></label></div></fieldset>':"";
  $("#obDots").innerHTML=slides.map(function(_,i){return '<i class="'+(i===obIdx?"on":"")+'"></i>'}).join("");
  $("#obNext").textContent=obIdx===slides.length-1?"Start using the app ✓":"Next";
 }
 function obOpen(){obIdx=0;$("#onboard").hidden=false;obShow();$("#obNext").focus();}
-function obClose(){var m=$("#obMode");if(m){set("bc_mode",m.value);$("#modeSelect").value=m.value;}
- set("bc_onboarded",true);$("#onboard").hidden=true;refresh();}
+function syncModeRadios(v){$$('input[name="modeRadio"],input[name="profileModeRadio"]').forEach(function(r){r.checked=r.value===v;});}
+window.bcSyncMode=syncModeRadios;
+function obClose(){var m=document.querySelector('input[name="obModeRadio"]:checked');if(m){set("bc_mode",m.value);syncModeRadios(m.value);}
+ set("bc_onboarded_v5",true);set("bc_onboarded",true);$("#onboard").hidden=true;refresh();}
 $("#obNext").addEventListener("click",function(){if(obIdx<slides.length-1){obIdx++;obShow();}else obClose();});
 $("#obSkip").addEventListener("click",obClose);
 $("#replayOnboard").addEventListener("click",obOpen);
 $("#replayOnboardHome").addEventListener("click",obOpen);
-if(!get("bc_onboarded",false))obOpen();
+var introCardBtn=$("#introCardBtn");if(introCardBtn)introCardBtn.addEventListener("click",obOpen);
+var replayMenu=$("#replayOnboardMenu");if(replayMenu)replayMenu.addEventListener("click",obOpen);
+if(!get("bc_onboarded_v5",false))obOpen();
 
-/* Mode */
-$("#modeSelect").value=get("bc_mode","self");
-$("#modeSelect").addEventListener("change",function(){set("bc_mode",this.value);refresh();});
+/* Mode — large radio choices */
+syncModeRadios(get("bc_mode","self"));
+$$('input[name="modeRadio"],input[name="profileModeRadio"]').forEach(function(r){
+ r.addEventListener("change",function(){if(r.checked){set("bc_mode",r.value);syncModeRadios(r.value);refresh();}});});
 
 /* Dashboard / streaks / badges */
 function refresh(){
@@ -1361,6 +1551,215 @@ if(encFile)encFile.addEventListener("change",function(){
  };
  reader.readAsText(file);encFile.value="";
 });
+})();
+</script>
+<script>
+/* v5: accordion menu, profile, medications, preferences, color */
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* Colorful cards across the app (rotating soft tints + colored top edge) */
+$$(".card").forEach(function(card,i){if(!/color-\d/.test(card.className))card.classList.add("color-"+(i%6));});
+
+/* Accordion: opening one heading closes the others */
+$$("#mainAccordion .acc").forEach(function(acc){
+ acc.addEventListener("toggle",function(){
+  if(acc.open)$$("#mainAccordion .acc").forEach(function(o){if(o!==acc)o.open=false;});
+ });
+});
+
+/* Move the guided Kegel timer into Exercises */
+var slot=$("#exerciseTimerSlot"),timerCard=$("#kegelTimerCard");
+if(slot&&timerCard)slot.appendChild(timerCard);
+
+/* Our Team in the menu (same confirmed roster as About) */
+var collabs=(window.BC_CONFIG&&window.BC_CONFIG.COLLABORATORS)||[];
+var teamGrid=$("#menuTeamGrid");
+if(teamGrid)teamGrid.innerHTML=collabs.map(function(c,i){
+ var aff=c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.affiliation)+' ↗</a>':esc(c.affiliation);
+ return '<div class="team-card color-'+(i%6)+'"><h3>'+esc(c.name)+'</h3><p><strong>'+esc(c.role)+'</strong></p><p class="muted">'+aff+'</p></div>';
+}).join("")||'<p class="muted">Roster coming soon.</p>';
+
+/* ---- Preferences: theme, font, language ---- */
+function applyTheme(pref){
+ var dark=pref==="dark"||(pref==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+}
+function syncRadios(name,val){$$('input[name="'+name+'"]').forEach(function(r){r.checked=r.value===val;});}
+var themePref=get("bc_theme","light");applyTheme(themePref);syncRadios("themeRadio",themePref);
+$$('input[name="themeRadio"]').forEach(function(r){r.addEventListener("change",function(){
+ if(r.checked){set("bc_theme",r.value);applyTheme(r.value);syncRadios("themeRadio",r.value);}});});
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+ if(get("bc_theme","light")==="system")applyTheme("system");});
+var fontPref="normal";try{fontPref=localStorage.getItem("bc_text_size")||"normal"}catch(e){}
+syncRadios("fontRadio",fontPref);
+$$('input[name="fontRadio"]').forEach(function(r){r.addEventListener("change",function(){
+ if(!r.checked)return;syncRadios("fontRadio",r.value);
+ var btn=document.querySelector('[data-text-size="'+r.value+'"]');if(btn)btn.click();});});
+$$("[data-text-size]").forEach(function(b){b.addEventListener("click",function(){syncRadios("fontRadio",b.getAttribute("data-text-size"));});});
+var langSel=$("#prefLanguage");
+if(langSel){langSel.value=get("bc_language","en");
+ langSel.addEventListener("change",function(){set("bc_language",langSel.value);
+  $("#languageNote").textContent="Language preference saved ("+langSel.options[langSel.selectedIndex].text+"). Full translations are being added; lessons are in English for now.";});}
+
+/* ---- Profile ---- */
+var profile=get("bc_profile",{});
+function fillProfile(){
+ $("#profileName").value=profile.name||"";
+ $("#profileInitials").value=get("bc_patient_initials","")||profile.initials||"";
+ $("#caregiverName").value=profile.caregiverName||"";
+ $("#caregiverRelation").value=profile.caregiverRelation||"";
+ $("#caregiverPhone").value=profile.caregiverPhone||"";
+ if(window.bcSyncMode)window.bcSyncMode(get("bc_mode","self"));
+}
+fillProfile();
+$("#profileSave").addEventListener("click",function(){
+ profile={name:$("#profileName").value.trim(),initials:$("#profileInitials").value.trim().slice(0,12),
+  caregiverName:$("#caregiverName").value.trim(),caregiverRelation:$("#caregiverRelation").value.trim(),
+  caregiverPhone:$("#caregiverPhone").value.trim()};
+ set("bc_profile",profile);set("bc_patient_initials",profile.initials);
+ var init=$("#patientInitials");if(init)init.value=profile.initials;
+ $("#profileMsg").innerHTML='<span class="ok">Profile saved on this device ✓</span>';
+});
+function pinHash(pin){var h=0;for(var i=0;i<pin.length;i++){h=((h<<5)-h+pin.charCodeAt(i))|0}return "p"+Math.abs(h)}
+$("#profilePinSet").addEventListener("click",function(){
+ var pin=$("#profilePin").value;
+ if(!/^\d{4}$/.test(pin)){$("#profilePinMsg").innerHTML='<span class="error">Enter exactly 4 digits.</span>';return;}
+ set("bc_caregiver_pin",pinHash(pin));$("#profilePin").value="";
+ $("#profilePinMsg").innerHTML='<span class="ok">Passcode set ✓ Use it in About → Caregiver PIN lock.</span>';});
+$("#profilePinClear").addEventListener("click",function(){
+ localStorage.removeItem("bc_caregiver_pin");$("#profilePin").value="";
+ $("#profilePinMsg").textContent="Passcode removed.";});
+
+/* ---- Medications ---- */
+var EXPLAIN=[
+ [["lasix","furosemide","bumetanide","torsemide"],"💧 A water pill (diuretic). It helps your body remove extra fluid as urine, so you may urinate more for a few hours after taking it. Timing matters — ask your prescriber about morning dosing and night trips."],
+ [["hydrochlorothiazide","hctz","chlorthalidone","metolazone"],"💧 A water pill (diuretic) often used for blood pressure. It can increase urination. Ask about timing if night trips bother you."],
+ [["spironolactone"],"💧 A water pill that also protects the heart. It can increase urination and affects potassium — blood tests are important."],
+ [["metformin"],"🍬 A diabetes medicine. It lowers blood sugar. It does not usually cause low blood sugar by itself."],
+ [["empagliflozin","jardiance","dapagliflozin","farxiga","canagliflozin","invokana"],"🍬 A diabetes / heart / kidney medicine. It removes sugar in the urine, so yeast infections and urinary symptoms are more common — tell your clinician about burning or itching."],
+ [["insulin"],"🍬 Insulin lowers blood sugar. Dosing is personal — never change it without your clinician."],
+ [["glipizide","glyburide","glimepiride"],"🍬 A diabetes pill that can cause low blood sugar. Know the signs: shakiness, sweating, confusion."],
+ [["lisinopril","enalapril","ramipril","benazepril"],"❤️ A blood-pressure / heart / kidney medicine (ACE inhibitor). A dry cough is a common side effect — mention it at visits."],
+ [["losartan","valsartan","irbesartan","olmesartan"],"❤️ A blood-pressure / kidney medicine (ARB). Blood tests check kidneys and potassium."],
+ [["amlodipine","nifedipine","diltiazem","verapamil"],"❤️ A blood-pressure medicine. Ankle swelling can happen and may worsen night-time urination in some people."],
+ [["metoprolol","atenolol","carvedilol","bisoprolol"],"❤️ A heart / blood-pressure medicine (beta-blocker). It slows the heart rate; do not stop it suddenly."],
+ [["tamsulosin","flomax","alfuzosin","silodosin","doxazosin","terazosin"],"🚽 Helps urine flow, often for an enlarged prostate. It can cause dizziness when standing — rise slowly."],
+ [["finasteride","dutasteride"],"🚽 Shrinks the prostate slowly over months to help urine flow."],
+ [["oxybutynin","tolterodine","solifenacin","darifenacin","trospium","mirabegron","vibegron"],"🚽 An overactive-bladder medicine. It can calm urgency. Dry mouth and constipation are common with some of these — tell your clinician."],
+ [["diphenhydramine","benadryl","doxylamine","hydroxyzine"],"😴 A sleep / allergy medicine. In older adults it can cause confusion, dry mouth, constipation, and trouble emptying the bladder. Ask if a safer option exists."],
+ [["pseudoephedrine","phenylephrine","sudafed"],"🤧 A decongestant. It can make starting urination harder, especially with prostate enlargement."],
+ [["acetaminophen","tylenol"],"🌡️ For pain or fever. Too much can harm the liver — check other products for hidden acetaminophen."],
+ [["ibuprofen","naproxen","advil","motrin","aleve","diclofenac","celecoxib"],"🌡️ An anti-inflammatory pain medicine (NSAID). It can affect kidneys, stomach, and blood pressure — ask about safe use."],
+ [["aspirin"],"❤️ Often used to prevent heart attack/stroke, or for pain. It increases bleeding risk — tell every clinician and dentist."],
+ [["warfarin","coumadin","apixaban","eliquis","rivaroxaban","xarelto","clopidogrel","plavix"],"🩸 A blood thinner. It prevents clots but increases bleeding — report blood in urine, unusual bruising, or falls right away."],
+ [["atorvastatin","simvastatin","rosuvastatin","pravastatin"],"❤️ A cholesterol medicine (statin) that lowers heart-attack and stroke risk. Report new muscle pain."],
+ [["levothyroxine","synthroid"],"🦋 A thyroid hormone replacement. Take it the same way every day, usually on an empty stomach."],
+ [["omeprazole","pantoprazole","esomeprazole","lansoprazole"],"🔥 A stomach-acid medicine for reflux/heartburn. Long-term use should be reviewed with your clinician."],
+ [["gabapentin","pregabalin"],"⚡ For nerve pain. It can cause sleepiness and dizziness — fall risk matters."],
+ [["tramadol","oxycodone","hydrocodone","morphine","codeine"],"⚡ A strong pain medicine (opioid). It can cause constipation and difficulty urinating. Never share it."],
+ [["sertraline","fluoxetine","citalopram","escitalopram","paroxetine","duloxetine","venlafaxine"],"🧠 A mood / anxiety medicine. Do not stop suddenly — ask your prescriber about any change."],
+ [["amitriptyline","nortriptyline"],"🧠 An older antidepressant also used for nerve pain/sleep. It can cause dry mouth, constipation, confusion, and trouble emptying the bladder in older adults."],
+ [["donepezil","memantine","rivastigmine"],"🧠 A memory medicine for dementia. It may help thinking; it is not a cure."],
+ [["alendronate","fosamax","risedronate"],"🦴 A bone-strengthening medicine. Follow the exact instructions for taking it with water and staying upright."],
+ [["vitamin d","cholecalciferol"],"☀️ A vitamin for bones and muscles. Tell your clinician the dose — more is not always better."],
+ [["calcium"],"🦴 A mineral for bones. It can cause constipation in some people."],
+ [["magnesium"],"🌿 A mineral supplement. It can loosen stools; kidney disease needs clinician guidance."],
+ [["melatonin"],"🌙 A sleep supplement. It can still cause morning grogginess — mention it at visits."]
+];
+function explainMed(name){
+ var n=(name||"").toLowerCase();
+ for(var i=0;i<EXPLAIN.length;i++){
+  for(var j=0;j<EXPLAIN[i][0].length;j++){
+   if(n.indexOf(EXPLAIN[i][0][j])>=0)return EXPLAIN[i][1];
+  }
+ }
+ return "ℹ️ No plain-word explanation in the app yet for this one. Ask your pharmacist: “What is this for, and could it affect my bladder?” Write the answer in “Why you take it.”";
+}
+var editingId=null;
+function loadMeds(){var v=get("bc_medications",[]);return Array.isArray(v)?v:[]}
+function saveMeds(list){set("bc_medications",list);}
+function medText(){
+ var list=loadMeds(),initials=get("bc_patient_initials","");
+ var lines=["BladderCare Connect — Medication list for doctor visit"+(initials?" — Patient: "+initials:""),
+  "Prepared "+new Date().toLocaleString(),"Educational tool only — not medical advice. Please review every medicine, including over-the-counter products and vitamins.",""];
+ if(!list.length)lines.push("No medications saved yet.");
+ list.forEach(function(m,i){
+  lines.push((i+1)+". "+m.name+(m.dose?" — "+m.dose:"")+(m.schedule?" — "+m.schedule:"")+
+   (m.purpose?" — For: "+m.purpose:"")+(m.prescriber?" — Prescriber: "+m.prescriber:""));
+ });
+ lines.push("","Questions to ask: Could any of these affect my bladder? Is the timing right? Can anything be simplified or stopped safely?");
+ return lines.join("\n");
+}
+function renderMeds(){
+ var list=loadMeds();
+ $("#medCount").textContent=list.length;
+ var box=$("#medList");
+ if(!list.length){box.innerHTML='<p class="muted">No medications saved yet. Add your first one above.</p>';return;}
+ box.innerHTML=list.map(function(m,i){
+  return '<div class="card med-card color-'+(i%6)+'"><h3>💊 '+esc(m.name)+(m.dose?' <span class="muted">· '+esc(m.dose)+'</span>':'')+'</h3>'+
+   (m.schedule?'<p>🕐 '+esc(m.schedule)+'</p>':'')+
+   (m.purpose?'<p>🎯 For: '+esc(m.purpose)+'</p>':'')+
+   (m.prescriber?'<p class="muted">Prescriber: '+esc(m.prescriber)+'</p>':'')+
+   '<p class="med-explain">'+esc(explainMed(m.name))+'</p>'+
+   '<p><button type="button" class="btn secondary small" data-med-edit="'+esc(m.id)+'">✏️ Edit</button> '+
+   '<button type="button" class="btn danger small" data-med-delete="'+esc(m.id)+'">Delete</button></p></div>';
+ }).join("");
+ $$("[data-med-edit]",box).forEach(function(b){b.addEventListener("click",function(){
+  var m=loadMeds().filter(function(x){return x.id===b.getAttribute("data-med-edit")})[0];if(!m)return;
+  editingId=m.id;$("#medName").value=m.name||"";$("#medDose").value=m.dose||"";
+  $("#medSchedule").value=m.schedule||"";$("#medPurpose").value=m.purpose||"";
+  $("#medPrescriber").value=m.prescriber||"";
+  $("#medSaveBtn").textContent="💾 Save changes";$("#medCancelEdit").hidden=false;
+  $("#medName").focus();$("#medMsg").textContent="Editing "+m.name+" — change anything, then Save changes.";
+ });});
+ $$("[data-med-delete]",box).forEach(function(b){b.addEventListener("click",function(){
+  var list=loadMeds(),m=list.filter(function(x){return x.id===b.getAttribute("data-med-delete")})[0];
+  if(!window.confirm("Delete "+(m?m.name:"this medication")+" from your saved list?"))return;
+  saveMeds(list.filter(function(x){return x.id!==b.getAttribute("data-med-delete")}));
+  renderMeds();$("#medMsg").textContent="Medication deleted.";
+ });});
+}
+function resetMedForm(){editingId=null;$("#medForm").reset();
+ $("#medSaveBtn").textContent="＋ Add medication";$("#medCancelEdit").hidden=true;}
+$("#medCancelEdit").addEventListener("click",function(){resetMedForm();$("#medMsg").textContent="Edit cancelled.";});
+$("#medForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var name=$("#medName").value.trim();
+ if(!name){$("#medMsg").innerHTML='<span class="error">Please type the medication name.</span>';return;}
+ var entry={id:editingId||("med-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),name:name,
+  dose:$("#medDose").value.trim(),schedule:$("#medSchedule").value.trim(),
+  purpose:$("#medPurpose").value.trim(),prescriber:$("#medPrescriber").value.trim()};
+ var list=loadMeds();
+ if(editingId)list=list.map(function(m){return m.id===editingId?entry:m;});
+ else list.push(entry);
+ saveMeds(list);renderMeds();
+ $("#medMsg").innerHTML='<span class="ok">Saved ✓ '+esc(name)+' is on your list.</span>';
+ resetMedForm();
+});
+$("#medCopyBtn").addEventListener("click",function(){
+ var text=medText();
+ function done(){$("#medExportMsg").innerHTML='<span class="ok">Copied ✓ Paste it into a message or note for your clinician.</span>';}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){$("#medExportMsg").textContent="Copy did not work here. Use Prepare doctor-visit list, then Print.";});
+ else $("#medExportMsg").textContent="Copy is not available here. Use Prepare doctor-visit list, then Print.";
+});
+$("#medShareBtn").addEventListener("click",function(){
+ if(navigator.share)navigator.share({title:"Medication list",text:medText()}).catch(function(){});
+ else $("#medCopyBtn").click();
+});
+$("#medDoctorBtn").addEventListener("click",function(){
+ var area=$("#printArea");
+ if(area)area.textContent=medText();
+ var diaryTab=document.querySelector('nav.tabs button[data-tab="diary"]');
+ if(diaryTab)diaryTab.click();
+ var msg=$("#copyMsg");if(msg)msg.innerHTML='<span class="ok">Medication list ready in the report box above — tap Print, Copy, or Share.</span>';
+ var card=$("#printCard");if(card)card.scrollIntoView({behavior:"smooth"});
+});
+renderMeds();
 })();
 </script>
 
