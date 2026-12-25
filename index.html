@@ -666,6 +666,41 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
     </div>
   </details>
 
+  <details class="acc acc-feedback" id="accPhysicianFeedback">
+    <summary>🩺 Physician Feedback</summary>
+    <div class="acc-body">
+      <h3>Physician feedback — about 5 minutes</h3>
+      <p>Thank you for reviewing BladderCare Connect. Your feedback will help fine-tune its clinical content before wider release. Submitting opens your email app addressed to Dr. Nadir Abdelrahman — nothing is sent until you press send there. A copy is also saved on this device.</p>
+      <form id="physicianFeedbackForm">
+        <label for="pfName">1. Your name / affiliation (optional)</label>
+        <input id="pfName" type="text" autocomplete="name" placeholder="e.g. Richard Dimitriou, MD, Urologist">
+        <fieldset><legend>2. Overall rating of the app</legend><div class="radio-list" id="pfOverall"></div></fieldset>
+        <fieldset><legend>3. Clinical accuracy</legend><div class="radio-list" id="pfAccuracy"></div></fieldset>
+        <label for="pfInaccuracies">4. Any clinical inaccuracies or outdated guidance? Please specify section</label>
+        <textarea id="pfInaccuracies" rows="4" placeholder="Section and concern…"></textarea>
+        <fieldset><legend>5. Patient language: clarity for older adults / caregivers</legend><div class="radio-list" id="pfLanguage"></div></fieldset>
+        <fieldset><legend>6. Educational material quality</legend><div class="radio-list" id="pfEducation"></div></fieldset>
+        <fieldset><legend>7. Safety / red flags: are warning signs and “seek care” advice clear and complete?</legend><div class="radio-list" id="pfSafety"></div></fieldset>
+        <label for="pfMissing">8. Missing features, or anything to remove / change?</label>
+        <textarea id="pfMissing" rows="4" placeholder="What would you add, remove, or change?"></textarea>
+        <fieldset><legend>9. Would you recommend this app to your patients?</legend><div class="radio-list">
+          <label class="radio-card"><input type="radio" name="pfRecommend" value="Yes"><span>Yes</span></label>
+          <label class="radio-card"><input type="radio" name="pfRecommend" value="Yes, with changes"><span>Yes, with changes</span></label>
+          <label class="radio-card"><input type="radio" name="pfRecommend" value="No"><span>No</span></label>
+        </div></fieldset>
+        <fieldset><legend>10. May we acknowledge you as a clinical reviewer, and/or ask you to review a revised version?</legend><div class="radio-list">
+          <label class="radio-card"><input type="radio" name="pfAcknowledge" value="Yes"><span>Yes</span></label>
+          <label class="radio-card"><input type="radio" name="pfAcknowledge" value="No"><span>No</span></label>
+        </div></fieldset>
+        <p><button type="submit" class="btn">✉️ Send feedback by email</button>
+        <button type="button" class="btn secondary" id="pfCopyBtn">Copy feedback</button></p>
+        <p id="pfMsg" aria-live="polite"></p>
+        <label for="pfCopyBox">Your feedback (local copy)</label>
+        <textarea id="pfCopyBox" rows="10" readonly placeholder="Your composed feedback will appear here after you submit or copy."></textarea>
+      </form>
+    </div>
+  </details>
+
   <details class="acc acc-contact" id="accContact">
     <summary>✉️ Contact Us</summary>
     <div class="acc-body">
@@ -1760,6 +1795,60 @@ $("#medDoctorBtn").addEventListener("click",function(){
  var card=$("#printCard");if(card)card.scrollIntoView({behavior:"smooth"});
 });
 renderMeds();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function $(s){return document.querySelector(s);}
+var scales=[["pfOverall","pfOverall"],["pfAccuracy","pfAccuracy"],["pfLanguage","pfLanguage"],["pfEducation","pfEducation"],["pfSafety","pfSafety"]];
+scales.forEach(function(pair){
+  var box=document.getElementById(pair[0]); if(!box)return;
+  for(var i=1;i<=5;i++){
+    var lab=document.createElement("label"); lab.className="radio-card";
+    lab.innerHTML='<input type="radio" name="'+pair[1]+'" value="'+i+' / 5"><span>'+i+' / 5</span>';
+    box.appendChild(lab);
+  }
+});
+function val(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:"(not answered)";}
+function compose(){
+  return [
+    "Physician Feedback — BladderCare Connect","",
+    "1. Name / affiliation: "+($("#pfName").value.trim()||"(not provided)"),
+    "2. Overall rating: "+val("pfOverall"),
+    "3. Clinical accuracy: "+val("pfAccuracy"),
+    "4. Clinical inaccuracies / outdated guidance: "+($("#pfInaccuracies").value.trim()||"(none noted)"),
+    "5. Patient language clarity: "+val("pfLanguage"),
+    "6. Educational material quality: "+val("pfEducation"),
+    "7. Safety / red flags: "+val("pfSafety"),
+    "8. Missing features / remove or change: "+($("#pfMissing").value.trim()||"(none noted)"),
+    "9. Recommend to patients: "+val("pfRecommend"),
+    "10. Acknowledge as reviewer / review revised version: "+val("pfAcknowledge")
+  ].join("\n");
+}
+function saveLocal(text){
+  $("#pfCopyBox").value=text;
+  try{localStorage.setItem("bc-physician-feedback",text);}catch(e){}
+}
+var form=$("#physicianFeedbackForm");
+if(form)form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var text=compose(); saveLocal(text);
+  $("#pfMsg").textContent="Opening your email app… A local copy is saved below in case email does not open.";
+  window.location.href="mailto:nadir.md@gmail.com?subject="+encodeURIComponent("BladderCare Connect — physician feedback")+"&body="+encodeURIComponent(text);
+});
+var copyBtn=$("#pfCopyBtn");
+if(copyBtn)copyBtn.addEventListener("click",function(){
+  var text=compose(); saveLocal(text);
+  function done(){$("#pfMsg").textContent="Copied ✓ Paste it into an email to nadir.md@gmail.com.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){$("#pfMsg").textContent="Copy did not work here — select the local copy below and copy it manually.";});
+  else{$("#pfCopyBox").select();$("#pfMsg").textContent="Select the local copy below and copy it manually.";}
+});
+try{var saved=localStorage.getItem("bc-physician-feedback");if(saved)$("#pfCopyBox").value=saved;}catch(e){}
+if(location.hash==="#physician-feedback"){
+  var tab=document.querySelector('nav.tabs button[data-tab="menu"]'); if(tab)tab.click();
+  var acc=$("#accPhysicianFeedback"); if(acc){acc.open=true;setTimeout(function(){acc.scrollIntoView({behavior:"smooth"});},50);}
+}
 })();
 </script>
 
