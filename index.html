@@ -172,6 +172,10 @@ fieldset{border:0;padding:0;margin:14px 0}legend{font-weight:800;color:var(--nav
 .radio-card small{display:block;font-weight:500;color:var(--muted)}
 .radio-card input{width:30px;height:30px;min-height:30px;flex:0 0 30px;accent-color:var(--teal)}
 .radio-card:has(input:checked){border-color:var(--teal);background:#e6f4f1;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+.pf-slider{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:#fff}
+.pf-slider input[type="range"]{width:100%;min-height:44px;margin:0;padding:0;accent-color:var(--teal);cursor:pointer}
+.pf-slider output{min-width:64px;padding:8px 10px;border-radius:999px;background:#e6f4f1;color:var(--navy);font-weight:850;text-align:center;white-space:nowrap}
+.pf-ticks{grid-column:1;display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:.9rem;padding:0 2px}
 .accordion{display:grid;gap:12px;margin:14px 0}
 .acc{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
 .acc>summary{min-height:68px;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:1.18rem;font-weight:850;color:#fff;list-style:none}
@@ -201,6 +205,8 @@ html[data-theme="dark"] body{background:#101820}
 html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] label,html[data-theme="dark"] legend{color:#dbeafe}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .sheet,html[data-theme="dark"] .stat,html[data-theme="dark"] .radio-card,html[data-theme="dark"] #printArea,html[data-theme="dark"] table{background:#223140;color:#f1f5f9}
 html[data-theme="dark"] .radio-card:has(input:checked){background:#134e4a}
+html[data-theme="dark"] .pf-slider{background:#223140}
+html[data-theme="dark"] .pf-slider output{background:#134e4a;color:#f1f5f9}
 html[data-theme="dark"] .btn.secondary{background:#223140;color:#a7f3d0}
 html[data-theme="dark"] .quick strong{color:#dbeafe}
 html[data-theme="dark"] .med-explain{background:#3a2c10}
@@ -669,18 +675,18 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
   <details class="acc acc-feedback" id="accPhysicianFeedback">
     <summary>🩺 Physician Feedback</summary>
     <div class="acc-body">
-      <h3>Physician feedback — about 5 minutes</h3>
+      <h3>Physician feedback — 11 questions, about 5 minutes</h3>
       <p>Thank you for reviewing BladderCare Connect. Your feedback will help fine-tune its clinical content before wider release. Submitting opens your email app addressed to Dr. Nadir Abdelrahman — nothing is sent until you press send there. A copy is also saved on this device.</p>
       <form id="physicianFeedbackForm">
         <label for="pfName">1. Your name / affiliation (optional)</label>
         <input id="pfName" type="text" autocomplete="name" placeholder="e.g. Richard Dimitriou, MD, Urologist">
-        <fieldset><legend>2. Overall rating of the app</legend><div class="radio-list" id="pfOverall"></div></fieldset>
-        <fieldset><legend>3. Clinical accuracy</legend><div class="radio-list" id="pfAccuracy"></div></fieldset>
+        <fieldset><legend>2. Overall rating of the app</legend><div class="pf-slider"><input type="range" id="pfOverallRange" name="pfOverall" min="1" max="5" step="1" value="3" data-output="pfOverallValue" aria-label="Overall rating, 1 to 5"><output id="pfOverallValue" for="pfOverallRange">3 / 5</output><div class="pf-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div></fieldset>
+        <fieldset><legend>3. Clinical accuracy</legend><div class="pf-slider"><input type="range" id="pfAccuracyRange" name="pfAccuracy" min="1" max="5" step="1" value="3" data-output="pfAccuracyValue" aria-label="Clinical accuracy, 1 to 5"><output id="pfAccuracyValue" for="pfAccuracyRange">3 / 5</output><div class="pf-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div></fieldset>
         <label for="pfInaccuracies">4. Any clinical inaccuracies or outdated guidance? Please specify section</label>
         <textarea id="pfInaccuracies" rows="4" placeholder="Section and concern…"></textarea>
-        <fieldset><legend>5. Patient language: clarity for older adults / caregivers</legend><div class="radio-list" id="pfLanguage"></div></fieldset>
-        <fieldset><legend>6. Educational material quality</legend><div class="radio-list" id="pfEducation"></div></fieldset>
-        <fieldset><legend>7. Safety / red flags: are warning signs and “seek care” advice clear and complete?</legend><div class="radio-list" id="pfSafety"></div></fieldset>
+        <fieldset><legend>5. Patient language: clarity for older adults / caregivers</legend><div class="pf-slider"><input type="range" id="pfLanguageRange" name="pfLanguage" min="1" max="5" step="1" value="3" data-output="pfLanguageValue" aria-label="Patient language clarity, 1 to 5"><output id="pfLanguageValue" for="pfLanguageRange">3 / 5</output><div class="pf-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div></fieldset>
+        <fieldset><legend>6. Educational material quality</legend><div class="pf-slider"><input type="range" id="pfEducationRange" name="pfEducation" min="1" max="5" step="1" value="3" data-output="pfEducationValue" aria-label="Educational material quality, 1 to 5"><output id="pfEducationValue" for="pfEducationRange">3 / 5</output><div class="pf-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div></fieldset>
+        <fieldset><legend>7. Safety / red flags: are warning signs and “seek care” advice clear and complete?</legend><div class="pf-slider"><input type="range" id="pfSafetyRange" name="pfSafety" min="1" max="5" step="1" value="3" data-output="pfSafetyValue" aria-label="Safety and red flags, 1 to 5"><output id="pfSafetyValue" for="pfSafetyRange">3 / 5</output><div class="pf-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div></fieldset>
         <label for="pfMissing">8. Missing features, or anything to remove / change?</label>
         <textarea id="pfMissing" rows="4" placeholder="What would you add, remove, or change?"></textarea>
         <fieldset><legend>9. Would you recommend this app to your patients?</legend><div class="radio-list">
@@ -692,6 +698,12 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
           <label class="radio-card"><input type="radio" name="pfAcknowledge" value="Yes"><span>Yes</span></label>
           <label class="radio-card"><input type="radio" name="pfAcknowledge" value="No"><span>No</span></label>
         </div></fieldset>
+        <fieldset><legend>11. Would you like to be a collaborator for the app?</legend><div class="radio-list">
+          <label class="radio-card"><input type="radio" name="pfCollaborator" value="Yes"><span>Yes</span></label>
+          <label class="radio-card"><input type="radio" name="pfCollaborator" value="No"><span>No</span></label>
+        </div></fieldset>
+        <label for="pfCollaboratorName">If yes, your name / affiliation as you would like it acknowledged</label>
+        <input id="pfCollaboratorName" type="text" autocomplete="organization" placeholder="Name, credentials, affiliation">
         <p><button type="submit" class="btn">✉️ Send feedback by email</button>
         <button type="button" class="btn secondary" id="pfCopyBtn">Copy feedback</button></p>
         <p id="pfMsg" aria-live="polite"></p>
@@ -1801,16 +1813,19 @@ renderMeds();
 (function(){
 "use strict";
 function $(s){return document.querySelector(s);}
-var scales=[["pfOverall","pfOverall"],["pfAccuracy","pfAccuracy"],["pfLanguage","pfLanguage"],["pfEducation","pfEducation"],["pfSafety","pfSafety"]];
-scales.forEach(function(pair){
-  var box=document.getElementById(pair[0]); if(!box)return;
-  for(var i=1;i<=5;i++){
-    var lab=document.createElement("label"); lab.className="radio-card";
-    lab.innerHTML='<input type="radio" name="'+pair[1]+'" value="'+i+' / 5"><span>'+i+' / 5</span>';
-    box.appendChild(lab);
-  }
+Array.prototype.slice.call(document.querySelectorAll('input[type="range"][data-output]')).forEach(function(range){
+  var output=document.getElementById(range.getAttribute("data-output"));
+  function sync(){if(output)output.textContent=range.value+" / 5";}
+  range.addEventListener("input",sync);
+  range.addEventListener("change",sync);
+  sync();
 });
-function val(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:"(not answered)";}
+function val(name){
+  var range=document.querySelector('input[type="range"][name="'+name+'"]');
+  if(range)return range.value+" / 5";
+  var el=document.querySelector('input[name="'+name+'"]:checked');
+  return el?el.value:"(not answered)";
+}
 function compose(){
   return [
     "Physician Feedback — BladderCare Connect","",
@@ -1823,7 +1838,9 @@ function compose(){
     "7. Safety / red flags: "+val("pfSafety"),
     "8. Missing features / remove or change: "+($("#pfMissing").value.trim()||"(none noted)"),
     "9. Recommend to patients: "+val("pfRecommend"),
-    "10. Acknowledge as reviewer / review revised version: "+val("pfAcknowledge")
+    "10. Acknowledge as reviewer / review revised version: "+val("pfAcknowledge"),
+    "11. Collaborator for the app: "+val("pfCollaborator"),
+    "    Name / affiliation for acknowledgment: "+($("#pfCollaboratorName").value.trim()||"(not provided)")
   ].join("\n");
 }
 function saveLocal(text){
