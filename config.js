@@ -39,6 +39,6 @@ window.BC_CONFIG = {
     { name: "Dr. Malaz Salah", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
     { name: "Dr. Ryan Badawi", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
     { name: "Dr. Noon Yousif", role: "Fellow Collaborator", affiliation: "Telegeriatric Research Fellowship (TGRF)" },
-    { name: "Dr. Ahmed D. Abdalrhim, M.D.", role: "Consultant", affiliation: "Mayo Clinic", url: "https://www.mayoclinic.org/biographies/abdalrhim-ahmed-d-m-d/bio-20505095" }
+    { name: "Dr. Ahmed D. Abdalrhim, M.D.", role: "Consultant, Nephrologist", affiliation: "Mayo Clinic", url: "https://www.mayoclinic.org/biographies/abdalrhim-ahmed-d-m-d/bio-20505095" }
   ]
 };
