@@ -106,6 +106,34 @@ html[data-contrast="high"] .card,html[data-contrast="high"] .quick,html[data-con
 .week-mod input{width:28px;height:28px;flex:0 0 28px;min-height:28px}
 .week-mod.done{background:#dff5e3;border-color:#65a30d}
 
+/* v1.1.2: bottom sheets + quiz-style check-in */
+.bs-backdrop{position:fixed;inset:0;background:rgba(8,25,42,.6);z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.bs-backdrop[hidden]{display:none}
+.bs-sheet{background:#fff;color:var(--ink,#102a43);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 20px 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:bsUp .22s ease-out}
+@keyframes bsUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.bs-handle{width:48px;height:5px;border-radius:99px;background:#cbd5e1;margin:4px auto 8px}
+.bs-close{position:sticky;top:0;float:right;min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
+.bs-sheet h3{margin-top:4px}
+.bs-actions{position:sticky;bottom:0;background:#fff;padding:12px 0 16px;border-top:1px solid var(--line);margin-top:14px}
+.bs-actions .btn{width:100%;min-height:52px}
+.bs-actions[hidden]{display:none}
+html[data-contrast="high"] .bs-sheet{border:3px solid #102a43}
+html[data-contrast="high"] .bs-backdrop{background:rgba(0,0,0,.78)}
+.ci-progress{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.ci-progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .2s}
+.ci-count{font-size:.9rem;color:var(--muted);font-weight:700;margin:0}
+.ci-q{font-size:1.2rem;font-weight:800;color:var(--navy);margin:10px 0 14px}
+.ci-pills{display:grid;gap:10px;margin-bottom:18px}
+.ci-pills button{min-height:52px;width:100%;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid var(--teal);background:#fff;color:var(--ink,#102a43);font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.ci-pills button:hover,.ci-pills button:focus-visible{background:#eef7f7}
+html[data-contrast="high"] .ci-pills button{border-width:3px}
+.ci-result{background:#eef7f7;border:2px solid var(--teal);border-radius:16px;padding:14px 16px;margin:12px 0}
+.ci-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ci-chip{display:inline-block;padding:6px 12px;border-radius:999px;background:#e0e7ff;border:1px solid var(--line);font-weight:700;font-size:.92rem}
+.ci-steps{display:grid;gap:10px;margin:12px 0 18px}
+.ci-fab{position:fixed;right:14px;bottom:80px;z-index:60;min-height:48px;padding:10px 18px;border-radius:999px;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media print{.bs-backdrop,.ci-fab{display:none!important}}
+
 /* v2 colorful interactive */
 .hero{background:linear-gradient(135deg,#0f2a44,#0a5c60 55%,#7b4fa6);color:#fff;border-radius:22px;padding:22px;margin:12px 0;box-shadow:var(--shadow)}
 .hero h3{color:#fff;font-size:1.35rem}.hero .btn{background:#ffb703;color:#3a2a00;border-color:#ffb703}
@@ -268,6 +296,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
   <div class="hero"><h3 id="greeting">Your bladder, your pace 💙</h3><p>Small daily steps build confidence. Log, learn, train — privately on this device.</p>
   <p><button type="button" class="btn" data-goto="diary">Log now</button> <button type="button" class="btn secondary" id="replayOnboardHome">▶ Watch the introduction</button> <button type="button" class="btn secondary" data-goto="menu">☰ Open menu</button></p></div>
   <div class="card intro-card"><h3>👋 New here? Start with the introduction</h3><p>A short, friendly tour: diary, lessons and training, privacy, and choosing how you use the app.</p><p><button type="button" class="btn" id="introCardBtn">Start introduction</button></p></div>
+  <div class="card" id="checkinCard"><h3>🩺 Daily bladder check-in</h3><p>Six quick questions about today — night trips, urgency, drinks, protection, and how much symptoms bothered you. It takes under a minute.</p><p class="muted"><strong>Educational self-check only — this is not a diagnosis.</strong> Your answers stay on this device.</p><p id="checkinLast" class="muted" aria-live="polite">You have not done a check-in yet.</p><p><button type="button" class="btn" id="checkinStartBtn">Start today's check-in</button></p></div>
   <button type="button" class="sos" id="sosBtn">🆘 Urge SOS — 60-second calm wave</button>
   <div class="statgrid" aria-label="Your progress">
     <div class="stat"><b id="statStreak">0</b>day streak</div>
@@ -519,8 +548,9 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
     <label class="week-mod"><input type="checkbox" data-week-done="6"><span>Week 6 — Maintain your comfortable interval</span></label>
   </div>
   <p id="weekProgress" aria-live="polite"></p>
+  <p><button type="button" class="btn secondary" id="trainSheetBtn">📋 View the 6-week plan step by step</button></p>
   <p><button type="button" class="btn secondary" id="trainDone">I practiced urge control today ✓</button></p><p id="trainMsg" aria-live="polite"></p></div>
-  <div class="card"><h3>💊 Check my meds (education only)</h3>
+  <div class="card" id="medCheckCard"><h3>💊 Check my meds (education only)</h3>
   <p class="banner" style="border-radius:12px"><strong>For discussion with your prescriber only.</strong> This local checker tags medicine groups that <em>can</em> affect urination in some people. It is educational only and <strong>not a complete list</strong> — many medicines are not included, and no match does not rule out an effect. It does not diagnose. <strong>NEVER stop, start, or change the dose of any medicine without talking to your prescriber first.</strong></p>
   <label for="medsInput">Type your medicines, one per line or separated by commas (checked only on this device, never sent anywhere)</label>
   <textarea id="medsInput" rows="4" placeholder="e.g. furosemide, diphenhydramine, pseudoephedrine"></textarea>
@@ -566,7 +596,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
   </div>
 
   <div class="card"><h3>Clinical governance &amp; references</h3>
-  <p><strong>Owner:</strong> Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF). <strong>App version:</strong> 1.1.1 · <strong>Clinical content:</strong> v1.1 — December 26, 2026.</p>
+  <p><strong>Owner:</strong> Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF). <strong>App version:</strong> 1.1.2 · <strong>Clinical content:</strong> v1.1 — December 26, 2026.</p>
   <p><strong>Clinical review: pending.</strong> This content has not yet been signed off by a named clinical reviewer, and no reviewer is claimed. Content is reviewed at least every 6 months, or sooner when guidelines change; next scheduled review: June 2027. Report concerns to <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>.</p>
   <p>The education in this app follows widely used clinical guidance, including:</p>
   <ul>
@@ -790,8 +820,10 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
 <footer class="wrap">
   <p><strong>BladderCare Connect</strong> · Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF)</p>
   <p>Educational only — not medical advice, diagnosis, or treatment. Your diary stays on this device; no data leaves your device.</p>
-  <p>App v1.1.1 · Clinical content v1.1 (December 26, 2026) — clinical review pending.</p>
+  <p>App v1.1.2 · Clinical content v1.1 (December 26, 2026) — clinical review pending.</p>
 </footer>
+
+<button type="button" class="ci-fab no-print" id="checkinFab" aria-label="Open the daily bladder check-in">🩺 Check-in</button>
 
 <nav class="tabs" aria-label="Main">
   <div class="inner" role="tablist" aria-label="Main sections">
@@ -1877,7 +1909,8 @@ function renderMeds(){
    (m.purpose?'<p>🎯 For: '+esc(m.purpose)+'</p>':'')+
    (m.prescriber?'<p class="muted">Prescriber: '+esc(m.prescriber)+'</p>':'')+
    '<p class="med-explain">'+esc(explainMed(m.name))+'</p>'+
-   '<p><button type="button" class="btn secondary small" data-med-edit="'+esc(m.id)+'">✏️ Edit</button> '+
+   '<p><button type="button" class="btn secondary small" data-med-detail="'+esc(m.id)+'">🔍 Details</button> '+
+   '<button type="button" class="btn secondary small" data-med-edit="'+esc(m.id)+'">✏️ Edit</button> '+
    '<button type="button" class="btn danger small" data-med-delete="'+esc(m.id)+'">Delete</button></p></div>';
  }).join("");
  $$("[data-med-edit]",box).forEach(function(b){b.addEventListener("click",function(){
@@ -2069,6 +2102,190 @@ if(addBtn)addBtn.addEventListener("click",function(){
   location.reload();
 });
 paint();
+})();
+</script>
+
+<!-- v1.1.2: generic bottom sheet (page behind stays mounted) -->
+<div class="bs-backdrop no-print" id="bsBackdrop" hidden>
+  <div class="bs-sheet" id="bsSheet" role="dialog" aria-modal="true" aria-label="Details">
+    <div class="bs-handle" aria-hidden="true"></div>
+    <button type="button" class="bs-close" id="bsClose" aria-label="Close this panel">✕</button>
+    <div id="bsBody"></div>
+    <div class="bs-actions" id="bsActions" hidden><button type="button" class="btn" id="bsActionBtn"></button></div>
+  </div>
+</div>
+
+<script>
+/* ---- v1.1.2: bottom sheets + quiz-style daily check-in ----
+   Check-ins are an educational self-check, NOT a diagnosis. Saved on-device
+   only under bc_checkins (a personal bc_* key, so the profile switcher
+   snapshots it per profile automatically). No existing keys are touched. */
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function gotoTab(name){var t=document.querySelector('nav.tabs button[data-tab="'+name+'"]');if(t)t.click();}
+function scrollToEl(el){if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});},80);}
+
+/* ---------- Bottom sheet manager ---------- */
+var backdrop=$("#bsBackdrop"),sheet=$("#bsSheet"),bsBody=$("#bsBody"),
+    bsActions=$("#bsActions"),bsActionBtn=$("#bsActionBtn"),bsClose=$("#bsClose"),
+    bsOpener=null,bsActionFn=null;
+function openSheet(opts){
+  bsOpener=document.activeElement;
+  sheet.setAttribute("aria-label",opts.label||"Details");
+  bsBody.innerHTML=opts.html||"";
+  if(opts.actionLabel){bsActionBtn.textContent=opts.actionLabel;bsActionFn=opts.onAction||null;bsActions.hidden=false;}
+  else{bsActions.hidden=true;bsActionFn=null;}
+  backdrop.hidden=false;
+  if(bsClose)bsClose.focus();
+}
+function closeSheet(){
+  backdrop.hidden=true;bsBody.innerHTML="";bsActions.hidden=true;bsActionFn=null;
+  if(bsOpener&&bsOpener.focus)bsOpener.focus();bsOpener=null;
+}
+if(bsClose)bsClose.addEventListener("click",closeSheet);
+if(backdrop)backdrop.addEventListener("click",function(ev){if(ev.target===backdrop)closeSheet();});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&backdrop&&!backdrop.hidden)closeSheet();});
+if(bsActionBtn)bsActionBtn.addEventListener("click",function(){if(bsActionFn)bsActionFn();});
+window.bcOpenSheet=openSheet;window.bcCloseSheet=closeSheet;
+
+/* ---------- Daily check-in (quiz style, one question at a time) ---------- */
+var CI_KEY="bc_checkins";
+var CI_Q=[
+ {key:"night",label:"Night trips",q:"How many times did you get up to urinate last night?",opts:["0 times","1 time","2 times","3 or more times"]},
+ {key:"urgency",label:"Urgency / leaks",q:"Did you have urgency or leaks today?",opts:["None","Urgency only","Leaks"]},
+ {key:"irritants",label:"Irritating drinks",q:"How many drinks that can irritate the bladder did you have today? (coffee, tea, cola or soda, energy drinks, alcohol)",opts:["None","1","2 or more"]},
+ {key:"protection",label:"Protection",q:"What pad or protection did you use today?",opts:["None","Liner","Pad","Brief"]},
+ {key:"bother",label:"Bother",q:"How much did bladder symptoms bother you today?",opts:["Not at all","A little","A lot"]},
+ {key:"redflag",label:"Warning signs",q:"Any of these today: blood in urine, pain or burning when urinating, fever, or being unable to urinate?",opts:["No","Yes"]}
+];
+var ciIdx=0,ciAns=[];
+function loadCheckins(){var v=get(CI_KEY,[]);return Array.isArray(v)?v:[]}
+function ciQuestion(){
+  var item=CI_Q[ciIdx],pct=Math.round(ciIdx/CI_Q.length*100);
+  var html='<p class="ci-count">Question '+(ciIdx+1)+' of '+CI_Q.length+'</p>'+
+   '<div class="ci-progress" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+   '<p class="muted">Educational self-check — not a diagnosis.</p>'+
+   '<p class="ci-q" id="ciQText">'+esc(item.q)+'</p>'+
+   '<div class="ci-pills" role="group" aria-labelledby="ciQText">'+
+   item.opts.map(function(o,i){return '<button type="button" data-ci-opt="'+i+'">'+esc(o)+'</button>'}).join("")+
+   '</div>';
+  openSheet({label:"Daily bladder check-in",html:html});
+  $$("#bsBody [data-ci-opt]").forEach(function(b){b.addEventListener("click",function(){
+    ciAns[ciIdx]={key:item.key,label:item.label,idx:+b.getAttribute("data-ci-opt"),answer:item.opts[+b.getAttribute("data-ci-opt")]};
+    ciIdx++;
+    if(ciIdx<CI_Q.length)ciQuestion();else ciResult();
+  });});
+  var first=$("#bsBody [data-ci-opt]");if(first)first.focus();
+}
+function ciNavBtn(label,tab,targetId){
+  return '<button type="button" class="btn secondary" data-ci-nav="'+esc(tab)+'" data-ci-target="'+esc(targetId||"")+'">'+esc(label)+'</button>';
+}
+function ciResult(){
+  var byKey={};ciAns.forEach(function(a){byKey[a.key]=a});
+  var rec={ts:new Date().toISOString(),answers:{}};
+  ciAns.forEach(function(a){rec.answers[a.key]={idx:a.idx,answer:a.answer}});
+  var list=loadCheckins();list.push(rec);set(CI_KEY,list);
+  var chips=ciAns.map(function(a){return '<span class="ci-chip">'+esc(a.label)+': '+esc(a.answer)+'</span>'}).join("");
+  var steps=[],red=byKey.redflag&&byKey.redflag.answer==="Yes";
+  var html='<h3>✅ Check-in complete</h3>';
+  if(red){
+    html+='<div class="stop-banner" role="alert"><span aria-hidden="true">⛔</span> <strong>STOP — these symptoms need prompt medical evaluation.</strong> You reported a warning sign today (blood in urine, pain or burning, fever, or being unable to urinate). Call your clinician or go to urgent care now. If symptoms feel severe, <strong>call 911</strong>.</div>';
+  }
+  html+='<div class="ci-result"><strong>Your check-in today</strong><div class="ci-chips">'+chips+'</div>'+
+   '<p class="muted">Saved on this device only. This is an educational self-check, not a diagnosis.</p></div>';
+  if(byKey.night&&byKey.night.idx>=2){
+    steps.push('<div><p>🌙 <strong>You got up '+esc(byKey.night.answer)+' last night.</strong> A 3-day diary can show the pattern, and easing off fluids in the last 2 hours before bed sometimes helps.</p><p>'+ciNavBtn("Open the 3-day diary","diary","")+'</p></div>');
+  }
+  if(byKey.urgency&&byKey.urgency.answer==="Leaks"){
+    steps.push('<div><p>💪 <strong>Leaks today.</strong> Bladder training and pelvic-floor practice can help over time — the 6-week plan breaks it into small weekly steps.</p><p>'+ciNavBtn("Open the 6-week training plan","learn","trainingCard")+'</p></div>');
+  }
+  if(byKey.irritants&&byKey.irritants.idx>=2){
+    steps.push('<div><p>☕ <strong>2 or more bladder-irritating drinks today.</strong> Coffee, tea, soda, and alcohol can add urgency for some people. You can also check whether any of your medicines may affect your bladder.</p><p>'+ciNavBtn("Open the medication checker","learn","medCheckCard")+'</p></div>');
+  }
+  if(byKey.bother&&byKey.bother.answer==="A lot"){
+    steps.push('<div><p>📋 <strong>Symptoms bothered you a lot today.</strong> Keeping the diary and bringing a printed clinician summary to your next visit can help you get the right support.</p><p>'+ciNavBtn("Open the diary & clinician summary","diary","printCard")+'</p></div>');
+  }
+  html+='<h3>Suggested next steps</h3><div class="ci-steps">'+steps.join("")+
+   '<p>Keep tracking — open the 3-day diary to see your pattern over time. Small steps add up. 💙</p></div>';
+  openSheet({label:"Check-in results",html:html,actionLabel:"Done",onAction:function(){closeSheet();ciPaintLast();}});
+  $$("#bsBody [data-ci-nav]").forEach(function(b){b.addEventListener("click",function(){
+    var tab=b.getAttribute("data-ci-nav"),tid=b.getAttribute("data-ci-target");
+    closeSheet();ciPaintLast();gotoTab(tab);
+    if(tid)scrollToEl(document.getElementById(tid));
+  });});
+}
+function ciPaintLast(){
+  var el=$("#checkinLast");if(!el)return;
+  var list=loadCheckins();if(!list.length){el.textContent="You have not done a check-in yet.";return;}
+  var last=list[list.length-1],a=last.answers||{};
+  var when=new Date(last.ts);
+  var whenTxt=isNaN(when.getTime())?"":when.toLocaleDateString([],{month:"short",day:"numeric"})+" at "+when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  var bits=[];
+  if(a.night)bits.push("Night: "+a.night.answer);
+  if(a.bother)bits.push("Bother: "+a.bother.answer);
+  el.textContent="Last check-in: "+whenTxt+(bits.length?" — "+bits.join(" · "):"")+". Tap below any time to do another.";
+}
+function ciStart(){ciIdx=0;ciAns=[];ciQuestion();}
+var csb=$("#checkinStartBtn");if(csb)csb.addEventListener("click",ciStart);
+var fab=$("#checkinFab");if(fab)fab.addEventListener("click",ciStart);
+ciPaintLast();
+
+/* ---------- Medication detail sheet ---------- */
+document.addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-med-detail]"):null;
+  if(!b)return;
+  var id=b.getAttribute("data-med-detail");
+  var meds=get("bc_medications",[]);
+  var m=null;for(var i=0;i<meds.length;i++)if(meds[i].id===id)m=meds[i];
+  if(!m)return;
+  var card=b.closest?b.closest(".med-card"):null;
+  var exEl=card?card.querySelector(".med-explain"):null;
+  var html='<h3>💊 '+esc(m.name)+(m.dose?' <span class="muted">· '+esc(m.dose)+'</span>':'')+'</h3>'+
+   (m.schedule?'<p>🕐 <strong>When:</strong> '+esc(m.schedule)+'</p>':'')+
+   (m.purpose?'<p>🎯 <strong>Why you take it:</strong> '+esc(m.purpose)+'</p>':'')+
+   (m.prescriber?'<p class="muted">Prescriber: '+esc(m.prescriber)+'</p>':'')+
+   (exEl?'<p>'+esc(exEl.textContent)+'</p>':'')+
+   '<p class="muted">Educational only — never stop or change a medicine without talking to your prescriber.</p>';
+  openSheet({label:"Medication details: "+m.name,html:html,actionLabel:"Check this medication",onAction:function(){
+    closeSheet();gotoTab("learn");
+    var inp=$("#medsInput");if(inp)inp.value=m.name;
+    var btn=$("#medsBtn");if(btn)btn.click();
+    scrollToEl($("#medCheckCard"));
+  }});
+});
+
+/* ---------- Exercise / training detail sheets ---------- */
+var learnCards=$("#learnCards");
+if(learnCards)learnCards.addEventListener("click",function(ev){
+  var sum=ev.target&&ev.target.closest?ev.target.closest("details[data-category='Kegels'] summary"):null;
+  if(!sum)return;
+  ev.preventDefault();
+  var det=sum.parentElement;
+  var title=(sum.textContent||"Kegel exercise").replace(/\s+/g," ").trim();
+  var bodyEl=det.querySelector("p");
+  var body=bodyEl?bodyEl.textContent:"";
+  var html='<h3>💪 '+esc(title)+'</h3><p>'+esc(body)+'</p>'+
+   '<p class="muted">Breathe normally and relax fully between squeezes. Stop if you feel pain, and ask your clinician if Kegels are right for you.</p>';
+  openSheet({label:"Exercise steps: "+title,html:html,actionLabel:"Start timer",onAction:function(){
+    closeSheet();gotoTab("learn");scrollToEl($("#kegelTimerCard"));
+    var st=$("#timerStart");if(st)setTimeout(function(){st.click();},150);
+  }});
+});
+var tsb=$("#trainSheetBtn");
+if(tsb)tsb.addEventListener("click",function(){
+  var weeks=$$("#weekModules .week-mod span").map(function(s){return s.textContent});
+  var html='<h3>📈 Bladder training plan — 6 weeks</h3>'+
+   '<p>With your clinician\u2019s OK, stretch the time between bathroom trips slowly, one week at a time. Steady is fine — there is no deadline.</p><ol>'+
+   weeks.map(function(w){return '<li style="margin:8px 0">'+esc(w)+'</li>'}).join("")+'</ol>';
+  openSheet({label:"Bladder training plan steps",html:html,actionLabel:"Go to the training plan",onAction:function(){
+    closeSheet();gotoTab("learn");scrollToEl($("#trainingCard"));
+  }});
+});
 })();
 </script>
 
