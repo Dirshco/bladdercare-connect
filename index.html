@@ -87,6 +87,21 @@ nav.tabs button[aria-current="page"]{background:var(--teal);color:#fff}
 progress{width:100%;height:22px}
 #printArea{background:#fff;border:1px dashed var(--muted);border-radius:var(--radius);padding:16px;white-space:pre-wrap;font-family:inherit}
 
+/* v1.1 Qwen review: STOP banner, profile bar, contrast, week modules */
+.stop-banner{background:#8f1d1d;color:#fff;border:4px solid #5c0d0d;border-radius:var(--radius);padding:14px 16px;margin:12px 0;font-size:1.05rem}
+.stop-banner strong{font-size:1.15rem}
+.profile-bar{background:var(--navy);color:#e6f2f2;padding:8px 16px;font-size:.95rem}
+.profile-bar .wrap{padding:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.profile-bar button{min-height:48px}
+html[data-contrast="high"]{--line:#54687c;--muted:#24384c;--amber-bg:#ffe9a8;--amber-ink:#3d2700}
+html[data-contrast="high"] body{background:#fff}
+html[data-contrast="high"] .card,html[data-contrast="high"] .quick,html[data-contrast="high"] input,html[data-contrast="high"] select,html[data-contrast="high"] textarea{border-width:2px}
+.week-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+@media(min-width:640px){.week-grid{grid-template-columns:1fr 1fr}}
+.week-mod{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:600;cursor:pointer}
+.week-mod input{width:28px;height:28px;flex:0 0 28px;min-height:28px}
+.week-mod.done{background:#dff5e3;border-color:#65a30d}
+
 /* v2 colorful interactive */
 .hero{background:linear-gradient(135deg,#0f2a44,#0a5c60 55%,#7b4fa6);color:#fff;border-radius:22px;padding:22px;margin:12px 0;box-shadow:var(--shadow)}
 .hero h3{color:#fff;font-size:1.35rem}.hero .btn{background:#ffb703;color:#3a2a00;border-color:#ffb703}
@@ -232,9 +247,11 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
         <button type="button" data-text-size="large" aria-pressed="false">Large</button>
         <button type="button" data-text-size="xl" aria-pressed="false">XL</button>
       </div>
+      <button type="button" class="btn secondary small" id="contrastBtn" aria-pressed="false">◐ High contrast</button>
     </div>
   </div>
 </header>
+<div class="profile-bar no-print"><div class="wrap"><span>👤 Logging for: <strong id="loggingForName">Me</strong></span><button type="button" class="btn secondary small" id="loggingForChange">Change profile</button></div></div>
 <div class="banner" role="note"><div class="wrap"><strong>Please note:</strong> This app is for learning only. It is <strong>not medical advice</strong>. Talk with your own clinician about your care. If you have urgent symptoms, seek care right away.</div></div>
 
 <main id="main" class="wrap" tabindex="-1">
@@ -275,7 +292,9 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
    <label><input type="checkbox" data-amber="1"> New or worsening leaks</label>
    <label><input type="checkbox" data-amber="1"> Waking 2+ times a night to urinate</label>
    <label><input type="checkbox" data-amber="1"> Skin redness, rash, or sores</label>
-  </div><p><button type="button" class="btn" id="symptomBtn">Check</button> <button type="button" class="btn secondary" id="symptomRead">🔊 Read aloud</button></p><p id="symptomOut" aria-live="polite"></p></div>
+  </div>
+  <div id="redBanner" class="stop-banner" hidden role="alert"><span aria-hidden="true">⛔</span> <strong>STOP — these symptoms need prompt medical evaluation.</strong> Call your clinician or go to urgent care now. If symptoms feel severe, <strong>call 911</strong>.</div>
+  <p><button type="button" class="btn" id="symptomBtn">Check</button> <button type="button" class="btn secondary" id="symptomRead">🔊 Read aloud</button></p><p id="symptomOut" aria-live="polite"></p></div>
 
 
   <details class="redflag">
@@ -365,7 +384,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
       <option value="None">None</option>
     </select>
 
-    <div class="card" style="background:var(--calm-bg)"><h3>🎙 Voice diary (optional)</h3><p>Say for example: “8 oz water” or “small leak coughing”. Voice is processed by your browser/device speech service if available — check the filled fields before saving.</p><p><button type="button" class="btn sage" id="voiceBtn">🎙 Speak entry</button> <button type="button" class="btn secondary" id="voiceStop" hidden>Stop listening</button></p><p id="voiceMsg" class="voice-live" aria-live="polite"></p></div>
+    <div class="card" style="background:var(--calm-bg)"><h3>🎙 Voice diary (optional)</h3><p>Say for example: “8 oz water” or “small leak coughing”. Voice is processed by your browser/device speech service if available — check the filled fields before saving. Your browser may ask permission to use the microphone; nothing is recorded by this app.</p><p><button type="button" class="btn sage" id="voiceBtn">🎙 Speak entry</button> <button type="button" class="btn secondary" id="voiceStop" hidden>Stop listening</button> <button type="button" class="btn secondary" id="voiceTypeBtn">⌨️ Type instead</button></p><p class="muted">No microphone, or prefer typing? Tap “Type instead” and fill in the fields above — typing works exactly the same.</p><p id="voiceMsg" class="voice-live" aria-live="polite"></p></div>
     <p style="margin-top:18px"><button type="submit" class="btn coral">2. Save entry</button></p>
     <p id="diaryMsg" aria-live="polite"></p>
   </form>
@@ -391,7 +410,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
 
   <div class="card" id="printCard" aria-labelledby="export-h">
     <h3 id="export-h" class="no-print">3-day diary export</h3>
-    <p class="no-print">Print this or copy the text to share with your clinician. It shows the last 3 days in your diary.</p>
+    <p class="no-print">Print this or copy the text to share with your clinician. It leads with a short clinician summary (day/night voids and leaks, plus per-day totals for the last 3 days), followed by the full entry list.</p>
     <div class="no-print"><label for="patientInitials">Patient initials for the report header (optional, e.g. J.S.)</label>
     <input id="patientInitials" type="text" maxlength="12" autocomplete="off" placeholder="Initials only — no full name needed"></div>
     <div id="printArea" aria-label="Printable 3-day diary">No entries yet.</div>
@@ -407,6 +426,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
 <section id="view-find" class="view" aria-labelledby="find-h">
   <h2 id="find-h">Find care near you</h2>
   <p>Enter your ZIP code, then pick Providers or Supplies. Links open in a new tab.</p>
+  <p class="muted"><strong>Privacy:</strong> this app does not collect, save, or track your ZIP code, and nothing is sent anywhere while you type. When you tap a search link, the site that opens (for example Google Maps, Medicare, or Healthgrades) receives the ZIP you typed so it can show results near you — that site's own privacy policy then applies.</p>
   <div class="card">
     <label for="zip">ZIP code (5 digits)</label>
     <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 48911" aria-describedby="zipMsg">
@@ -484,9 +504,20 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
   <div class="card" id="trainingCard"><h3>📈 Bladder training plan (6 weeks)</h3>
   <p>With your clinician's OK, stretch time between trips slowly. Pick your week:</p>
   <label for="trainWeek">Week</label><select id="trainWeek"><option value="1">Week 1 — every 1.5–2 hours</option><option value="2">Week 2 — add 15 minutes</option><option value="3">Week 3 — add 15 minutes</option><option value="4">Week 4 — toward 2.5–3 hours</option><option value="5">Week 5 — hold steady, practice urge control</option><option value="6">Week 6 — maintain your comfortable interval</option></select>
-  <p id="trainTip"></p><p><button type="button" class="btn secondary" id="trainDone">I practiced urge control today ✓</button></p><p id="trainMsg" aria-live="polite"></p></div>
+  <p id="trainTip"></p>
+  <p><strong>Your 6 weeks, one at a time.</strong> Check off each week when you and your clinician feel ready to move on — steady is fine, there is no deadline.</p>
+  <div class="week-grid" id="weekModules">
+    <label class="week-mod"><input type="checkbox" data-week-done="1"><span>Week 1 — Go every 1.5–2 hours on schedule</span></label>
+    <label class="week-mod"><input type="checkbox" data-week-done="2"><span>Week 2 — Add 15 minutes between trips</span></label>
+    <label class="week-mod"><input type="checkbox" data-week-done="3"><span>Week 3 — Add 15 more minutes; keep the diary</span></label>
+    <label class="week-mod"><input type="checkbox" data-week-done="4"><span>Week 4 — Move toward 2.5–3 hours, if comfortable</span></label>
+    <label class="week-mod"><input type="checkbox" data-week-done="5"><span>Week 5 — Hold steady; practice urge control</span></label>
+    <label class="week-mod"><input type="checkbox" data-week-done="6"><span>Week 6 — Maintain your comfortable interval</span></label>
+  </div>
+  <p id="weekProgress" aria-live="polite"></p>
+  <p><button type="button" class="btn secondary" id="trainDone">I practiced urge control today ✓</button></p><p id="trainMsg" aria-live="polite"></p></div>
   <div class="card"><h3>💊 Check my meds (education only)</h3>
-  <p class="banner" style="border-radius:12px"><strong>For discussion with your prescriber only.</strong> This local checker tags medicine groups that <em>can</em> affect urination in some people. It does not diagnose, and it must never be used to stop or change a medicine. <strong>Never stop a medicine on your own.</strong></p>
+  <p class="banner" style="border-radius:12px"><strong>For discussion with your prescriber only.</strong> This local checker tags medicine groups that <em>can</em> affect urination in some people. It is educational only and <strong>not a complete list</strong> — many medicines are not included, and no match does not rule out an effect. It does not diagnose. <strong>NEVER stop, start, or change the dose of any medicine without talking to your prescriber first.</strong></p>
   <label for="medsInput">Type your medicines, one per line or separated by commas (checked only on this device, never sent anywhere)</label>
   <textarea id="medsInput" rows="4" placeholder="e.g. furosemide, diphenhydramine, pseudoephedrine"></textarea>
   <p><button type="button" class="btn" id="medsBtn">Check my list</button></p>
@@ -530,12 +561,24 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
     <div class="grid grid3" id="collaboratorGrid"></div>
   </div>
 
+  <div class="card"><h3>Clinical governance &amp; references</h3>
+  <p><strong>Owner:</strong> Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF). <strong>App version:</strong> 1.1.0 · <strong>Clinical content:</strong> v1.1 — December 26, 2026.</p>
+  <p><strong>Clinical review: pending.</strong> This content has not yet been signed off by a named clinical reviewer, and no reviewer is claimed. Content is reviewed at least every 6 months, or sooner when guidelines change; next scheduled review: June 2027. Report concerns to <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>.</p>
+  <p>The education in this app follows widely used clinical guidance, including:</p>
+  <ul>
+    <li><a href="https://www.auanet.org/guidelines-and-quality/guidelines/overactive-bladder-(oab)-guideline" target="_blank" rel="noopener noreferrer">AUA/SUFU Guideline on the Diagnosis and Treatment of Non-Neurogenic Overactive Bladder in Adults</a> (American Urological Association)</li>
+    <li><a href="https://www.nice.org.uk/guidance/ng123" target="_blank" rel="noopener noreferrer">NICE guideline NG123 — Urinary incontinence and pelvic organ prolapse in women</a></li>
+    <li><a href="https://www.ics.org/" target="_blank" rel="noopener noreferrer">International Continence Society (ICS)</a> — terminology standards and patient resources</li>
+  </ul>
+  <p class="muted">These links are for reading only and do not replace your own clinician's advice.</p></div>
+
   <div class="card"><h3>Settings</h3>
   <p><button type="button" class="btn secondary" id="replayOnboard">Replay introduction</button>
   <button type="button" class="btn danger" id="deleteAllBtn">Delete all my app data</button></p>
   <p><a class="btn secondary" href="privacy.html">Full Privacy Policy</a> <a class="btn secondary" href="terms.html">Terms &amp; Medical Disclaimer</a></p>
   <h3>Backup / restore (JSON)</h3>
-  <p>Your data lives only on this device. Export a backup file before changing phones or clearing browser data, and keep it somewhere private — it contains your diary. Restoring replaces current app data.</p>
+  <p><strong>Please read:</strong> your data is saved only on this device, in this browser's storage (localStorage). It can be <strong>lost</strong> if you clear browser data or cache, switch phones, or use private browsing — CRF cannot recover it. Export a backup regularly and before changing phones.</p>
+  <p>The plain JSON backup file is <strong>not encrypted</strong> — anyone who opens the file can read your diary. Store it somewhere private and secure, or use the encrypted backup below. Restoring replaces current app data.</p>
   <p><button type="button" class="btn secondary" id="backupBtn">⬇ Export backup (JSON)</button>
   <label class="btn secondary" for="restoreFile" style="display:inline-flex">⬆ Restore from backup</label>
   <input id="restoreFile" type="file" accept="application/json,.json" hidden></p>
@@ -601,6 +644,16 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
       </div></fieldset>
       <p><button type="button" class="btn" id="profileSave">Save profile</button></p>
       <p id="profileMsg" aria-live="polite"></p>
+      <h3>Profiles on this device</h3>
+      <p>Keeping a separate diary for each person? Create a local profile for each person so entries, medicines, and checklists never mix. Profiles live only on this device — there are no accounts and nothing is uploaded.</p>
+      <p>Logging for: <strong id="activeProfileName">Me</strong></p>
+      <label for="profileSwitch">Switch to profile</label>
+      <select id="profileSwitch"></select>
+      <p><button type="button" class="btn secondary" id="switchProfileBtn">Switch profile</button></p>
+      <label for="newProfileName">New profile name (e.g. Mom, Dad, or initials)</label>
+      <input id="newProfileName" type="text" maxlength="40" placeholder="Name for the new profile">
+      <p><button type="button" class="btn secondary" id="addProfileBtn">＋ Add profile and switch to it</button></p>
+      <p id="profileSwitchMsg" aria-live="polite"></p>
     </div>
   </details>
 
@@ -705,6 +758,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
         </div></fieldset>
         <label for="pfCollaboratorName">If yes, your name / affiliation as you would like it acknowledged</label>
         <input id="pfCollaboratorName" type="text" autocomplete="organization" placeholder="Name, credentials, affiliation">
+        <p class="muted"><strong>Privacy:</strong> this form stays on this device until you tap “Send feedback by email.” That opens your own email app, addressed to the CRF team — nothing is sent until you send that email yourself. A copy of the composed feedback is saved only in this browser, on this device.</p>
         <p><button type="submit" class="btn">✉️ Send feedback by email</button>
         <button type="button" class="btn secondary" id="pfCopyBtn">Copy feedback</button></p>
         <p id="pfMsg" aria-live="polite"></p>
@@ -731,7 +785,8 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
 
 <footer class="wrap">
   <p><strong>BladderCare Connect</strong> · Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF)</p>
-  <p>Educational only — not medical advice. Your diary stays on this device; no data leaves your device.</p>
+  <p>Educational only — not medical advice, diagnosis, or treatment. Your diary stays on this device; no data leaves your device.</p>
+  <p>App v1.1.0 · Clinical content v1.1 (December 26, 2026) — clinical review pending.</p>
 </footer>
 
 <nav class="tabs" aria-label="Main">
@@ -777,6 +832,17 @@ function setTextSize(v){
 }
 $$("[data-text-size]").forEach(function(b){b.addEventListener("click",function(){setTextSize(b.getAttribute("data-text-size"))})});
 try{setTextSize(localStorage.getItem(TEXT_KEY)||"normal")}catch(e){setTextSize("normal")}
+
+/* ---- High contrast (persisted) ---- */
+var CONTRAST_KEY="bc_contrast";
+function setContrast(on){
+  document.documentElement.setAttribute("data-contrast",on?"high":"normal");
+  var b=$("#contrastBtn"); if(b)b.setAttribute("aria-pressed",String(!!on));
+  try{localStorage.setItem(CONTRAST_KEY,on?"high":"normal")}catch(e){}
+}
+var contrastBtn=$("#contrastBtn");
+if(contrastBtn)contrastBtn.addEventListener("click",function(){setContrast(document.documentElement.getAttribute("data-contrast")!=="high")});
+try{setContrast(localStorage.getItem(CONTRAST_KEY)==="high")}catch(e){setContrast(false)}
 
 /* ---- Tabs ---- */
 function showTab(name){
@@ -847,6 +913,16 @@ function exportText(list){
   var leaks=rows.filter(function(e){return e.leak&&e.leak!=="None"}).length;
   var voids=rows.filter(function(e){return /Void/.test(e.event)}).length;
   lines.push("","Totals (3 days): "+rows.length+" entries, "+voids+" voids, "+leaks+" leaks.");
+  function isNight(e){var h=new Date(e.datetime).getHours();return h<6||h>=22}
+  var vRows=rows.filter(function(e){return /Void/.test(e.event)});
+  var lRows=rows.filter(function(e){return e.leak&&e.leak!=="None"});
+  lines.push("","Summary for your clinician (last 3 days):",
+    "Daytime voids (6 AM-10 PM): "+vRows.filter(function(e){return !isNight(e)}).length+" · Night voids (10 PM-6 AM): "+vRows.filter(isNight).length,
+    "Leaks: daytime "+lRows.filter(function(e){return !isNight(e)}).length+" · night "+lRows.filter(isNight).length+" · total "+lRows.length);
+  var byDay={};
+  rows.forEach(function(e){var k=new Date(e.datetime).toLocaleDateString();byDay[k]=byDay[k]||{n:0,v:0,l:0};byDay[k].n++;if(/Void/.test(e.event))byDay[k].v++;if(e.leak&&e.leak!=="None")byDay[k].l++;});
+  Object.keys(byDay).sort(function(a,b){return new Date(a)-new Date(b)}).forEach(function(k){var d=byDay[k];lines.push("  "+k+": "+d.n+" entries, "+d.v+" voids, "+d.l+" leaks.");});
+  lines.push("Patterns only — this summary does not diagnose anything. Please discuss it with your clinician.");
   return lines.join("\n");
 }
 function renderDiary(){
@@ -1187,8 +1263,15 @@ setInterval(function(){var n=nextReminder();if(!n)return;
 remUI();
 
 /* Symptom check */
+function redBannerSync(){
+ var anyRed=$$("#symptomList [data-red]:checked").length>0;
+ var rb=$("#redBanner"); if(rb)rb.hidden=!anyRed;
+}
+$$("#symptomList [data-red]").forEach(function(cb){cb.addEventListener("change",redBannerSync)});
+redBannerSync();
 $("#symptomBtn").addEventListener("click",function(){
  var red=$$("#symptomList [data-red]:checked").length,amber=$$("#symptomList [data-amber]:checked").length;
+ redBannerSync();
  $("#symptomOut").innerHTML=red?'<span class="error">Please seek urgent care now</span> (urgent care, emergency department, or 911 if severe). Do not wait for a routine visit.':
   amber?'<strong>Book a clinician visit soon</strong> and bring your 3-day diary. These symptoms deserve evaluation — this app cannot diagnose the cause.':
   '<span class="ok">No warning signs ticked.</span> Keep learning and logging; mention bladder symptoms at your next visit.';
@@ -1214,6 +1297,26 @@ var tips={1:"Go on schedule; when urge comes early, pause, quick-flick squeezes,
 function trainUI(){$("#trainTip").textContent=tips[$("#trainWeek").value];}
 $("#trainWeek").value=String(get("bc_train_week",1));trainUI();
 $("#trainWeek").addEventListener("change",function(){set("bc_train_week",+this.value);trainUI();});
+/* 6-week plan: checkable weekly modules (progressive disclosure) */
+function weekUI(){
+ var done=get("bc_train_done_weeks",[]);
+ $$("[data-week-done]").forEach(function(cb){
+   var w=+cb.getAttribute("data-week-done");
+   cb.checked=done.indexOf(w)>=0;
+   var lab=cb.closest(".week-mod"); if(lab)lab.classList.toggle("done",cb.checked);
+ });
+ var wp=$("#weekProgress");
+ if(wp)wp.innerHTML=done.length?("<strong>"+done.length+" of 6 weeks checked.</strong> Steady progress — move on only when you feel ready."):"Check off each week as you complete it.";
+}
+$$("[data-week-done]").forEach(function(cb){cb.addEventListener("change",function(){
+ var done=get("bc_train_done_weeks",[]),w=+cb.getAttribute("data-week-done");
+ if(cb.checked&&done.indexOf(w)<0)done.push(w);
+ if(!cb.checked)done=done.filter(function(x){return x!==w});
+ set("bc_train_done_weeks",done);
+ if(cb.checked){var sel=$("#trainWeek"); if(sel){sel.value=String(w); set("bc_train_week",w); trainUI();}}
+ weekUI();
+})});
+weekUI();
 $("#trainDone").addEventListener("click",function(){var n=get("bc_train_days",0)+1;set("bc_train_days",n);
  $("#trainMsg").innerHTML='<span class="ok">Logged ✓ Practice days: '+n+"</span>";});
 
@@ -1320,7 +1423,9 @@ var MED_GROUPS=[
  {label:"Alpha-blockers (prostate / blood pressure)",effect:"often prescribed to help emptying; can also cause dizziness or leaks in some people",terms:["tamsulosin","flomax","alfuzosin","silodosin","doxazosin","terazosin","prazosin"]},
  {label:"Diabetes medicines (SGLT2 group)",effect:"increase sugar in urine; genital yeast infections and urinary symptoms are more common",terms:["empagliflozin","jardiance","dapagliflozin","farxiga","canagliflozin","invokana","ertugliflozin"]},
  {label:"Opioid pain medicines",effect:"can cause constipation and difficulty emptying the bladder",terms:["oxycodone","hydrocodone","tramadol","morphine","codeine","fentanyl"]},
- {label:"Calcium-channel blood-pressure medicines",effect:"can contribute to ankle swelling and night-time urination in some people",terms:["amlodipine","nifedipine","diltiazem","verapamil","felodipine"]}
+ {label:"Calcium-channel blood-pressure medicines",effect:"can contribute to ankle swelling and night-time urination in some people",terms:["amlodipine","nifedipine","diltiazem","verapamil","felodipine"]},
+ {label:"Sedative sleep / anxiety medicines",effect:"can cause sleepiness, confusion, and falls in some older adults; discuss safety with your prescriber",terms:["zolpidem","ambien","eszopiclone","lorazepam","clonazepam","diazepam","temazepam","alprazolam"]},
+ {label:"Memory medicines (cholinesterase inhibitors)",effect:"can increase bladder urgency or leaks in some people",terms:["donepezil","aricept","rivastigmine","galantamine"]}
 ];
 var medsBtn=$("#medsBtn");
 if(medsBtn)medsBtn.addEventListener("click",function(){
@@ -1336,6 +1441,13 @@ if(medsBtn)medsBtn.addEventListener("click",function(){
  out.innerHTML='<p><strong>Possible bladder-related groups to discuss with your prescriber:</strong></p><ul>'+
   hits.map(function(h){return "<li><strong>"+h.g.label+"</strong> ("+h.matched.join(", ")+") — "+h.g.effect+".</li>";}).join("")+
   '</ul><p class="banner" style="border-radius:12px"><strong>Do not stop or change any medicine because of this list.</strong> Timing or dose changes are prescriber decisions. Bring this list to your next visit.</p>';
+});
+
+/* Voice: Type instead fallback */
+var vtb=$("#voiceTypeBtn");
+if(vtb)vtb.addEventListener("click",function(){
+ var f=$("#f-datetime"); if(f){f.focus(); f.scrollIntoView({block:"center",behavior:"smooth"});}
+ var vm=$("#voiceMsg"); if(vm)vm.textContent="Typing is fine — fill in the fields above, then tap Save entry.";
 });
 
 /* Urge SOS: Wake Lock + haptics/vibration at start, midway, finish */
@@ -1867,6 +1979,85 @@ if(location.hash==="#physician-feedback"){
   var tab=document.querySelector('nav.tabs button[data-tab="menu"]'); if(tab)tab.click();
   var acc=$("#accPhysicianFeedback"); if(acc){acc.open=true;setTimeout(function(){acc.scrollIntoView({behavior:"smooth"});},50);}
 }
+})();
+</script>
+
+<script>
+/* ---- v1.1: Local profile switcher (caregiver / patient data separation) ----
+   Profiles are local only. Personal data keys (bc_*) are snapshotted per
+   profile under bc_pdata_<id>; display prefs (text size, theme, contrast,
+   language, onboarding) stay global. Existing data becomes the default
+   profile untouched — nothing is moved until the user first switches. */
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var REG_KEY="bc_profiles_v1";
+var GLOBAL=["bc_text_size","bc_theme","bc_contrast","bc_language","bc_onboarded","bc_onboarded_v5",REG_KEY];
+function personalKeys(){
+  return Object.keys(localStorage).filter(function(k){
+    return k.indexOf("bc_")===0 && GLOBAL.indexOf(k)<0 && k.indexOf("bc_pdata_")!==0;
+  });
+}
+function registry(){
+  var r=get(REG_KEY,null);
+  if(!r||!r.profiles||!r.profiles.length){
+    var prof=get("bc_profile",{});
+    var nm=(prof&&prof.name)?String(prof.name):"Me";
+    r={active:"default",profiles:[{id:"default",name:nm||"Me"}]};
+    set(REG_KEY,r);
+  }
+  return r;
+}
+function activeProfile(r){for(var i=0;i<r.profiles.length;i++)if(r.profiles[i].id===r.active)return r.profiles[i];return r.profiles[0];}
+function saveSnapshot(id){
+  var snap={};
+  personalKeys().forEach(function(k){snap[k]=localStorage.getItem(k)});
+  try{localStorage.setItem("bc_pdata_"+id,JSON.stringify(snap))}catch(e){}
+}
+function loadSnapshot(id){
+  var snap={};
+  try{snap=JSON.parse(localStorage.getItem("bc_pdata_"+id)||"{}")||{}}catch(e){snap={}}
+  personalKeys().forEach(function(k){localStorage.removeItem(k)});
+  Object.keys(snap).forEach(function(k){if(typeof snap[k]==="string")localStorage.setItem(k,snap[k])});
+}
+function paint(){
+  var r=registry(),a=activeProfile(r);
+  var lf=$("#loggingForName"); if(lf)lf.textContent=a.name;
+  var ap=$("#activeProfileName"); if(ap)ap.textContent=a.name;
+  var sel=$("#profileSwitch");
+  if(sel){sel.innerHTML=r.profiles.map(function(p){return '<option value="'+p.id+'"'+(p.id===r.active?" selected":"")+'>'+String(p.name).replace(/[<>&"]/g,"")+"</option>"}).join("");}
+}
+var changeBtn=$("#loggingForChange");
+if(changeBtn)changeBtn.addEventListener("click",function(){
+  var tab=document.querySelector('nav.tabs button[data-tab="menu"]'); if(tab)tab.click();
+  var acc=$("#accProfile"); if(acc){acc.open=true;setTimeout(function(){acc.scrollIntoView({behavior:"smooth"});},60);}
+});
+var swBtn=$("#switchProfileBtn");
+if(swBtn)swBtn.addEventListener("click",function(){
+  var sel=$("#profileSwitch"); if(!sel)return;
+  var target=sel.value, r=registry();
+  if(!target||target===r.active){var m=$("#profileSwitchMsg"); if(m)m.textContent="That profile is already active."; return;}
+  saveSnapshot(r.active);
+  loadSnapshot(target);
+  r.active=target; set(REG_KEY,r);
+  location.reload();
+});
+var addBtn=$("#addProfileBtn");
+if(addBtn)addBtn.addEventListener("click",function(){
+  var inp=$("#newProfileName");
+  var name=((inp&&inp.value)||"").trim().slice(0,40);
+  if(!name){var m=$("#profileSwitchMsg"); if(m)m.textContent="Type a name for the new profile first."; return;}
+  var r=registry();
+  saveSnapshot(r.active);
+  var id="p"+Date.now();
+  personalKeys().forEach(function(k){localStorage.removeItem(k)});
+  r.profiles.push({id:id,name:name});
+  r.active=id; set(REG_KEY,r);
+  location.reload();
+});
+paint();
 })();
 </script>
 
