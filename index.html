@@ -33,6 +33,10 @@ h1{font-size:1.6rem;margin:0;line-height:1.2}
 .tagline{margin:4px 0 0;color:#e6f2f2}
 .banner{background:var(--amber-bg);color:var(--amber-ink);border-bottom:2px solid #e3b341;padding:10px 16px;font-size:.92rem}
 .banner .wrap{padding:0}
+#disclaimerBanner .wrap{display:flex;align-items:flex-start;gap:10px}
+#disclaimerBanner .banner-text{margin:0;flex:1}
+.banner-close{flex:0 0 auto;min-width:44px;min-height:44px;margin:-4px -6px 0 0;padding:8px;border:2px solid var(--amber-ink);border-radius:10px;background:transparent;color:var(--amber-ink);font-size:1.05rem;font-weight:700;line-height:1;cursor:pointer}
+.banner-close:focus-visible{outline:3px solid var(--amber-ink);outline-offset:2px}
 .text-toggle{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .text-toggle span{font-weight:700}
 .seg{display:flex;background:#fff;border-radius:999px;padding:4px;gap:4px}
@@ -252,7 +256,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
   </div>
 </header>
 <div class="profile-bar no-print"><div class="wrap"><span>👤 Logging for: <strong id="loggingForName">Me</strong></span><button type="button" class="btn secondary small" id="loggingForChange">Change profile</button></div></div>
-<div class="banner" role="note"><div class="wrap"><strong>Please note:</strong> This app is for learning only. It is <strong>not medical advice</strong>. Talk with your own clinician about your care. If you have urgent symptoms, seek care right away.</div></div>
+<div class="banner" id="disclaimerBanner" role="note"><div class="wrap"><p class="banner-text"><strong>Please note:</strong> This app is for learning only. It is <strong>not medical advice</strong>. Talk with your own clinician about your care. If you have urgent symptoms, seek care right away.</p><button type="button" class="banner-close" id="dismissDisclaimer" aria-label="Dismiss disclaimer">✕</button></div></div>
 
 <main id="main" class="wrap" tabindex="-1">
 
@@ -562,7 +566,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
   </div>
 
   <div class="card"><h3>Clinical governance &amp; references</h3>
-  <p><strong>Owner:</strong> Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF). <strong>App version:</strong> 1.1.0 · <strong>Clinical content:</strong> v1.1 — December 26, 2026.</p>
+  <p><strong>Owner:</strong> Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF). <strong>App version:</strong> 1.1.1 · <strong>Clinical content:</strong> v1.1 — December 26, 2026.</p>
   <p><strong>Clinical review: pending.</strong> This content has not yet been signed off by a named clinical reviewer, and no reviewer is claimed. Content is reviewed at least every 6 months, or sooner when guidelines change; next scheduled review: June 2027. Report concerns to <a href="mailto:info@crfoundation.us">info@crfoundation.us</a>.</p>
   <p>The education in this app follows widely used clinical guidance, including:</p>
   <ul>
@@ -786,7 +790,7 @@ html[data-theme="dark"] .color-0,html[data-theme="dark"] .color-1,html[data-them
 <footer class="wrap">
   <p><strong>BladderCare Connect</strong> · Combined Research Foundation (CRF) · Telegeriatric Research Fellowship (TGRF)</p>
   <p>Educational only — not medical advice, diagnosis, or treatment. Your diary stays on this device; no data leaves your device.</p>
-  <p>App v1.1.0 · Clinical content v1.1 (December 26, 2026) — clinical review pending.</p>
+  <p>App v1.1.1 · Clinical content v1.1 (December 26, 2026) — clinical review pending.</p>
 </footer>
 
 <nav class="tabs" aria-label="Main">
@@ -843,6 +847,13 @@ function setContrast(on){
 var contrastBtn=$("#contrastBtn");
 if(contrastBtn)contrastBtn.addEventListener("click",function(){setContrast(document.documentElement.getAttribute("data-contrast")!=="high")});
 try{setContrast(localStorage.getItem(CONTRAST_KEY)==="high")}catch(e){setContrast(false)}
+
+/* ---- Disclaimer banner dismiss (persisted; full disclaimer stays in About/Terms) ---- */
+var DISCLAIMER_KEY="bc_disclaimer_dismissed";
+function hideDisclaimerBanner(){var b=$("#disclaimerBanner");if(b)b.hidden=true}
+var dismissDisclaimerBtn=$("#dismissDisclaimer");
+if(dismissDisclaimerBtn)dismissDisclaimerBtn.addEventListener("click",function(){hideDisclaimerBanner();try{localStorage.setItem(DISCLAIMER_KEY,"1")}catch(e){}});
+try{if(localStorage.getItem(DISCLAIMER_KEY)==="1")hideDisclaimerBanner()}catch(e){}
 
 /* ---- Tabs ---- */
 function showTab(name){
