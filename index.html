@@ -7,7 +7,7 @@
 <title>BladderCare Connect</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1e3a5f">
+<meta name="theme-color" content="#0a5c60">
 <style>
 :root{
   --navy:#0f2a44; --navy2:#163a5c; --teal:#0a5c60; --teal-dark:#07484b;
@@ -2287,6 +2287,14 @@ if(tsb)tsb.addEventListener("click",function(){
   }});
 });
 })();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
 </script>
 
 </body>
